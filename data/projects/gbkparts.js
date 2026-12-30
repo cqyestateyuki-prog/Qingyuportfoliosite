@@ -19,15 +19,12 @@ export const gbkparts = {
     zh: '一家靠电话和 PDF 做生意的配件供应商，现在靠自助 B2B 网站和 AI 工作流运转',
   },
   categories: ['Product Design', 'UIUX', 'AI', 'E-commerce'],
-  // 2026-10-26 她定:关键词放网页文字里(筛简历的系统读不到图里的字),只放面试讲得清的。#GitHub Actions 等每小时同步跑通再加
   tags: ['Agentic Workflows', 'Human-in-the-loop', 'AI Agents', 'B2B E-commerce', 'Data Dashboard', 'Design System'],
   techTags: ['#WordPress', '#WooCommerce', '#PHP', '#Python', '#Claude Code'],
 
   // Selected Work 大卡要 16:9;16:10 的 gbk-hero.png 留着,撤回 More Projects 时换回去。两张都由 scripts/visuals/gbk-hero/build.py 出
   thumbnail: '/media/projects/gbkparts/gbk-hero-169.png',
   heroImage: '/media/projects/gbkparts/gbk-hero-169.png',
-  // 86 秒走查片 v9(素材/portfolio-reel-2026-10/v7/stage9.html,CRF 21,17MB,低于 Cloudflare 25MB 上限)。
-  // v9 = v8 去掉开头的 "family"(她 10-19:我们是正规公司)
   heroVideo: '/media/projects/gbkparts/gbk-casewalk.mp4',
 
   brief: {
