@@ -44,10 +44,13 @@ const Desk = ({ c }) => {
         >
           <button type="button" className="as-obj-btn" aria-expanded={open === 'meos'} onClick={() => toggle('meos')}>
             <img src="/media/about/meos-desk.webp" alt="ME OS" />
-            <span className="as-badge">{d.meos.tag}</span>
+            <span className="as-badge as-badge--link">{d.meos.tag}</span>
           </button>
           <div className="as-story" role="region" aria-hidden={open !== 'meos'}>
             <p>{d.meos.story}</p>
+            <Link to="/project/meos" className="as-story-link" data-cue="enter">
+              {c.caseStudy} <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

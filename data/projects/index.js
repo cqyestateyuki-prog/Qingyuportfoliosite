@@ -14,6 +14,7 @@ import { petiboxy } from './petiboxy.js';
 import { kogna } from './kogna.js';
 import { kognaV2 } from './kogna-v2.js';
 import { hexaedge } from './hexaedge.js';
+import { meos } from './meos.js';
 import { sidePocket } from './side-pocket.js';
 import { vhay } from './vhay.js';
 import { wishflow } from './wishflow.js';
@@ -35,6 +36,7 @@ export const projects = [
   // myLittleFishTank,
   kogna,
   hexaedge,
+  meos,
   sidePocket,
   vhay,
   wishflow,
