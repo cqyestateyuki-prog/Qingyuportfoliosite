@@ -1,7 +1,7 @@
 /**
- * Desk — 第三幕:我的桌面(2026)。
- * 第一行:ME OS(重点大图) + 纽约黑客松合照(拍立得) + Serena 月之灵个人 IP。
- * 第二行:HexaEdge 个人玄学品牌 + 七角色量化交易系统卡片 + GBK Parts / Kbaso 两张小卡片(已有独立案例页)。
+ * Desk — 第二幕:我的桌面(2026)。
+ * 第一行(各占 4 列):ME OS + GBK Parts + Kbaso(三大核心产品同等大卡展示)。
+ * 第二行(各占 3 列):HexaEdge 个人品牌 + 七角色量化交易系统 + 纽约黑客松合照 + Serena 月之灵个人 IP。
  */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,11 +19,11 @@ const Desk = ({ c }) => {
       </header>
 
       <div className="as-desk-grid">
-        {/* Row 1: ME OS (featured) · Hackathon Polaroid · Moon Spirit IP */}
+        {/* Row 1: ME OS · GBK Parts · Kbaso (equal flagship size) */}
         <button
           type="button"
           className={`as-obj as-obj--shot as-obj--meos${open === 'meos' ? ' is-open' : ''}`}
-          style={{ '--r': '-1.2deg', '--span': 5 }}
+          style={{ '--r': '-1.1deg', '--span': 4 }}
           aria-expanded={open === 'meos'}
           onClick={() => toggle('meos')}
         >
@@ -32,47 +32,47 @@ const Desk = ({ c }) => {
           <span className="as-story" role="note">{d.meos.story}</span>
         </button>
 
-        <button
-          type="button"
-          className={`as-obj as-obj--polaroid${open === 'photo' ? ' is-open' : ''}`}
-          style={{ '--r': '2.4deg', '--span': 3 }}
-          aria-expanded={open === 'photo'}
-          onClick={() => toggle('photo')}
+        <Link
+          to="/project/gbkparts"
+          className="as-obj as-obj--shot"
+          style={{ '--r': '0.9deg', '--span': 4 }}
+          data-cue="enter"
         >
-          <img src="/media/about/hackathon.webp" alt={d.photo.cap} />
-          <span className="cap">{d.photo.cap}</span>
-          <span className="as-story" role="note">{d.photo.story}</span>
-        </button>
+          <img src="/media/projects/gbkparts/gbk-hero-169.png" alt="GBK Parts" />
+          <span className="as-badge as-badge--link">
+            {d.gbk.tag} <ArrowUpRight size={12} aria-hidden="true" />
+          </span>
+        </Link>
 
-        <button
-          type="button"
-          className={`as-obj as-obj--shot as-obj--ip${open === 'ip' ? ' is-open' : ''}`}
-          style={{ '--r': '-1.8deg', '--span': 4 }}
-          aria-expanded={open === 'ip'}
-          onClick={() => toggle('ip')}
+        <Link
+          to="/project/kogna"
+          className="as-obj as-obj--shot"
+          style={{ '--r': '-1.2deg', '--span': 4 }}
+          data-cue="enter"
         >
-          <img src="/media/about/moon-spirit.webp" alt={d.ip.tag} />
-          <span className="as-badge">{d.ip.tag}</span>
-          <span className="as-story" role="note">{d.ip.story}</span>
-        </button>
+          <img src="/media/projects/kogna/redesign-2026-10/kit-home.jpg" alt="Kbaso" />
+          <span className="as-badge as-badge--link">
+            {d.kbaso.tag} <ArrowUpRight size={12} aria-hidden="true" />
+          </span>
+        </Link>
 
-        {/* Row 2: HexaEdge Brand · Quant Multi-Agent Case Study · Compact GBK + Kbaso */}
-        <button
-          type="button"
-          className={`as-obj as-obj--shot is-up${open === 'hexaedge' ? ' is-open' : ''}`}
-          style={{ '--r': '1.6deg', '--span': 4 }}
-          aria-expanded={open === 'hexaedge'}
-          onClick={() => toggle('hexaedge')}
+        {/* Row 2: HexaEdge · Quant Desk · NYC Hackathon · Moon Spirit IP */}
+        <Link
+          to="/project/hexaedge"
+          className="as-obj as-obj--shot is-up"
+          style={{ '--r': '1.2deg', '--span': 3 }}
+          data-cue="enter"
         >
           <img src="/media/about/hexaedge.webp" alt="HexaEdge" />
-          <span className="as-badge">{d.hexaedge.tag}</span>
-          <span className="as-story" role="note">{d.hexaedge.story}</span>
-        </button>
+          <span className="as-badge as-badge--link">
+            {d.hexaedge.tag} <ArrowUpRight size={12} aria-hidden="true" />
+          </span>
+        </Link>
 
         <button
           type="button"
           className={`as-obj as-obj--quant is-up${open === 'quant' ? ' is-open' : ''}`}
-          style={{ '--r': '-1.4deg', '--span': 4 }}
+          style={{ '--r': '-1.1deg', '--span': 3 }}
           aria-expanded={open === 'quant'}
           onClick={() => toggle('quant')}
         >
@@ -86,22 +86,29 @@ const Desk = ({ c }) => {
           <span className="as-story" role="note">{d.quant.story}</span>
         </button>
 
-        <div className="as-mini-stack">
-          <Link to="/project/gbkparts" className="as-obj as-obj--mini is-up" style={{ '--r': '1.5deg' }} data-cue="enter">
-            <img src="/media/projects/gbkparts/gbk-hero-169.png" alt="GBK Parts" />
-            <span className="as-mini-bar">
-              <b>GBK Parts</b>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </span>
-          </Link>
-          <Link to="/project/kogna" className="as-obj as-obj--mini is-up" style={{ '--r': '-1.5deg' }} data-cue="enter">
-            <img src="/media/projects/kogna/redesign-2026-10/kit-home.jpg" alt="Kbaso" />
-            <span className="as-mini-bar">
-              <b>Kbaso</b>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </span>
-          </Link>
-        </div>
+        <button
+          type="button"
+          className={`as-obj as-obj--polaroid is-up${open === 'photo' ? ' is-open' : ''}`}
+          style={{ '--r': '2deg', '--span': 3 }}
+          aria-expanded={open === 'photo'}
+          onClick={() => toggle('photo')}
+        >
+          <img src="/media/about/hackathon.webp" alt={d.photo.cap} />
+          <span className="cap">{d.photo.cap}</span>
+          <span className="as-story" role="note">{d.photo.story}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`as-obj as-obj--shot as-obj--ip is-up${open === 'ip' ? ' is-open' : ''}`}
+          style={{ '--r': '-1.4deg', '--span': 3 }}
+          aria-expanded={open === 'ip'}
+          onClick={() => toggle('ip')}
+        >
+          <img src="/media/about/moon-spirit.webp" alt={d.ip.tag} />
+          <span className="as-badge">{d.ip.tag}</span>
+          <span className="as-story" role="note">{d.ip.story}</span>
+        </button>
       </div>
     </section>
   );

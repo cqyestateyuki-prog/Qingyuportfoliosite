@@ -49,6 +49,12 @@ export const STORY = {
         tag: 'ME OS · Personal AI Workspace',
         story: 'ME OS: my local-first thought archive and multi-agent workspace, organizing years of notes into scoped worlds with traceable memory.',
       },
+      gbk: {
+        tag: 'GBK Parts · B2B & AI Ops',
+      },
+      kbaso: {
+        tag: 'Kbaso · Design System',
+      },
       photo: {
         cap: 'NYC Hackathon',
         story: 'Shipping with teammates at the XRP Ledger Hackathon in New York.',
@@ -129,6 +135,12 @@ export const STORY = {
       meos: {
         tag: 'ME OS · 个人思想档案',
         story: 'ME OS：我打造的本机个人思想档案与多智能体工作台，按世界权限边界管理长期记忆与原话出处。',
+      },
+      gbk: {
+        tag: 'GBK Parts · B2B 与智能体',
+      },
+      kbaso: {
+        tag: 'Kbaso · 设计系统',
       },
       photo: {
         cap: '纽约黑客松',
