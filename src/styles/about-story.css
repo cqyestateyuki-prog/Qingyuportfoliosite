@@ -78,46 +78,112 @@ html:not(.dark) .as-a1--r .as-facts li { border-color: rgba(26, 21, 48, 0.14); }
     visibility 0s linear 0s;
 }
 
-/* 复用全站首页的 .chapter-nav 右缘刻度条,悬停才显示文字,底部带流动向下引导光束 */
+/* 复用全站首页的 .chapter-nav 右缘刻度条,悬停才显示文字,底部带金光飞线 + 醒目 SCROLL 引导 */
 .as-chapter-nav { align-items: flex-end; }
 .as-chapter-list { position: relative; display: flex; flex-direction: column; }
 .as-chapter-nav button { cursor: pointer; }
 .as-chapter-nav .chapter-rail i { background: linear-gradient(180deg, var(--lav), var(--yolk)); box-shadow: 0 0 8px rgba(245, 217, 139, 0.5); }
 .as-chapter-nav [aria-current] .chapter-tick { background: var(--yolk); box-shadow: 0 0 10px rgba(245, 217, 139, 0.65); }
-.as-nav-scroll {
-  width: 44px; height: 54px; padding: 10px 8px 0 0; margin-top: 8px;
-  display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 4px;
-  background: none; border: 0; opacity: 0.78; transition: opacity 0.25s;
+.as-chapter-nav .as-nav-scroll {
+  position: relative;
+  width: 56px; height: auto; padding: 14px 8px 6px 0; margin-top: 12px;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 10px;
+  background: none; border: 0; overflow: visible;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
-.as-nav-scroll:hover { opacity: 1; }
-.as-nav-scroll-line {
-  position: relative; display: block; width: 1px; height: 32px; overflow: hidden;
-  background: rgba(196, 181, 253, 0.24);
+.as-chapter-nav .as-nav-scroll:hover { transform: translateY(2px); filter: brightness(1.18); }
+
+/* 进场时一条醒目的金光从画面中缝向右飞射至右侧导航，随后点亮 SCROLL */
+.as-nav-scroll-fly {
+  position: absolute;
+  right: 8px;
+  top: 22px;
+  width: 46vw;
+  height: 2.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 217, 139, 0.28) 35%, #f5d98b 82%, #fff8dc 100%);
+  box-shadow: 0 0 16px rgba(245, 217, 139, 0.95), 0 0 34px rgba(245, 217, 139, 0.55);
+  transform-origin: right center;
+  opacity: 0;
+  animation: as-gold-fly 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 both;
 }
-.as-nav-scroll-line i {
-  position: absolute; left: 0; top: 0; width: 1px; height: 12px;
-  background: linear-gradient(180deg, transparent, var(--yolk));
-  box-shadow: 0 0 8px rgba(245, 217, 139, 0.85);
-  animation: as-scroll-drop 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.as-nav-scroll-fly::after {
+  content: '';
+  position: absolute; right: -3px; top: 50%;
+  width: 9px; height: 9px; border-radius: 50%;
+  transform: translateY(-50%);
+  background: #fff9e6;
+  box-shadow: 0 0 16px 5px rgba(245, 217, 139, 1), 0 0 36px 10px rgba(245, 217, 139, 0.65);
 }
-.as-nav-scroll-chev {
-  display: block; width: 6px; height: 6px; margin-right: -2.5px;
-  border-right: 1px solid var(--yolk); border-bottom: 1px solid var(--yolk);
-  transform: rotate(45deg); opacity: 0.85;
-  animation: as-scroll-chev 1.8s ease-in-out infinite;
+
+.as-nav-scroll-label {
+  writing-mode: vertical-rl;
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.28em;
+  color: #fde9a2;
+  text-shadow: 0 0 12px rgba(245, 217, 139, 0.9), 0 0 26px rgba(245, 217, 139, 0.45);
+  margin-right: -5px;
+  animation: as-scroll-label-in 0.7s ease-out 0.65s both, as-scroll-glow 2.4s ease-in-out 1.4s infinite;
+}
+.as-page[lang='zh'] .as-nav-scroll-label {
+  letter-spacing: 0.22em;
+  font: 600 13px/1 var(--sans);
+}
+
+.as-nav-scroll-track {
+  position: relative; display: block; width: 2px; height: 68px; overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(245, 217, 139, 0.14), rgba(245, 217, 139, 0.45), rgba(245, 217, 139, 0.14));
+  box-shadow: 0 0 10px rgba(245, 217, 139, 0.35);
+}
+.as-nav-scroll-track i {
+  position: absolute; left: 0; top: 0; width: 2px; height: 28px; border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, #f5d98b 55%, #fff9e6 100%);
+  box-shadow: 0 0 14px 2px rgba(245, 217, 139, 0.95);
+  animation: as-scroll-drop 1.55s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.as-nav-scroll-chevs {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  margin-right: -3.5px; margin-top: -4px;
+}
+.as-nav-scroll-chevs i {
+  display: block; width: 8px; height: 8px;
+  border-right: 1.8px solid #fde9a2; border-bottom: 1.8px solid #fde9a2;
+  filter: drop-shadow(0 0 6px rgba(245, 217, 139, 0.95));
+  transform: rotate(45deg);
+  animation: as-scroll-chev 1.55s ease-in-out infinite;
+}
+.as-nav-scroll-chevs i:last-child { animation-delay: 0.22s; }
+
+@keyframes as-gold-fly {
+  0% { opacity: 0; transform: translateX(-42vw) scaleX(0.2); }
+  22% { opacity: 1; transform: translateX(-16vw) scaleX(0.95); }
+  62% { opacity: 1; transform: translateX(0) scaleX(1); }
+  100% { opacity: 0; transform: translateX(0) scaleX(0.06); }
+}
+@keyframes as-scroll-label-in {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes as-scroll-glow {
+  0%, 100% { opacity: 0.82; text-shadow: 0 0 10px rgba(245, 217, 139, 0.75); }
+  50% { opacity: 1; text-shadow: 0 0 18px rgba(245, 217, 139, 1), 0 0 32px rgba(245, 217, 139, 0.65); }
 }
 @keyframes as-scroll-drop {
-  0% { transform: translateY(-12px); opacity: 0; }
-  25% { opacity: 1; }
+  0% { transform: translateY(-28px); opacity: 0; }
+  20% { opacity: 1; }
   85% { opacity: 1; }
-  100% { transform: translateY(34px); opacity: 0; }
+  100% { transform: translateY(72px); opacity: 0; }
 }
 @keyframes as-scroll-chev {
-  0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.45; }
-  55% { transform: translateY(3px) rotate(45deg); opacity: 1; }
+  0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.35; }
+  55% { transform: translateY(4px) rotate(45deg); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .as-nav-scroll-line i, .as-nav-scroll-chev { animation: none; }
+  .as-nav-scroll-fly { display: none; }
+  .as-nav-scroll-label, .as-nav-scroll-track i, .as-nav-scroll-chevs i { animation: none; }
 }
 
 /* ---------------- 舞台(第一幕 + 过场 + 第二幕) ---------------- */

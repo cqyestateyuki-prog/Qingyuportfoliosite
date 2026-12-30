@@ -178,11 +178,13 @@ const AboutStory = () => {
                 type="button"
                 className="as-nav-scroll"
                 data-cue="down"
-                aria-label={lang === 'zh' ? '下一幕' : 'Next section'}
+                aria-label={lang === 'zh' ? '向下滚动切换下一幕' : 'Scroll to next section'}
                 onClick={() => stepAct(1)}
               >
-                <span className="as-nav-scroll-line" aria-hidden="true"><i /></span>
-                <span className="as-nav-scroll-chev" aria-hidden="true" />
+                <span className="as-nav-scroll-fly" aria-hidden="true" />
+                <span className="as-nav-scroll-label">{lang === 'zh' ? '向下滚动' : 'SCROLL'}</span>
+                <span className="as-nav-scroll-track" aria-hidden="true"><i /></span>
+                <span className="as-nav-scroll-chevs" aria-hidden="true"><i /><i /></span>
               </button>
             )}
           </nav>
