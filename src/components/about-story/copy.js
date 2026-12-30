@@ -46,15 +46,15 @@ export const STORY = {
     deskTitle: 'My desk, 2026.',
     desk: {
       meos: {
-        tag: 'ME OS · Personal AI Workspace',
-        story: 'ME OS: my local-first thought archive and multi-agent workspace, organizing years of notes into scoped worlds with traceable memory.',
+        tag: 'ME OS · Personal AI OS',
+        story: 'ME OS: my local-first personal AI OS, turning years of conversations into scoped worlds with traceable memory and specialized agents.',
       },
       gbk: {
-        tag: 'GBK Parts · B2B & AI Ops',
+        tag: 'GBK Parts · My Work',
         story: 'B2B ordering platform, cross-channel dashboard, and human-approved AI ops that cut wasted ad spend from 39% to 20% and lifted ad sales 69%.',
       },
       kbaso: {
-        tag: 'Kbaso · Design System',
+        tag: 'Kbaso · Design Project',
         story: 'Product UX and design system for Kbaso Insights, turning fragmented data into Smart Tiles and shipping React UI with automated design QA.',
       },
       photo: {
@@ -62,7 +62,7 @@ export const STORY = {
         story: 'Shipping with teammates at the XRP Ledger Hackathon in New York.',
       },
       ip: {
-        tag: 'Serena · Moon Spirit IP',
+        tag: 'Serena & Elaris Personal IP',
         story: 'My original virtual IP and Elaris universe, connecting character art, music, and interactive storytelling.',
       },
       hexaedge: {
@@ -135,15 +135,15 @@ export const STORY = {
     deskTitle: '我的桌面，2026。',
     desk: {
       meos: {
-        tag: 'ME OS · 个人思想档案',
-        story: 'ME OS：我打造的本机个人思想档案与多智能体工作台，按世界权限边界管理长期记忆与原话出处。',
+        tag: 'ME OS · 个人 AI 系统',
+        story: 'ME OS：我打造的本机个人 AI 操作系统，将多年对话沉淀为分世界的长期记忆，在清晰权限下与多智能体协作推进真实项目。',
       },
       gbk: {
-        tag: 'GBK Parts · B2B 与智能体',
+        tag: 'GBK Parts · 工作项目',
         story: '主导自助 B2B 订货站、多渠道看板与带人工审批门禁的智能体流程，无效广告占比从 39% 降至 20%，广告销售额增长 69%。',
       },
       kbaso: {
-        tag: 'Kbaso · 设计系统',
+        tag: 'Kbaso · 设计项目',
         story: '主导 Kbaso Insights 信息架构与设计系统，将分散数据整合成卡片式看板，直接在生产代码交付界面并搭建自动化走查工具。',
       },
       photo: {
@@ -151,8 +151,8 @@ export const STORY = {
         story: '在纽约黑客松现场和队友一起从零把产品做出来。',
       },
       ip: {
-        tag: 'Serena 月之灵 · 个人 IP',
-        story: '我的原创虚拟形象与 Elaris 愿力世界，把角色设定、音乐与交互叙事串在一起。',
+        tag: 'Serena & Elaris 个人 IP',
+        story: '我的原创个人 IP 与 Elaris 愿力世界，将角色设定、音乐与交互叙事串在一起。',
       },
       hexaedge: {
         tag: 'HexaEdge · 个人玄学品牌',
