@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect } from 'react';
 // 页面组件
 import HomePage from './pages/HomePage';
 import ProjectDetail from './pages/ProjectDetail';
-import AboutPage from './pages/AboutPage';
+import AboutStory from './pages/AboutStory';
 // 全局样式(含 cosmos 日/夜主题令牌)
 import './App.css';
 // 分析工具
@@ -38,7 +38,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/project/:id" element={<ProjectDetail />} />
-              <Route path="/about" element={<AboutPage />} />
+              <Route path="/about" element={<AboutStory />} />
             </Routes>
           </ErrorBoundary>
         </div>
