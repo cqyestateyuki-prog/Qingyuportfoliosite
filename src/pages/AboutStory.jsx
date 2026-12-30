@@ -16,8 +16,8 @@ import '../styles/about-story.css';
 
 const ACT_COUNT = 4;
 const ACT_LABELS = {
-  en: ['Overview', 'Timeline', 'My desk', 'Cast one'],
-  zh: ['关于我', '经历', '我的桌面', '起一卦'],
+  en: ['Overview', 'My desk', 'Timeline', 'Cast one'],
+  zh: ['关于我', '我的桌面', '经历', '起一卦'],
 };
 
 const useMedia = (query) => {
@@ -136,12 +136,16 @@ const AboutStory = () => {
 
       {deckMode ? (
         <main className="as-deck" aria-live="polite">
-          <div className={`as-panel${act <= 1 ? ' is-on' : ' is-above'}`} aria-hidden={act > 1}>
-            <SplitStage c={c} mode="deck" targetP={act === 0 ? 0 : 1} />
+          <div className={`as-panel${act === 0 ? ' is-on' : ' is-above'}`} aria-hidden={act !== 0}>
+            <SplitStage c={c} mode="act1" reduced={reduced} />
+          </div>
+
+          <div className={`as-panel${act === 1 ? ' is-on' : act < 1 ? ' is-below' : ' is-above'}`} aria-hidden={act !== 1}>
+            <Desk c={c} />
           </div>
 
           <div className={`as-panel${act === 2 ? ' is-on' : act < 2 ? ' is-below' : ' is-above'}`} aria-hidden={act !== 2}>
-            <Desk c={c} />
+            <SplitStage c={c} mode="act2" reduced={reduced} />
           </div>
 
           <div className={`as-panel${act === 3 ? ' is-on' : ' is-below'}`} aria-hidden={act !== 3}>
@@ -186,8 +190,8 @@ const AboutStory = () => {
       ) : (
         <>
           <SplitStage c={c} mode="act1" horizontal={!wide} reduced={reduced} />
-          <SplitStage c={c} mode="act2" reduced={reduced} />
           <Desk c={c} />
+          <SplitStage c={c} mode="act2" reduced={reduced} />
           <CastYourOwn c={c} reduced={reduced} />
           <Footer />
         </>
