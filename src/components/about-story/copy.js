@@ -46,8 +46,8 @@ export const STORY = {
     deskTitle: 'My desk, 2026.',
     desk: {
       meos: {
-        tag: 'ME OS · Personal AI OS',
-        story: 'ME OS: my local-first personal AI OS, turning years of conversations into scoped worlds with traceable memory and specialized agents.',
+        tag: 'ME OS · Personal AI System',
+        story: 'A human possibility system built around thought, memory, learning, and creation. Instead of folders and apps, it pairs traceable memory with agents to expand what I imagine and build.',
       },
       gbk: {
         tag: 'GBK Parts · Work Station',
@@ -135,8 +135,8 @@ export const STORY = {
     deskTitle: '我的桌面，2026。',
     desk: {
       meos: {
-        tag: 'ME OS · 个人 AI 系统',
-        story: 'ME OS：我打造的本机个人 AI 操作系统，将多年对话沉淀为分世界的长期记忆，在清晰权限下与多智能体协作推进真实项目。',
+        tag: 'ME OS · 个人计算系统',
+        story: '围绕人的意图、思想、学习与创造打造的个人计算系统。不止于文件夹和聊天框，它用可追溯记忆与智能体拓展想象，帮我把想法变成真实世界里的作品。',
       },
       gbk: {
         tag: 'GBK Parts · 工作站',
