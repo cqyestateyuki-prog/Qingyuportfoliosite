@@ -50,7 +50,7 @@ export const STORY = {
         story: 'ME OS: my local-first personal AI OS, turning years of conversations into scoped worlds with traceable memory and specialized agents.',
       },
       gbk: {
-        tag: 'GBK Parts · My Work',
+        tag: 'GBK Parts · Work Station',
         story: 'B2B ordering platform, cross-channel dashboard, and human-approved AI ops that cut wasted ad spend from 39% to 20% and lifted ad sales 69%.',
       },
       kbaso: {
@@ -139,7 +139,7 @@ export const STORY = {
         story: 'ME OS：我打造的本机个人 AI 操作系统，将多年对话沉淀为分世界的长期记忆，在清晰权限下与多智能体协作推进真实项目。',
       },
       gbk: {
-        tag: 'GBK Parts · 工作项目',
+        tag: 'GBK Parts · 工作站',
         story: '主导自助 B2B 订货站、多渠道看板与带人工审批门禁的智能体流程，无效广告占比从 39% 降至 20%，广告销售额增长 69%。',
       },
       kbaso: {
