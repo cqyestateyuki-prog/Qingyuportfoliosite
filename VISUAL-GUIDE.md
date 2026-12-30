@@ -67,6 +67,7 @@
 | GBK Parts | 深橄榄 `#262c22` + 颗粒 | `#a8e063`，站内绿 `#6aa121` | Poppins + Inter | `gbkparts/gbk-hero.png` |
 | Petiboxy | 压暗鲜粮照片；配图用深梅黑 `#1b1117` | 梅粉 `#c99ab3`，浅棕 `#d6b07a`；App 内梅紫 `#965a7b`、米白 `#f3f3ea` | Poppins | `petiboxy/petiboxy-hero.png` |
 | Stumbldoor | 黑 `#050308` + 紫烟 `#8a64d6` | `#b394ff` | Inter 900，logo 字 Poppins | `stumbldoor/hero/stumbldoor-hero.png` |
+| Side Pocket | 浅紫纸 `#F8F7FC` + 紫粉光晕 | `#6B5BC2`，粉 `#FF7AB6` | Plus Jakarta Sans | `sidepocket/cover.png`（16:9）、`cover-16x10.png`（卡片用） |
 
 ## 四、案例配图（详情页里的每一页）
 
@@ -100,6 +101,8 @@
 
 1. 先看现有首图、项目素材、产品 token。
 2. **截图从线上站现抓**，2–3 倍分辨率：`node scripts/visuals/capture.mjs steps.json`。
+   - GBK 首图已经做成一条命令可重做：`python3 scripts/visuals/gbk-hero/build.py`，网站改版后直接重跑，说明见同目录 README。
+   - Side Pocket 首图是 Remotion 静帧：`~/Desktop/hackson/video/src/Cover.tsx`，出图命令写在文件开头，16:9 和 16:10 各出一张。
    - 隐藏弹窗、引导气泡、多余小字后再截。
    - GBK：先隐藏 newsletter 弹窗（`#gbk-nl-email` 的 fixed 祖先）；搜索下拉要用 `insert` 真实打字才会弹。
    - Wishflow：先把 localStorage `wishflow_hint_{create,gallery,today}_v1` 设成 1，否则引导气泡挡画面。
@@ -110,6 +113,8 @@
    - 大字有没有被设备挡住、压住？
    - 文字是不是堆在一角？分组间距成比例吗？
    - 有没有硬边、断线、台阶、被裁掉一半的元素？
+   - 要让人读的主角（前后对比、价目表、界面）是不是被倾斜平面压扁、看不到正面？倾斜平面适合当背景铺陈，主角要接近正面放，最多 8–10° 的透视（GBK before/after："太矮了也不正面"）。
+   - 绿色车道线、装饰线有没有穿过标题或 logo？
    - 有没有小字段落、重复的标签？
    - 缩到 400px 宽，主句还看得清吗？
 5. 换上站后，在本地页面上实际看一眼卡片和详情页。

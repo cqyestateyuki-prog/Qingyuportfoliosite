@@ -52,6 +52,7 @@ PPT 图里已经画出来的东西，**正文一个字都不要复述**。
 | 负向对仗 `not just X, but Y` / `isn't A—it's B` | AI 最爱的句式 | 正面陈述。`Willingness is not the bottleneck. Access is.` |
 | `not to X, but to Y` | 同上 | 直接说分工：`The engine computes. The consultant explains.` |
 | Rule of three（凑三项） | 显得"全面"的假象 | 有几项写几项 |
+| 一句话用逗号串成三截（`A, in B, and C.` / `X splits A, B and C, then D.`） | "人不会把一句话分成三段写" | 拆成短句，一句一个意思（Side Pocket TL;DR） |
 | `**标题：** 内容` 的清单 | inline-header list | 写成句子 |
 | AI 高频词 | `delve` `crucial` `pivotal` `underscore` `tapestry` `testament` `landscape` `showcase` `vibrant` | 换普通词 |
 | 意义拔高 | `captures a rare psychological convergence` / `That single layer changed what the product does` | 删掉，或换成具体的 |
@@ -68,6 +69,7 @@ PPT 图里已经画出来的东西，**正文一个字都不要复述**。
 ## 五、TL;DR 与 Overview
 
 - **TL;DR（`brief`）在 hero，是电梯陈述**，招聘方唯一保证会读到的地方。把最好的钩子放这（`binary long before Leibniz`、`stumble onto genres you would never have searched for`）。
+- **TL;DR 是 Product Overview，让招聘官一眼看懂项目价值**：第一句"产品帮谁做成什么"，第二句"怎么做到"。不要从痛点、行业背景或调研发现讲起。她亲自定的样板：`Side Pocket helps people with side income understand where their money goes. It breaks down each payout into platform fees and actual earnings, then calculates how much to set aside for taxes based on a rate they choose.`（我先后写了"行业背景 + 功能""税表对不上到账""分不清手续费和税"三版，都被打回）
 - **吸收 `overview.briefContent` 时，尽量直接用原文句子，只做删减和拼接，不要重写、不要造新句。**
 - Overview 正文若与 TL;DR 重复，**删 Overview**（长的、位置差的那个），留 TL;DR。
 - Overview 区块保留：产品大图、`Live Site`/`GitHub` 按钮、`Why I'm building this`。
@@ -122,3 +124,20 @@ PPT 图里已经画出来的东西，**正文一个字都不要复述**。
 - 数据、禁词、commit、模块数，全部从 PPT 图或代码里取，**不许编**。
 - 图里有错字要回 PPT 改（例：`ai-ux.png` 的 `Definetely` → `Definitely`，`Sale` → `Sell`）。
 - 说不准的地方，问，不要猜。
+
+---
+
+## 8. 中文版作品集与简历专属规范（2026-11 锁定）
+
+英文版走「美式自然克制叙事」，而**中文版 (`zh`)** 面向国内大厂招聘方与资深面试官，统一采用**「简历级专业包装标题 + 文风统一的简历级专业正文（10–20% 适度专业润色）」**：
+
+1. **标题与正文文风必须统一（不头重脚轻）**
+   - 标题用干练的「痛点定性 + 设计策略/工程动作 + 业务结果」，正文也必须用同一档次的职场专业书面语。
+   - **对比示例**：
+     - ❌ 口语白话：`在截止日期被拖垮之前……每个工具都在记账……管理者每周都要花几个小时到处追问进度。`
+     - ✅ 简历级专业书面语：`致力于在项目延期前帮小微团队精准识别跨系统阻塞点……各工具仅记录局部数据而缺乏全局联动，导致跨部门阻塞点往往拖到项目延期才被动暴露，管理者每周需耗费数小时人工拉通进度。`
+2. **只做 10–20% 专业润色，严禁生造浮夸 AI 概念词**
+   - 做了什么就实事求是写什么。用国内产研团队真实高频使用的正规专业词（`全局联动`、`信息层级`、`时效性`、`视觉还原度`、`人工审批门禁`、`权限边界`）。
+   - 严禁塞入一眼假的大模型生造词（如 `三级自治光谱`、`去对话框化`、`概率性生成代码`、`高危资损硬阻断`）。
+3. **V1 → V2 对比必须用亮黄色字标出改动 (`{{...}}`)**
+   - 凡是 V2 相比 V1 修改、润色或新增的标题与句子，在数据文件中一律用 `{{...}}` 包裹，在页面上自动渲染为**亮黄色字 (`#fde047`)**，方便一眼看清每一处改动。

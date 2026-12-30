@@ -1,13 +1,13 @@
 /**
  * HudLayer — 游戏 HUD 组合层(fixed, z-40, Navbar z-50 之下)
  *
- * 首页:角框 + 左缘章节导航 + 右缘滚动进度条 + 右上章节读数
+ * 首页:角框 + 右缘章节导航(兼滚动进度)
  * 其他路由:只保留角框(进入项目详情时世界感不消失)
  */
 
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import HudFrame from './HudFrame';
 import ChapterNav from './ChapterNav';
 import { useLanguage } from '../i18n';
@@ -20,8 +20,10 @@ const HudLayer = () => {
   const isHome = pathname === '/';
   const [activeId, setActiveId] = useState('vision');
 
-  // 右缘滚动进度条
-  const { scrollYProgress } = useScroll();
+  // 滚动进度;past = 月亮已经滚走大半
+  const [past, setPast] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => setPast(y > window.innerHeight * 0.8));
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   // 章节激活检测:视口中带命中哪个 section
@@ -62,33 +64,8 @@ const HudLayer = () => {
 
       {isHome && (
         <>
-          <ChapterNav chapters={chapters} activeId={activeId} />
-
-          {/* 右缘滚动进度条 */}
-          <div
-            className="hidden md:block fixed right-6 top-1/2 -translate-y-1/2 z-40 h-40 w-px pointer-events-none"
-            style={{ background: 'var(--hud-line)' }}
-            aria-hidden="true"
-          >
-            <motion.div
-              className="w-px origin-top"
-              style={{
-                height: '100%',
-                scaleY: progress,
-                background: 'var(--hud-line-strong)',
-                boxShadow: '0 0 8px var(--hud-glow)',
-              }}
-            />
-          </div>
-
-          {/* 右上章节读数 */}
-          <div
-            className="hidden md:block fixed top-20 right-6 z-40 text-[10px] tracking-[0.3em] tabular-nums font-['Poppins'] pointer-events-none"
-            style={{ color: 'var(--hud-fg-muted)' }}
-            aria-hidden="true"
-          >
-            {String(CHAPTER_IDS.indexOf(activeId) + 1).padStart(2, '0')} / {String(CHAPTER_IDS.length).padStart(2, '0')}
-          </div>
+          {/* 月亮那一屏右边是作品名,滚过去再出现 */}
+          {past && <ChapterNav chapters={chapters} activeId={activeId} progress={progress} />}
         </>
       )}
     </>

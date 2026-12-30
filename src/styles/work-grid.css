@@ -1,0 +1,31 @@
+/* Selected Work 四个项目共用的边线和字号。改这里,四个一起动。
+   --work-w:内容宽。按屏幕高度算,GBK 的导航栏 + 画面 + 文字刚好一屏 */
+#work {
+  --work-w: min(100vw - 224px, max(620px, (100svh - 236px) * 16 / 9));
+  --work-edge: calc(50vw - var(--work-w) / 2);
+  --work-title: clamp(36px, calc(var(--work-w) * .046), 64px);
+  --work-line: clamp(15px, calc(var(--work-w) * .0135), 18px);
+}
+/* 画面在上、文字在下的那种排法(GBK、HexaEdge) */
+.work-text { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 36px; align-items: baseline; padding: 24px 0 0; font-family: var(--font-site); }
+.work-text h3 { margin: 0; font-weight: 500; font-size: var(--work-title); line-height: 1; letter-spacing: -.04em; color: var(--text-hero); white-space: nowrap; }
+.work-line { margin: 0; text-wrap: pretty; max-width: 40em; font-weight: 300; font-size: var(--work-line); line-height: 1.55; color: var(--text-body); }
+.work-links { display: flex; gap: 22px; margin: 0; font-weight: 500; font-size: var(--work-line); color: var(--text-hero); white-space: nowrap; }
+.work-links a { padding-bottom: 3px; border-bottom: 1px solid currentColor; transition: opacity .2s ease; }
+.work-links a:hover { opacity: .65; }
+
+.work-panel { width: var(--work-w); margin-left: calc(50% - var(--work-w) / 2); }
+.work-panel .shatter[data-expanded='0'] { border-radius: 20px; box-shadow: none; }
+/* 案例页自己印着标题,不再叠小字 */
+.work-panel .tile-meta { display: none; }
+.work-tools { display: flex; justify-content: space-between; padding-top: 18px; font: 500 var(--work-line)/1.5 var(--font-site); color: var(--text-hero); }
+.work-tools[hidden], .work-tools [hidden] { display: none; }
+.work-tools > span { display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
+.work-tools button { min-width: 32px; padding: 4px 0; font: inherit; color: inherit; transition: opacity .2s ease; }
+.work-tools button:hover { opacity: .65; }
+.work-tools button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  #work { --work-w: calc(100vw - 48px); --work-edge: 24px; --work-title: clamp(40px, 12vw, 64px); --work-line: 16px; }
+  .work-text { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

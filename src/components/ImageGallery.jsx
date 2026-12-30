@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
-import { preprocessHighlightMarkers } from '../utils/highlight';
+import { preprocessHighlightMarkers, stripHighlightMarkers } from '../utils/highlight';
 import Media from './Media';
 
 const ImageGallery = ({ image, images, currentIndex, onClose, onPrevious, onNext }) => {
@@ -91,7 +91,7 @@ const ImageGallery = ({ image, images, currentIndex, onClose, onPrevious, onNext
         {/* 图片说明 */}
         {image.caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-black/50 text-white p-3 rounded-lg">
-            <p className="text-sm">{image.caption}</p>
+            <p className="text-sm">{stripHighlightMarkers(image.caption)}</p>
           </div>
         )}
 
@@ -135,7 +135,7 @@ export const SingleImageDisplay = ({ image, onImageClick, overlay = null }) => {
         )}
       </div>
       {image.caption && (
-        <p className="text-center text-gray-600 mt-4 text-sm italic">{image.caption}</p>
+        <p className="text-center text-gray-600 mt-4 text-sm italic">{stripHighlightMarkers(image.caption)}</p>
       )}
     </div>
   );
@@ -165,7 +165,7 @@ export const MultiImageGrid = ({ images, onImageClick }) => {
             />
           </div>
           {image.caption && (
-            <p className="text-center text-gray-600 mt-4 text-sm italic">{image.caption}</p>
+            <p className="text-center text-gray-600 mt-4 text-sm italic">{stripHighlightMarkers(image.caption)}</p>
           )}
         </div>
       ))}
@@ -192,7 +192,7 @@ export const TwoColumnGrid = ({ images, onImageClick }) => {
             />
           </div>
           {image.caption && (
-            <p className="text-center text-gray-600 mt-4 text-sm italic">{image.caption}</p>
+            <p className="text-center text-gray-600 mt-4 text-sm italic">{stripHighlightMarkers(image.caption)}</p>
           )}
         </div>
       ))}

@@ -20,7 +20,6 @@ export const STORY = {
       ['Adaptive execution', 'I adjust direction mid-work based on what I learn.'],
       ['From UX to production', 'I design intuitive UX, solve complex problems, and ship inside production codebases.'],
     ],
-    hint1: 'Move your cursor across the seam · Scroll to explore',
 
     headL: "Where I've been.",
     headR: 'What I built.',
@@ -44,14 +43,30 @@ export const STORY = {
     },
     caseStudy: 'Case study',
 
-    deskTitle: 'My desk, December 2026.',
+    deskTitle: 'My desk, 2026.',
     desk: {
-      me: { cap: 'me, mid-thought', story: 'Parsons MFA, ex-Alibaba, now designing and building AI products in New York.' },
-      claude: { story: '91% of my weekly Claude limit used. This is what building with agents every day looks like from my side.' },
-      note: { text: 'taste,\njudgment,\nand the will to build.', story: 'What I believe the AI age rewards.' },
-      hexaedge: { story: 'HexaEdge: ask a question, toss three coins, get a written reading. Solo, live at hexaedge.co.' },
-      ticket: { top: 'ADMIT ONE · 2022 – 2024', title: 'Parsons MFA', sub: 'Design & Technology', story: 'Where I stopped handing off files and started building.' },
-      agents: { story: 'GBK Parts: self-serve B2B ordering and AI workflows where a person approves anything that touches money.' },
+      meos: {
+        tag: 'ME OS · Personal AI Workspace',
+        story: 'ME OS: my local-first thought archive and multi-agent workspace, organizing years of notes into scoped worlds with traceable memory.',
+      },
+      photo: {
+        cap: 'NYC Hackathon',
+        story: 'Shipping with teammates at the XRP Ledger Hackathon in New York.',
+      },
+      ip: {
+        tag: 'Serena · Moon Spirit IP',
+        story: 'My original virtual IP and Elaris universe, connecting character art, music, and interactive storytelling.',
+      },
+      hexaedge: {
+        tag: 'HexaEdge · Personal Brand',
+        story: 'My solo AI metaphysics brand, turning classical Liuyao into deterministic rules and a 333-link case graph.',
+      },
+      quant: {
+        kicker: 'QUANT SYSTEMS · W0–W6',
+        title: 'Seven-Agent Trading Desk',
+        stats: ['610+ blind audits', '8,913 tests', '-94% alert noise'],
+        story: 'A seven-role multi-agent trading organization separating AI judgment from deterministic code, with cross-model blind review and fail-closed human veto gates.',
+      },
     },
 
     castTag: 'Act IV · Your turn',
@@ -86,7 +101,6 @@ export const STORY = {
       ['自适应执行', '依据过程中学到的东西，随时调整方向。'],
       ['从体验到上线', '设计直觉的用户体验、解决复杂问题，并在生产代码库中直接交付。'],
     ],
-    hint1: '移动鼠标拨动分界 · 向下滚动继续',
 
     headL: '六段经历。',
     headR: '六份产出。',
@@ -110,14 +124,30 @@ export const STORY = {
     },
     caseStudy: '查看案例',
 
-    deskTitle: '我的桌面，2026 年 12 月。',
+    deskTitle: '我的桌面，2026。',
     desk: {
-      me: { cap: '想事情的我', story: '帕森斯设计与技术硕士，前阿里巴巴产品设计师，现在在纽约设计并开发 AI 产品。' },
-      claude: { story: '这周 Claude 用量已到 91%。每天和智能体一起做东西，从我这边看就是这样。' },
-      note: { text: '品味，\n判断力，\n和动手做的勇气。', story: '我相信 AI 时代奖励的东西。' },
-      hexaedge: { story: 'HexaEdge：提一个问题，摇三枚铜钱，拿到一份文字解读。独立完成，已上线。' },
-      ticket: { top: '入场券 · 2022 – 2024', title: '帕森斯设计学院', sub: '设计与技术硕士', story: '我从交付设计稿转向亲手做产品的地方。' },
-      agents: { story: 'GBK Parts：自助 B2B 订货网站与智能体流程，涉及资金的动作都要人来批准。' },
+      meos: {
+        tag: 'ME OS · 个人思想档案',
+        story: 'ME OS：我打造的本机个人思想档案与多智能体工作台，按世界权限边界管理长期记忆与原话出处。',
+      },
+      photo: {
+        cap: '纽约黑客松',
+        story: '在纽约黑客松现场和队友一起从零把产品做出来。',
+      },
+      ip: {
+        tag: 'Serena 月之灵 · 个人 IP',
+        story: '我的原创虚拟形象与 Elaris 愿力世界，把角色设定、音乐与交互叙事串在一起。',
+      },
+      hexaedge: {
+        tag: 'HexaEdge · 个人玄学品牌',
+        story: '我的个人玄学人工智能品牌，把传统六爻写成确定性规则与 333 条案例图谱，独立开发上线。',
+      },
+      quant: {
+        kicker: '量化多智能体 · W0–W6',
+        title: '七角色量化交易工作台',
+        stats: ['610+ 盲审', '8,913 项测试', '-94% 告警噪音'],
+        story: '七角色多智能体量化协作架构：严格切分智能体判断与确定性代码，配跨模型盲审与强阻断人工审批门禁。',
+      },
     },
 
     castTag: '第四幕 · 轮到你',

@@ -145,7 +145,7 @@ const ChapterHero = () => {
             {DESIGNER_VALUES.map((value, index) => (
               <div
                 key={`dim-${index}`}
-                className={`absolute font-normal tracking-widest ${value.size} font-['Poppins'] transition-all duration-300`}
+                className={`absolute font-normal tracking-widest ${value.size} transition-all duration-300`}
                 style={{
                   top: value.top,
                   left: value.left,
@@ -166,7 +166,7 @@ const ChapterHero = () => {
                 <button
                   key={`hit-${index}`}
                   type="button"
-                  className={`absolute font-['Poppins'] cursor-pointer transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded ${value.size}`}
+                  className={`absolute cursor-pointer transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded ${value.size}`}
                   style={{
                     top: value.top,
                     left: value.left,
@@ -201,7 +201,7 @@ const ChapterHero = () => {
                 className="hero-title text-[15vw] md:text-[12vw] font-normal leading-none tracking-wide select-none"
                 style={{ color: 'var(--text-hero)' }}
               >
-                <DecryptedText text={t('hero.title')} className="font-['Poppins']" />
+                <DecryptedText text={t('hero.title')} className="" />
               </h1>
               <h2
                 className="text-xl md:text-3xl font-light tracking-[0.5em] md:tracking-[0.8em] mt-6 md:mt-8 uppercase select-none"
@@ -215,7 +215,7 @@ const ChapterHero = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 1 }}
-              className="max-w-2xl mx-auto mt-10 mb-10 text-base md:text-lg font-light leading-relaxed font-['Poppins']"
+              className="max-w-2xl mx-auto mt-10 mb-10 text-base md:text-lg font-light leading-relaxed"
               style={{ color: 'var(--text-body)' }}
             >
               {language === 'zh' ? (
@@ -284,7 +284,7 @@ const ChapterHero = () => {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute bottom-24 left-6 right-6 md:left-auto md:right-12 md:max-w-sm z-20 px-4 py-3 rounded-xl backdrop-blur-md text-sm font-['Poppins'] italic"
+              className="absolute bottom-24 left-6 right-6 md:left-auto md:right-12 md:max-w-sm z-20 px-4 py-3 rounded-xl backdrop-blur-md text-sm italic"
               style={{
                 background: 'var(--surface-scrim)',
                 border: '1px solid var(--card-glass-border)',

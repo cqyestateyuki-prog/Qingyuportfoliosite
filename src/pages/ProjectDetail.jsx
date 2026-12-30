@@ -10,7 +10,7 @@ import { motion } from 'framer-motion'
 //导入shadcn/ui组件库的UI组件
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { ArrowLeft, ArrowUp, ArrowUpRight, ZoomIn } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ZoomIn } from 'lucide-react'
 //导入Markdown渲染组件
 import ReactMarkdown from 'react-markdown'
 //导入项目数据获取函数
@@ -21,10 +21,191 @@ import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import DecryptedText from '../components/DecryptedText'
 import Media from '../components/Media'
+import GalleryDetail from './GalleryDetail'
+import ElarisDetail from './ElarisDetail'
 // 导入国际化
 import { useLanguage } from '../i18n'
 import { getLocalizedText, getLocalizedArray, localizeProject } from '../utils/localization'
-import { preprocessHighlightMarkers } from '../utils/highlight'
+import AdReview from '../components/gbk-demo/AdReview'
+import { preprocessHighlightMarkers, renderDiffAndHighlight, stripHighlightMarkers } from '../utils/highlight'
+import { thumbSrc } from '../utils/thumbs'
+
+const showcaseArrowStyle = {
+  background: 'var(--surface-scrim-strong)',
+  border: '1px solid var(--card-glass-border)',
+  color: 'var(--hud-fg)',
+}
+
+// Problem / Solution 两行:左边小标签,右边一句话。章节头和每组对比都用它。
+function ProblemSolution({ problem, solution, className = '', highlightColor, showDiff = true }) {
+  if (!problem && !solution) return null
+  const rows = [
+    problem && { label: 'Problem', text: problem, color: 'var(--text-body)', tone: 'violet' },
+    solution && { label: 'Solution', text: solution, color: 'var(--detail-heading, var(--text-hero))', tone: 'blue' },
+  ].filter(Boolean)
+  return (
+    <dl className={`grid items-baseline gap-x-6 gap-y-4 md:grid-cols-[120px_1fr] ${className}`}>
+      {rows.map((row) => (
+        <React.Fragment key={row.label}>
+          <dt>
+            <span className={`ktag ktag--sm ktag--${row.tone}`}>{row.label}</span>
+          </dt>
+          <dd className="text-lg leading-relaxed md:text-xl" style={{ color: row.color }}>
+            {renderDiffAndHighlight(row.text, highlightColor, showDiff)}
+          </dd>
+        </React.Fragment>
+      ))}
+    </dl>
+  )
+}
+
+// 整套页面一览:上面一张大图,下面一排缩略图(每个页面一张),点缩略图或左右箭头切换。
+// data: section.screens = [{ label, image }], section.screensCaption 可选
+function ScreenStrip({ screens, caption, onImageClick }) {
+  const [index, setIndex] = useState(0)
+  const stripRef = React.useRef(null)
+  const count = screens.length
+  const screen = screens[index]
+  const gallery = screens.map((s) => ({ src: s.image, alt: s.label }))
+  const go = (step) => setIndex((index + step + count) % count)
+
+  // 箭头切换时把当前缩略图滚进可见区(只横向滚这一条,不动页面)
+  useEffect(() => {
+    const strip = stripRef.current
+    const thumb = strip?.children[index]
+    if (!strip || !thumb) return
+    const left = thumb.offsetLeft - strip.offsetLeft
+    if (left < strip.scrollLeft || left + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollTo({ left: left - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' })
+    }
+  }, [index])
+
+  return (
+    <div className="mb-12">
+      {caption && (
+        <p className="mx-auto mb-6 max-w-3xl text-center text-base leading-relaxed md:text-lg" style={{ color: 'var(--text-body)' }}>{stripHighlightMarkers(caption)}</p>
+      )}
+      <div className="relative rounded-2xl p-3 md:p-6" style={{ background: 'var(--card-glass-bg)', border: '1px solid var(--card-glass-border)' }}>
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-xl">
+          <Media
+            src={screen.image}
+            alt={screen.label}
+            className="h-full w-full cursor-zoom-in object-contain"
+            onClick={() => onImageClick?.(gallery[index], gallery)}
+          />
+        </div>
+        <p className="mt-3 text-center text-sm font-medium" style={{ color: 'var(--detail-heading, var(--text-hero))' }}>
+          {screen.label} <span style={{ color: 'var(--hud-fg-muted)' }}>· {index + 1} / {count}</span>
+        </p>
+        <button type="button" aria-label="Previous screen" onClick={() => go(-1)}
+          className="absolute left-1 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:-left-5" style={showcaseArrowStyle}>
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <button type="button" aria-label="Next screen" onClick={() => go(1)}
+          className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:-right-5" style={showcaseArrowStyle}>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+      <div ref={stripRef} className="mt-4 flex gap-3 overflow-x-auto pb-2">
+        {screens.map((s, k) => (
+          <button
+            key={s.image}
+            type="button"
+            onClick={() => setIndex(k)}
+            aria-label={s.label}
+            aria-pressed={k === index}
+            className="w-32 flex-none cursor-pointer text-left md:w-36"
+          >
+            <span
+              className="block aspect-[16/10] overflow-hidden rounded-lg transition-opacity"
+              style={{ border: k === index ? '2px solid var(--detail-highlight, var(--text-accent))' : '1px solid var(--card-glass-border)', opacity: k === index ? 1 : 0.65 }}
+            >
+              <img src={thumbSrc(s.image)} onError={(e) => { e.currentTarget.src = s.image }} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            </span>
+            <span className="mt-1.5 block truncate text-xs" style={{ color: k === index ? 'var(--detail-heading, var(--text-hero))' : 'var(--hud-fg-muted)' }}>{s.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// 前后关系的标签(Iteration N / Solution)之间画箭头;工具名、Deep session、The kit 这类并列标签之间不画
+const isStepTab = (t) => /^(iteration|solution)\b/i.test(t.label)
+
+// 横向对比切换器:上面一排标签(First version / Today、Before / After…),下面一张大图,左右箭头切换。
+// data: section.tabs = [{ label, image, caption?, alt? }]
+
+function TabbedShowcase({ tabs, onImageClick, aspect = '16/10', blocks = false, highlightColor, showDiff = true }) {
+  const [index, setIndex] = useState(0)
+  const count = tabs.length
+  const tab = tabs[index]
+  const gallery = tabs.map((t) => ({ src: t.image, alt: stripHighlightMarkers(t.alt || t.label) }))
+  const go = (step) => setIndex((index + step + count) % count)
+
+  return (
+    <div className="mb-12">
+      <div
+        role="tablist"
+        className={`mx-auto mb-6 flex w-fit max-w-full overflow-x-auto ${blocks ? 'gap-2 px-1 pb-1.5 pt-1' : 'gap-1 rounded-xl p-1'}`}
+        style={blocks ? undefined : { background: 'var(--card-glass-bg)', border: '1px solid var(--card-glass-border)' }}
+      >
+        {tabs.map((t, k) => (
+          <React.Fragment key={t.label}>
+          {k > 0 && isStepTab(tabs[k - 1]) && isStepTab(t) && (
+            <ArrowRight aria-hidden="true" className="h-4 w-4 flex-none self-center" style={{ color: 'var(--hud-fg-muted)' }} />
+          )}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={k === index}
+            onClick={() => setIndex(k)}
+            className={blocks ? `ktab${/^solution\b/i.test(t.label) ? ' ktab--solution' : ''}${k === index ? ' ktab--on' : ''}` : 'cursor-pointer whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors md:px-6'}
+            style={
+              blocks
+                ? undefined
+                : k === index
+                  ? { background: 'var(--surface-scrim-strong)', color: 'var(--detail-heading, var(--text-hero))', boxShadow: '0 1px 2px rgba(0,0,0,0.08)' }
+                  : { color: 'var(--hud-fg-muted)' }
+            }
+          >
+            {renderDiffAndHighlight(t.label, highlightColor, showDiff)}
+          </button>
+          </React.Fragment>
+        ))}
+      </div>
+      <div className="relative rounded-2xl p-3 md:p-6" style={{ background: 'var(--card-glass-bg)', border: '1px solid var(--card-glass-border)' }}>
+        {/* aspect: 16/10 for app screenshots, 'video' (16/9) for slides */}
+        <div className={`${aspect === 'video' ? 'aspect-video' : 'aspect-[16/10]'} w-full overflow-hidden rounded-xl`}>
+          <Media
+            src={tab.image}
+            alt={stripHighlightMarkers(tab.alt || tab.label)}
+            className="h-full w-full cursor-zoom-in object-contain"
+            onClick={() => onImageClick?.(gallery[index], gallery)}
+          />
+        </div>
+        {count > 1 && (
+          <>
+            <button type="button" aria-label="Previous" onClick={() => go(-1)}
+              className="absolute left-1 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:-left-5" style={showcaseArrowStyle}>
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button type="button" aria-label="Next" onClick={() => go(1)}
+              className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full md:-right-5" style={showcaseArrowStyle}>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </>
+        )}
+      </div>
+      {/* 当前这一版的说明放在图下面 */}
+      {tab.caption && (
+        <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-relaxed" style={{ color: 'var(--text-body)' }}>
+          {renderDiffAndHighlight(tab.caption, highlightColor, showDiff)}
+        </p>
+      )}
+    </div>
+  )
+}
 
 // 辅助函数：从项目的 colors 中提取主色
 const getProjectHighlightColor = (project) => {
@@ -135,14 +316,9 @@ const getLightColorStyle = (project) => {
 
 // [[高亮]] 语法的预处理与 ImageGallery 共用同一份实现(见 utils/highlight)
 
-// 宣言大字:把 [[高亮]] 渲染成高亮色 span(关键词上品牌色)
-const renderManifestoLine = (line, color) =>
-  String(line).split(/(\[\[.+?\]\])/g).map((part, i) => {
-    const m = part.match(/^\[\[(.+?)\]\]$/);
-    return m
-      ? <span key={i} style={{ color, fontWeight: 600 }}>{m[1]}</span>
-      : <React.Fragment key={i}>{part}</React.Fragment>;
-  });
+// 宣言大字:把 [[高亮]] 渲染成高亮色 span(关键词上品牌色),把 {{改动}} 渲染成黄色字
+const renderManifestoLine = (line, color, showDiff = true) =>
+  renderDiffAndHighlight(String(line), color, showDiff);
 
 //ProjectDetail组件，展示单个项目的详细信息
 const ProjectDetail = () => {
@@ -162,6 +338,7 @@ const ProjectDetail = () => {
   const [allImages, setAllImages] = useState([])
   const [activeSection, setActiveSection] = useState('overview')
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [showV2Diff] = useState(false)
   
   // 获取项目的高亮颜色（使用原始数据）
   // 高亮色:夜版统一紫(--detail-highlight),日版回退到项目自己的高亮色
@@ -175,29 +352,31 @@ const ProjectDetail = () => {
 
   // ROLE / DURATION / TEAM / STACK 元信息(真实项目数据:优先 projects.js 的 meta 字段,缺省自动推断)
   const metaItems = project ? [
-    { label: t('project.metaRole'), value: rawProject?.meta?.role || project.role?.title || project.domain?.[0] },
-    { label: t('project.metaDuration'), value: rawProject?.meta?.duration || project.year },
+    { label: t('project.metaRole'), value: getLocalizedText(rawProject?.meta?.role, language) || project.role?.title || project.domain?.[0] },
+    { label: t('project.metaDuration'), value: getLocalizedText(rawProject?.meta?.duration, language) || project.year },
     {
       label: t('project.metaTeam'),
-      // 列出每位协作者及角色(取代"N 人团队");每个人名整体不换行,逐人折行如名单
+      // 列出每位协作者及角色(取代"N 人团队");逐人折行如名单,一人太长就在栏内折行,不压到右边 STACK 栏
       value: project.collaborators?.length ? (
         <span className="flex flex-col gap-0.5">
           {project.collaborators.map((c, i) => (
-            <span key={i} className="whitespace-nowrap">{c}</span>
+            <span key={i}>{c}</span>
           ))}
         </span>
-      ) : (rawProject?.meta?.team || (language === 'zh' ? '个人项目' : 'Solo project')),
+      ) : (getLocalizedText(rawProject?.meta?.team, language) || (language === 'zh' ? '个人项目' : 'Solo project')),
     },
     {
       label: t('project.metaStack'),
       value:
-        rawProject?.meta?.stack ||
+        getLocalizedText(rawProject?.meta?.stack, language) ||
         project.techTags?.slice(0, 3).map((tag) => tag.replace(/^#/, '')).join(' · '),
     },
   ].filter((m) => m.value) : []
 
   // TL;DR 速览:取项目 brief(简短事实型一句话,与下方 Overview 长简介区分)
   const tldr = project ? (getLocalizedText(project.brief, language) || '') : ''
+  // Kogna 式排版(pageStyle: 'calm'):块状序号/标签、更大的标题
+  const isCalm = rawProject?.pageStyle === 'calm'
 
   // 获取项目的主题色（用于日间版标签）
   const themeColor = rawProject ? getProjectHighlightColor(rawProject) : '#8B5CF6'
@@ -205,13 +384,13 @@ const ProjectDetail = () => {
   // 创建导航数据（动态构建，根据实际内容）
   const navigationSections = [
     // 首项跟着 overview.sectionTag 走：Kogna 那块其实是 The Problem，导航就不该写 Overview
-    { id: 'overview', title: rawProject?.overview?.sectionTag || 'Overview', icon: '📋' },
+    { id: 'overview', title: stripHighlightMarkers(getLocalizedText(rawProject?.overview?.sectionTag, language) || 'Overview'), icon: '📋' },
     // 只有当role存在时才添加
-    ...(project?.role ? [{ id: 'role', title: 'My Role', icon: '👤' }] : []),
+    ...(project?.role ? [{ id: 'role', title: stripHighlightMarkers(project.role.title || 'My Role'), icon: '👤' }] : []),
     // 添加所有章节
     ...project?.sections?.map(section => ({
       id: section.id,
-      title: section.title,
+      title: stripHighlightMarkers(section.title),
       icon: section.icon || '📌'
     })) || []
   ]
@@ -310,7 +489,7 @@ const ProjectDetail = () => {
         style={{ borderTop: '1px solid var(--hud-line)' }}
       >
         <p
-          className="text-xs md:text-sm lg:text-base font-medium uppercase tracking-[0.3em] mb-4 flex items-center gap-2 font-['Poppins']"
+          className="text-xs md:text-sm lg:text-base font-medium uppercase tracking-[0.3em] mb-4 flex items-center gap-2"
           style={{ color: 'var(--hud-fg-muted)' }}
         >
           <span style={{ color: 'var(--section-tag)' }}>✦</span> Why I&apos;m building this
@@ -318,10 +497,10 @@ const ProjectDetail = () => {
         <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
           {/* 没有六爻母题图时（如 Kogna），文字占满整行，不留右侧空白 */}
           <p
-            className="text-lg md:text-xl leading-[1.75] tracking-[0.01em] font-['Poppins'] flex-1"
+            className="text-lg md:text-xl leading-[1.75] tracking-[0.01em] flex-1"
             style={{ color: 'var(--text-body)' }}
           >
-            {renderManifestoLine(project.overview.whyIBuild, highlightColor)}
+            {renderManifestoLine(project.overview.whyIBuild, highlightColor, showV2Diff)}
           </p>
           {project.overview.whyIBuildHexagram && (
             <div className="shrink-0 flex flex-col items-center gap-3 mx-auto md:mx-0" aria-hidden="true">
@@ -352,7 +531,7 @@ const ProjectDetail = () => {
                 ))}
               </div>
               {project.overview.whyIBuildHexagramLabel && (
-                <p className="text-[12px] tracking-[0.4em] font-['Poppins']" style={{ color: projectAccent }}>
+                <p className="text-[12px] tracking-[0.4em]" style={{ color: projectAccent }}>
                   {project.overview.whyIBuildHexagramLabel}
                 </p>
               )}
@@ -426,7 +605,7 @@ const ProjectDetail = () => {
           )}
         </div>
         {caption && (
-          <figcaption className="mt-3 text-center text-sm italic text-gray-500">{caption}</figcaption>
+          <figcaption className="mt-3 text-center text-sm italic text-gray-500">{stripHighlightMarkers(caption)}</figcaption>
         )}
       </figure>
     )
@@ -446,7 +625,7 @@ const ProjectDetail = () => {
       >
         <h3
           className="text-xl font-semibold mb-4"
-          style={{ fontFamily: "'Poppins', 'Inter', sans-serif", color: 'var(--text-hero)' }}
+          style={{ fontFamily: 'var(--font-site)', color: 'var(--text-hero)' }}
         >
           {t('project.challenge')}
         </h3>
@@ -465,12 +644,12 @@ const ProjectDetail = () => {
                     {index + 1}
                   </span>
                 </div>
-                <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body)' }}>{item}</p>
+                <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body)' }}>{renderDiffAndHighlight(item, highlightColor, showV2Diff)}</p>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body)' }}>{challenge}</p>
+          <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body)' }}>{renderDiffAndHighlight(challenge, highlightColor, showV2Diff)}</p>
         )}
       </div>
     )
@@ -483,7 +662,7 @@ const ProjectDetail = () => {
           className="text-center rounded-2xl px-10 py-12 backdrop-blur-md"
           style={{ background: 'var(--surface-scrim)', border: '1px solid var(--card-glass-border)' }}
         >
-          <h1 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-hero)' }}>Project Not Found</h1>
+          <h1 className="text-3xl font-medium mb-4" style={{ color: 'var(--text-hero)' }}>Project Not Found</h1>
           <Link to="/">
             <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
               Back to Home
@@ -494,8 +673,17 @@ const ProjectDetail = () => {
     )
   }
 
+  // 画廊类项目(layout: 'gallery')走自己的长卷页面。放在所有 hooks 之后,切换项目时 hooks 顺序不变
+  if (rawProject.layout === 'elaris') return <ElarisDetail project={rawProject} />
+  if (rawProject.layout === 'gallery') return <GalleryDetail project={rawProject} />
+
+  const baseId = String(id || '').replace(/-v2$/, '')
+
   return (
-    <div className={`project-detail project-detail--${id} min-h-screen`}>
+    <div
+      className={`project-detail project-detail--${baseId}${rawProject?.pageStyle === 'calm' ? ' project-detail--calm' : ''} min-h-screen`}
+      style={{ '--detail-tag': projectAccent }}
+    >
       {/* ========== 顶部导航栏（与首页一致）========== */}
       <Navbar />
 
@@ -561,19 +749,22 @@ const ProjectDetail = () => {
           <span className="hidden md:block absolute -top-4 -left-3 w-5 h-5 border-t border-l pointer-events-none" style={{ borderColor: 'var(--hud-line-strong)' }} aria-hidden="true" />
           <span className="hidden md:block absolute -top-4 -right-3 w-5 h-5 border-t border-r pointer-events-none" style={{ borderColor: 'var(--hud-line-strong)' }} aria-hidden="true" />
 
-          {/* 标题(柔光)+ 副标题,左对齐贴合下方章节节奏 */}
+          {/* 仅保留单一正式版本，不在页面上暴露 V1/V2 切换条 */}
+
+          {/* 标题(柔光)+ 副标题,左对齐贴合下方章节节奏。
+              有 TL;DR 就不显示副标题(10-27 她定:两段紧挨着,说的是同一件事);副标题仍用在首页卡片 */}
           <h1
-            className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight mb-5 animate-fade-in font-['Poppins']"
+            className="text-4xl md:text-6xl font-medium leading-[1.05] tracking-tight mb-5 animate-fade-in"
             style={{ color: 'var(--text-hero)', textShadow: '0 0 40px var(--hud-glow)' }}
           >
-            <DecryptedText text={project.title} />
+            <DecryptedText text={stripHighlightMarkers(project.title)} />
           </h1>
-          {project.subtitle && (
+          {project.subtitle && (id === `${baseId}-v2` || !tldr) && (
             <p
-              className="text-lg md:text-xl font-light leading-relaxed max-w-2xl animate-fade-in-delay-1 font-['Poppins']"
+              className="text-lg md:text-xl font-light leading-relaxed max-w-3xl animate-fade-in-delay-1 mb-4"
               style={{ color: 'var(--text-body)' }}
             >
-              {project.subtitle}
+              {renderDiffAndHighlight(project.subtitle, highlightColor, showV2Diff)}
             </p>
           )}
 
@@ -581,17 +772,17 @@ const ProjectDetail = () => {
           {tldr && (
             <div className="mt-9">
               <p
-                className="text-xs md:text-sm lg:text-base font-medium uppercase tracking-[0.3em] mb-3 flex items-center gap-2 font-['Poppins']"
+                className="text-xs md:text-sm lg:text-base font-medium uppercase tracking-[0.3em] mb-3 flex items-center gap-2"
                 style={{ color: 'var(--hud-fg-muted)' }}
               >
                 <span style={{ color: 'var(--section-tag)' }}>✦</span> TL;DR
               </p>
               {/* 导语级字号：TL;DR 是电梯陈述,不该被排成正文 */}
               <p
-                className="text-lg md:text-xl lg:text-2xl leading-[1.6] tracking-[0.01em] font-['Poppins']"
+                className="text-lg md:text-xl lg:text-2xl leading-[1.6] tracking-[0.01em]"
                 style={{ color: 'var(--text-hero)' }}
               >
-                {renderManifestoLine(tldr, highlightColor)}
+                {renderManifestoLine(tldr, highlightColor, showV2Diff)}
               </p>
             </div>
           )}
@@ -605,12 +796,14 @@ const ProjectDetail = () => {
               {metaItems.map(({ label, value }) => (
                 <div key={label}>
                   <p
-                    className="text-xs md:text-sm lg:text-base font-medium tracking-[0.25em] uppercase mb-1.5 font-['Poppins']"
+                    className="text-xs md:text-sm lg:text-base font-medium tracking-[0.25em] uppercase mb-1.5"
                     style={{ color: 'var(--hud-fg-muted)' }}
                   >
                     {label}
                   </p>
-                  <p className="text-lg md:text-xl font-normal tracking-[0.01em]" style={{ color: 'var(--text-hero)' }}>{value}</p>
+                  <p className="text-lg md:text-xl font-normal tracking-[0.01em]" style={{ color: 'var(--text-hero)' }}>
+                    {typeof value === 'string' ? renderDiffAndHighlight(value, highlightColor, showV2Diff) : value}
+                  </p>
                 </div>
               ))}
             </div>
@@ -710,15 +903,15 @@ const ProjectDetail = () => {
             )}
 
             {/* Kogna:首图跳转线上产品 */}
-            {project.id === 'kogna' && (
+            {(project.id === 'kogna' || project.id === 'kogna-v2') && (
               <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
                 <a
-                  href="https://kogna.io/"
+                  href="https://kbaso.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center px-8 py-4 bg-white/90 backdrop-blur-sm text-[#0a1628] font-semibold rounded-xl hover:bg-white hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl border border-white/50"
                 >
-                  Visit Kogna
+                  Visit Kbaso
                   <svg className="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
@@ -760,6 +953,40 @@ const ProjectDetail = () => {
               </div>
             )}
 
+            {/* GBK Parts:首图跳转线上商城 */}
+            {(project.id === 'gbkparts' || project.id === 'gbkparts-v2') && (
+              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+                <a
+                  href="https://gbkparts.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-8 py-4 bg-white/90 backdrop-blur-sm text-[#3f5c22] font-semibold rounded-xl hover:bg-white hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl border border-white/50"
+                >
+                  Visit GBK Parts
+                  <svg className="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            )}
+
+            {/* Side Pocket:首图跳转线上产品 */}
+            {project.id === 'side-pocket' && (
+              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+                <a
+                  href="https://side-pocket-app.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-8 py-4 bg-white/90 backdrop-blur-sm text-[#191A2B] font-semibold rounded-xl hover:bg-white hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl border border-white/50"
+                >
+                  Visit Side Pocket
+                  <svg className="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            )}
+
             {/* Vhay:首图跳转线上产品 */}
             {project.id === 'vhay' && (
               <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
@@ -778,6 +1005,32 @@ const ProjectDetail = () => {
             )}
           </div>
 
+            {/* overview.buttons:首图下一排外链(Live Site / GitHub)。首图上已有浮钮的项目跳过线上那颗,免得重复 */}
+            {(() => {
+              const hasHeroLink = ['kogna', 'kogna-v2', 'hexaedge', 'sparkup', 'ai-community-platform', 'stumbldoor', 'gbkparts', 'gbkparts-v2', 'side-pocket', 'vhay'].includes(project.id)
+              const links = (project.overview.buttons || []).filter(
+                (b) => b.url && !(hasHeroLink && (b.type === 'primary' || b.type === 'external'))
+              )
+              if (!links.length) return null
+              return (
+                <div className="-mt-4 mb-12 flex flex-wrap justify-center gap-3">
+                  {links.map((b) => (
+                    <a
+                      key={b.url}
+                      href={b.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-70"
+                      style={{ color: `var(--detail-heading, ${darkColor})`, border: '1px solid var(--hud-line-strong)' }}
+                    >
+                      {b.label || b.text}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              )
+            })()}
+
             {/* Why I'm building this：动机段落，挂在产品大图之下（hero 只负责"是什么"） */}
             <WhyIBuild />
 
@@ -794,7 +1047,7 @@ const ProjectDetail = () => {
             {/* Main Title */}
             {project.overview.mainTitle && (
               <h2
-                className="text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold mb-4 md:mb-6 leading-tight"
+                className="detail-h2 text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-medium mb-4 md:mb-6 leading-tight"
                 style={{ color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})` }}
               >
                 {project.overview.mainTitle}
@@ -897,7 +1150,7 @@ const ProjectDetail = () => {
                 />
                 {project.overview.mainImage.caption && (
                   <figcaption className="mt-3 text-sm text-gray-500 text-center leading-relaxed">
-                    {project.overview.mainImage.caption}
+                    {stripHighlightMarkers(project.overview.mainImage.caption)}
                   </figcaption>
                 )}
               </figure>
@@ -920,10 +1173,10 @@ const ProjectDetail = () => {
 
               {/* Main Title */}
               <h2
-                className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4 md:mb-6 leading-tight"
+                className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium mb-4 md:mb-6 leading-tight"
                 style={{
                   color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})`,
-                  fontFamily: "'Poppins', 'Inter', sans-serif"
+                  fontFamily: 'var(--font-site)'
                 }}
               >
                 {project.role.title?.toUpperCase() || 'MY ROLE'}
@@ -967,20 +1220,32 @@ const ProjectDetail = () => {
                 <div 
                   className="detail-accent-text text-xs md:text-sm lg:text-base font-semibold uppercase tracking-[2px] mb-3 md:mb-4"
                 >
-                  {section.sectionTag || section.title}
+                  {renderDiffAndHighlight(section.sectionTag || section.title, highlightColor, showV2Diff)}
                 </div>
               )}
               
               {/* Main Title (大标题) - 如果有 mainTitle 就显示 mainTitle，否则显示 title */}
               <h2 
-                className="text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold mb-4 md:mb-6 leading-tight"
+                className="detail-h2 text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-medium mb-4 md:mb-6 leading-tight"
                 style={{ 
                   color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})`,
-                  fontFamily: "'Poppins', 'Inter', sans-serif"
+                  fontFamily: 'var(--font-site)'
                 }}
               >
-                {section.mainTitle || section.title}
+                {renderDiffAndHighlight(section.mainTitle || section.title, highlightColor, showV2Diff)}
               </h2>
+
+              {/* 图放在标题下面、正文前面(项目数据 imagesPosition: 'top',如 Challenge 的调研幻灯片) */}
+              {section.imagesPosition === 'top' && section.images?.length > 0 && (
+                <div className="mb-8 md:mb-10">
+                  <SmartImageDisplay
+                    images={section.images}
+                    onImageClick={(image) => handleImageClick(image, section.images)}
+                    displayMode={section.imageDisplayMode || 'single'}
+                    highlightColor={highlightColor}
+                  />
+                </div>
+              )}
               
               {/* Brief Content (100-150字正文) */}
               {section.briefContent && (
@@ -1003,14 +1268,41 @@ const ProjectDetail = () => {
                         </strong>
                       );
                     },
+                      code: ({children}) => {
+                        const txt = Array.isArray(children) ? children.join('') : String(children || '');
+                        if (txt.startsWith('V2DIFF:')) {
+                          return <mark className="v2-diff-mark">{txt.slice(7)}</mark>;
+                        }
+                        return <code>{children}</code>;
+                      },
                       highlight: ({children}) => <span className="font-bold" style={{ color: highlightColor }}>{children}</span>
                     }}
                     rehypePlugins={[]}
                     remarkPlugins={[]}
                   >
-                    {preprocessHighlightMarkers(section.briefContent)}
+                    {preprocessHighlightMarkers(section.briefContent, showV2Diff)}
                   </ReactMarkdown>
                 </div>
+              )}
+
+              {/* Problem / Solution(章节级) */}
+              <ProblemSolution problem={section.problem} solution={section.solution} className="mt-6" highlightColor={highlightColor} showDiff={showV2Diff} />
+
+              {/* 要点列表(如 Challenge 的调研发现) */}
+              {section.bullets?.length > 0 && (
+                <ul className="mt-6 list-disc space-y-2 pl-5 text-base leading-relaxed md:text-lg" style={{ color: 'var(--text-body)' }}>
+                  {section.bullets.map((item, k) => <li key={k}>{renderDiffAndHighlight(item, highlightColor, showV2Diff)}</li>)}
+                </ul>
+              )}
+
+              {/* 用户原话(Problem 下面的一句引语) */}
+              {section.quote && (
+                <blockquote
+                  className="mt-8 text-xl font-medium leading-snug md:text-2xl"
+                  style={{ color: 'var(--detail-heading, var(--text-hero))', fontFamily: 'var(--font-site)' }}
+                >
+                  “{renderDiffAndHighlight(section.quote, highlightColor, showV2Diff)}”
+                </blockquote>
               )}
 
               {/* 章节自己的 The Challenge 卡片(如 The Problem) */}
@@ -1031,6 +1323,102 @@ const ProjectDetail = () => {
 
             {section.embed?.src && (
               <SectionEmbed embed={section.embed} link={section.link} caption={section.embed.caption} />
+            )}
+
+            {/* 大号 How might we 问句,居中 */}
+            {section.hmw && (
+              <p
+                className="mx-auto my-16 max-w-3xl text-center text-3xl font-medium leading-tight md:my-20 md:text-4xl"
+                style={{ color: 'var(--detail-heading, var(--text-hero))', fontFamily: 'var(--font-site)' }}
+              >
+                {renderDiffAndHighlight(section.hmw, highlightColor, showV2Diff)}
+              </p>
+            )}
+
+            {/* 整套页面一览(大图 + 缩略图条);section.tabsFirst 或 section.screensAfterImages 时排到后面 */}
+            {!section.tabsFirst && !section.screensAfterImages && section.screens?.length > 0 && <ScreenStrip screens={section.screens} caption={section.screensCaption} onImageClick={handleImageClick} />}
+
+            {/* 横向对比:Iteration / Solution 标签切换 */}
+            {section.tabs?.length > 0 && (
+              <>
+                {section.tabsTitle && (
+                  <h3
+                    className="detail-h3 mb-6 text-xl font-bold md:text-2xl"
+                    style={{ color: 'var(--detail-heading, var(--text-hero))', fontFamily: 'var(--font-site)' }}
+                  >
+                    {renderDiffAndHighlight(section.tabsTitle, highlightColor, showV2Diff)}
+                  </h3>
+                )}
+                <TabbedShowcase tabs={section.tabs} onImageClick={handleImageClick} aspect={section.tabsAspect} blocks={isCalm} highlightColor={highlightColor} showDiff={showV2Diff} />
+              </>
+            )}
+
+            {/* 一个章节里的多组对比:每组一个小标题 + 一句话 + 自己的标签切换(如一个 Problem 下的几个功能) */}
+            {section.showcases?.length > 0 && (
+              <div className={`space-y-16 md:space-y-20 ${section.tabs?.length ? 'mt-16 md:mt-20' : ''}`}>
+                {section.showcases.map((block, k) => (
+                  <div key={block.title || k}>
+                    {section.showcaseNumbers !== false && (
+                      <p className="mb-2 text-xs font-medium uppercase tracking-[0.3em] md:text-sm" style={{ color: 'var(--section-tag)' }}>
+                        {(k + 1).toString().padStart(2, '0')}
+                      </p>
+                    )}
+                    <h3
+                      className="detail-h3 mb-2 text-xl font-bold md:text-2xl"
+                      style={{ color: 'var(--detail-heading, var(--text-hero))', fontFamily: 'var(--font-site)' }}
+                    >
+                      {renderDiffAndHighlight(block.title, highlightColor, showV2Diff)}
+                    </h3>
+                    {block.text && (
+                      <p className="mb-8 text-base leading-relaxed md:text-lg" style={{ color: 'var(--text-body)' }}>
+                        {renderDiffAndHighlight(block.text, highlightColor, showV2Diff)}
+                      </p>
+                    )}
+                    <ProblemSolution problem={block.problem} solution={block.solution} className="mb-8" highlightColor={highlightColor} showDiff={showV2Diff} />
+                    {block.tabs?.length > 0 && (
+                      <TabbedShowcase tabs={block.tabs} onImageClick={handleImageClick} blocks={isCalm} highlightColor={highlightColor} showDiff={showV2Diff} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {section.tabsFirst && !section.screensAfterImages && section.screens?.length > 0 && (
+              <div className="mt-16 md:mt-20">
+                <ScreenStrip screens={section.screens} caption={section.screensCaption} onImageClick={handleImageClick} />
+              </div>
+            )}
+
+            {/* 数字卡(Impact) */}
+            {section.stats?.length > 0 && (
+              <div className={`mb-12 grid gap-4 sm:grid-cols-2 ${section.stats.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+                {section.stats.map((stat, k) => (
+                  <div key={k} className="rounded-2xl p-6" style={{ background: 'var(--card-glass-bg)', border: '1px solid var(--card-glass-border)' }}>
+                    <div className="mb-3 text-4xl font-medium md:text-5xl" style={{ color: 'var(--detail-heading, var(--text-hero))', fontFamily: 'var(--font-site)' }}>
+                      {renderDiffAndHighlight(stat.value, highlightColor, showV2Diff)}
+                    </div>
+                    <p className="text-sm leading-relaxed md:text-base" style={{ color: 'var(--text-body)' }}>
+                      {renderDiffAndHighlight(stat.label, highlightColor, showV2Diff)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 两栏短文(What I learned / If I had more time) */}
+            {section.columns?.length > 0 && (
+              <div className="mb-12 grid gap-8 md:grid-cols-2">
+                {section.columns.map((col, k) => (
+                  <div key={k}>
+                    <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] md:text-sm" style={{ color: 'var(--section-tag)' }}>
+                      {renderDiffAndHighlight(col.label, highlightColor, showV2Diff)}
+                    </p>
+                    <p className="text-lg leading-relaxed md:text-xl" style={{ color: 'var(--detail-heading, var(--text-hero))' }}>
+                      {renderDiffAndHighlight(col.text, highlightColor, showV2Diff)}
+                    </p>
+                  </div>
+                ))}
+              </div>
             )}
 
             {/* 只在非交替模式下显示完整文字内容（保留原有功能） */}
@@ -1107,16 +1495,16 @@ const ProjectDetail = () => {
                     <div key={idx} className="space-y-6">
                       <div>
                         <div
-                          className="text-5xl md:text-6xl font-bold mb-6"
+                          className="text-5xl md:text-6xl font-medium mb-6"
                           style={{ color: highlightColor }}
                         >
                           {(idx + 1).toString().padStart(2, '0')}
                         </div>
                         <h3
-                          className="text-2xl md:text-3xl font-bold mb-4"
+                          className="text-2xl md:text-3xl font-medium mb-4"
                           style={{
                             color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})`,
-                            fontFamily: "'Poppins', 'Inter', sans-serif"
+                            fontFamily: 'var(--font-site)'
                           }}
                         >
                           {feature.name}
@@ -1164,16 +1552,16 @@ const ProjectDetail = () => {
                       {/* 左侧/右侧：数字和文字描述 */}
                       <div className="flex-1 space-y-4">
                         <div 
-                          className="text-5xl md:text-6xl font-bold mb-6"
+                          className="text-5xl md:text-6xl font-medium mb-6"
                           style={{ color: highlightColor }}
                         >
                           {(idx + 1).toString().padStart(2, '0')}
                         </div>
                         <h3 
-                          className="text-2xl md:text-3xl font-bold mb-4"
+                          className="text-2xl md:text-3xl font-medium mb-4"
                           style={{
                             color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})`,
-                            fontFamily: "'Poppins', 'Inter', sans-serif"
+                            fontFamily: 'var(--font-site)'
                           }}
                         >
                           {feature.name}
@@ -1231,7 +1619,7 @@ const ProjectDetail = () => {
                 </div>
               ) : (
                 // 三列玻璃卡(HUD 序号 + 左对齐)
-                <div className="grid md:grid-cols-3 gap-6 mb-12">
+                <div className={`grid ${section.cardColumns === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'} gap-6 mb-12`}>
                   {section.features.map((feature, idx) => (
                     <div
                       key={idx}
@@ -1243,14 +1631,15 @@ const ProjectDetail = () => {
                       }}
                     >
                       <p
-                        className="text-xs md:text-sm lg:text-base font-medium tracking-[0.3em] uppercase mb-3 font-['Poppins']"
+                        className="text-xs md:text-sm lg:text-base font-medium tracking-[0.3em] uppercase mb-3"
                         style={{ color: 'var(--section-tag)' }}
                       >
-                        ✦ {(idx + 1).toString().padStart(2, '0')}
+                        {/* 卡片眉题:有 label(如 My role / Problem)就显示 label,否则显示序号 */}
+                        ✦ {feature.label || (idx + 1).toString().padStart(2, '0')}
                       </p>
                       <h4
                         className="text-lg font-semibold mb-2.5 leading-snug"
-                        style={{ color: highlightColor, fontFamily: "'Poppins', 'Inter', sans-serif" }}
+                        style={{ color: highlightColor, fontFamily: 'var(--font-site)' }}
                       >
                         {feature.name}
                       </h4>
@@ -1307,7 +1696,7 @@ const ProjectDetail = () => {
                           className="text-xl font-semibold mb-4" 
                           style={{ 
                             color: `var(--detail-heading, ${getProjectDarkColor(rawProject)})`,
-                            fontFamily: "'Poppins', 'Inter', sans-serif"
+                            fontFamily: 'var(--font-site)'
                           }}
                         >
                           {group.title}
@@ -1329,7 +1718,7 @@ const ProjectDetail = () => {
               </div>
             ) : (
               // 向后兼容：如果只有 images 和 imageDisplayMode，使用原有逻辑
-              section.images && section.images.length > 0 && (
+              section.images && section.images.length > 0 && section.imagesPosition !== 'top' && (
                 <SmartImageDisplay
                   images={section.images}
                   onImageClick={(image) => handleImageClick(image, section.images)}
@@ -1339,6 +1728,12 @@ const ProjectDetail = () => {
                   overlay={section.link?.url && !section.embed?.src ? <SectionLinkButton link={section.link} /> : null}
                 />
               )
+            )}
+            {section.demo === 'ad-review' && <AdReview />}
+            {section.screensAfterImages && section.screens?.length > 0 && (
+              <div className="mt-14 md:mt-16">
+                <ScreenStrip screens={section.screens} caption={section.screensCaption} onImageClick={handleImageClick} />
+              </div>
             )}
           </div>
         </section>

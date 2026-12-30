@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GBK Parts design system</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Colors, type, buttons, forms and before-and-after pages from the GBK Parts B2B website.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/logo.webp">
+<!-- system.css is extracted from the live theme by scripts/visuals/gbk-ui-kit/build.py -->
+<link rel="stylesheet" href="system.css">
+<style>
+  /* Page layout only. Every size, color and radius below comes from the variables in system.css. */
+  @font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(assets/inter.woff2) format('woff2')}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--gbk-white);color:var(--gbk-text);font:400 var(--fs-base)/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+  h1{font-size:var(--fs-xl);line-height:1.25;font-weight:700;color:var(--gbk-white)}
+  h2{font-size:var(--fs-lg);line-height:1.25;font-weight:700;color:var(--gbk-ink)}
+  h3{font-size:var(--fs-base);line-height:1.25;font-weight:700;color:var(--gbk-ink)}
+  a{color:var(--gbk-green-dark)}
+  code{font:400 var(--fs-sm)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gbk-muted)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .note{font-size:var(--fs-sm);color:var(--gbk-muted)}
+
+  .top{background:var(--gbk-ink);color:var(--gbk-white)}
+  .bar{display:flex;align-items:center;gap:24px;min-height:72px}
+  .bar img{width:44px;height:44px;display:block}
+  .bar nav{display:flex;gap:4px 24px;flex-wrap:wrap;margin-left:auto}
+  .bar nav a{color:var(--gbk-white);font-size:var(--fs-sm);font-weight:600;text-decoration:none;padding:8px 0}
+  .bar nav a:hover{color:var(--gbk-green)}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:end;padding:64px 0}
+  .intro p{margin-top:12px;color:var(--gbk-line-strong);max-width:520px}
+  .intro .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .count{width:100%;border-collapse:collapse}
+  .count th,.count td{text-align:left;padding:12px 0;border-top:1px solid var(--gbk-ink-2);font-weight:400;font-size:var(--fs-base);color:var(--gbk-line-strong)}
+  .count td{text-align:right;font-size:var(--fs-lg);font-weight:700;white-space:nowrap;color:var(--gbk-muted);padding-left:24px}
+  .count td:last-child{color:var(--gbk-white)}
+  .count thead th,.count thead td{border:0;padding:0 0 8px;font-size:var(--fs-sm);font-weight:400;color:var(--gbk-line-strong)!important}
+  .top .note{color:var(--gbk-line-strong);margin-top:12px}
+
+  section{padding:64px 0;border-bottom:1px solid var(--gbk-line)}
+  section>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 48px;align-items:start}
+  .head p{margin-top:8px;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .sub{margin:32px 0 12px}
+  .sub:first-child{margin-top:0}
+
+  /* before / after */
+  .tools{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;margin-bottom:16px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:8px}
+  .seg button{min-height:36px;padding:0 16px;font:600 var(--fs-sm)/1 Inter,Arial,sans-serif;color:var(--gbk-text);background:var(--gbk-white);border:1px solid var(--gbk-line-strong);border-radius:var(--r-sm);cursor:pointer}
+  .seg button:hover{border-color:var(--gbk-ink)}
+  .seg button[aria-pressed=true]{background:var(--gbk-ink);border-color:var(--gbk-ink);color:var(--gbk-white)}
+  .cmp{--x:0%;position:relative;overflow:hidden;border:1px solid var(--gbk-line);border-radius:var(--r);background:var(--gbk-bg);aspect-ratio:1366/960;touch-action:pan-y}
+  .cmp[data-dev=mobile]{aspect-ratio:562/1100;max-width:400px;margin:0 auto}
+  .cmp img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+  .cmp .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--gbk-white);pointer-events:none}
+  .cmp .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--gbk-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0a0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat;border:1px solid var(--gbk-line-strong)}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .cmp:has(input:focus-visible){outline:2px solid var(--gbk-green);outline-offset:2px}
+
+  /* color */
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .sw button{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;text-align:left;font:inherit;color:inherit;background:var(--gbk-white);border:1px solid var(--gbk-line);border-radius:var(--r);overflow:hidden;cursor:pointer}
+  .sw button:hover{border-color:var(--gbk-ink)}
+  .sw i{display:block;height:64px;border-bottom:1px solid var(--gbk-line)}
+  .sw span{display:block;padding:12px}
+  .sw b{display:block;color:var(--gbk-ink);font-weight:700}
+  .sw small{display:block;font-size:var(--fs-sm);color:var(--gbk-muted)}
+
+  /* type */
+  .ty{border-top:1px solid var(--gbk-line)}
+  .ty>div{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 32px;align-items:center;padding:16px 0;border-bottom:1px solid var(--gbk-line)}
+  .ty p{color:var(--gbk-ink);line-height:1.25}
+  .ty dd{font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .ty dt{font-weight:700;color:var(--gbk-ink)}
+
+  /* space */
+  .sp{display:flex;flex-wrap:wrap;gap:24px;align-items:end}
+  .sp li{list-style:none;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .sp i{display:block;background:var(--gbk-green);margin-bottom:8px}
+  .rad{display:flex;flex-wrap:wrap;gap:24px}
+  .rad li{list-style:none;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .rad i{display:block;width:120px;height:64px;margin-bottom:8px;background:var(--gbk-bg);border:1px solid var(--gbk-line-strong)}
+
+  /* states */
+  #buttons>.wrap{grid-template-columns:minmax(0,1fr)}
+  #buttons .head p{max-width:560px}
+  .scroll{overflow-x:auto;margin:-4px;padding:4px}
+  .st{border-collapse:collapse;min-width:850px;width:100%}
+  .st th{font-size:var(--fs-sm);text-align:left;font-weight:600;color:var(--gbk-muted);padding:12px 12px 12px 0}
+  .st tbody th{width:160px}
+  .st tbody th{color:var(--gbk-ink)}
+  .st td{padding:12px 12px 12px 0}
+  .st tr{border-bottom:1px solid var(--gbk-line)}
+  .st small{display:block;font-weight:400;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .st button{white-space:nowrap}
+  .swipe{display:none}
+  .fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .fs label{display:block;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .fs input{margin-top:8px;color:var(--gbk-text)}
+  .msg{display:grid;gap:12px}
+  .msg>div{margin:0!important}
+  .badges{display:flex;flex-wrap:wrap;gap:24px 32px}
+  .badges li{list-style:none;font-size:var(--fs-sm);color:var(--gbk-muted)}
+  .badges .gbk-stock-badge,.badges .gbk-status{margin:0 0 8px}
+
+  /* in use */
+  .use{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+  .woocommerce ul.products{list-style:none;margin:0;padding:0}
+  .woocommerce ul.products li.product{position:relative;width:100%}
+  .woocommerce ul.products li.product img{display:block;width:100%;height:auto}
+  .woocommerce ul.products li.product a.woocommerce-loop-product__link{text-decoration:none;color:inherit}
+  .woocommerce ul.products li.product .price{display:block}
+  .woocommerce ul.products li.product a.button{text-decoration:none}
+  .woocommerce ul.products li.product .gbk-qty-stepper{width:100%;margin:8px 0 0}
+  .gbk-card-cross-ref{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quote{border:1px solid var(--gbk-line);border-radius:var(--r);padding:24px}
+  .quote h3{font-size:var(--fs-lg)}
+  .quote>p{margin:4px 0 16px}
+  ::placeholder{color:var(--gbk-muted);opacity:1}
+
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+  .rules p{margin-top:4px}
+  footer{padding:48px 0 64px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+  footer a{font-weight:600}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  @media (max-width:900px){
+    section>.wrap,.intro{grid-template-columns:minmax(0,1fr)}
+    .intro{gap:32px;padding:40px 0}
+    section{padding:48px 0}
+    .use{grid-template-columns:minmax(0,1fr);gap:32px}
+    .use .woocommerce{max-width:300px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .bar{align-items:flex-start;padding-top:12px;padding-bottom:12px;flex-direction:column;gap:8px}
+    .bar nav{margin:0}
+    .ty>div,.rules,.fs{grid-template-columns:minmax(0,1fr)}
+    .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .swipe{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <img src="assets/logo.webp" alt="GBK Parts" width="44" height="44">
+      <nav aria-label="Sections">
+        <a href="#compare">Before and after</a><a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#in-use">In use</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1>GBK Parts design system</h1>
+        <p>GBK Parts sells heavy-duty truck parts online. These are the styles behind its B2B website. I designed the system and built it into the WordPress theme with Claude Code.</p>
+        <div class="go">
+          <a class="gbk-btn gbk-btn-primary" href="https://gbkparts.com/" target="_blank" rel="noopener">Visit gbkparts.com</a>
+          <a class="gbk-btn gbk-btn-outline-dark" href="/project/gbkparts">Read the case study</a>
+        </div>
+      </div>
+      <div>
+        <table class="count">
+          <thead><tr><th scope="col">December 2026</th><td>Before</td><td>Now</td></tr></thead>
+          <tbody>
+            <tr><th scope="row">Text sizes on screen</th><td>30</td><td>4</td></tr>
+            <tr><th scope="row">Hard-coded hex colors</th><td>1,085</td><td>13</td></tr>
+            <tr><th scope="row">Corner radius sizes</th><td>14</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Text sizes measured on 20 pages, desktop and phone, without page titles, headings on the four marketing pages, card-network logos and hidden controls. The home page is not in that count. Hex colors and radii counted in the two theme stylesheets. The 13 left are card logos and image masks. Translucent overlays and full circles are not counted.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="compare"><div class="wrap">
+  <div class="head"><h2>Before and after</h2><p>The large page titles stayed as they were. The changes are in text sizes, spacing, buttons and section headings. On a phone, the old brake drums page was cut off on the right. Switch pages, or drag across the picture. The left side is before.</p></div>
+  <div>
+    <div class="tools">
+      <div class="seg" id="pages" role="group" aria-label="Page">
+        <button type="button" data-v="cart" aria-pressed="true">Cart</button><button type="button" data-v="article" aria-pressed="false">Article</button><button type="button" data-v="drums" aria-pressed="false">Brake drums</button>
+      </div>
+      <div class="seg" id="when" role="group" aria-label="Version">
+        <button type="button" data-v="100" aria-pressed="false">Before</button><button type="button" data-v="0" aria-pressed="true">After</button>
+      </div>
+      <div class="seg" id="devs" role="group" aria-label="Screen">
+        <button type="button" data-v="desktop" aria-pressed="true">Desktop</button><button type="button" data-v="mobile" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+    <div class="cmp" id="cmp" data-dev="desktop">
+      <img class="a" src="shots/cart-desktop-after.webp" alt="Cart page after the change" draggable="false">
+      <img class="b" src="shots/cart-desktop-before.webp" alt="Cart page before the change" draggable="false">
+      <span class="line" hidden></span>
+      <input type="range" min="0" max="100" value="0" aria-label="Show more of the before or after page">
+    </div>
+  </div>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <div class="head"><h2>Color</h2><p>Each color has a set role. Click one to copy its variable.</p></div>
+  <div id="colors"></div>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <div class="head"><h2>Type</h2><p>One family, Inter, in four sizes. This page uses the same four. The title at the top of a page is larger, in bold capitals.</p></div>
+  <div>
+    <dl class="ty">
+      <div><p style="font-size:var(--fs-xl);font-weight:800;color:var(--gbk-green)">$106.00</p><div><dt>28</dt><dd>Product price, order total</dd><dd><code>--fs-xl</code></dd></div></div>
+      <div><p style="font-size:var(--fs-lg);font-weight:700">Which brake chamber goes where</p><div><dt>22</dt><dd>Product titles, section titles, list prices on desktop (16 on phones)</dd><dd><code>--fs-lg</code></dd></div></div>
+      <div><p style="font-size:var(--fs-base);font-weight:400">Fits 22.5″ and 24.5″ wheels with a 10-lug, 11.25″ bolt circle.</p><div><dt>16</dt><dd>Body text, navigation, large buttons, form fields</dd><dd><code>--fs-base</code></dd></div></div>
+      <div><p style="font-size:var(--fs-sm);font-weight:400;color:var(--gbk-muted)">In-stock orders leave our warehouse within 1–2 business days</p><div><dt>14</dt><dd>All small text: notes, badges, table headers</dd><dd><code>--fs-sm</code></dd></div></div>
+    </dl>
+    <h3 class="sub">Weight</h3>
+    <dl class="ty">
+      <div><p style="font-weight:400">Slack adjuster, 28 spline</p><div><dt>400</dt><dd>Body text</dd></div></div>
+      <div><p style="font-weight:600">Slack adjuster, 28 spline</p><div><dt>600</dt><dd>Navigation, row labels, part-number links</dd></div></div>
+      <div><p style="font-weight:700">Slack adjuster, 28 spline</p><div><dt>700</dt><dd>Section headings and buttons</dd></div></div>
+      <div><p style="font-weight:800;color:var(--gbk-green)">$90.00</p><div><dt>800</dt><dd>Page titles, prices, order totals</dd></div></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="space"><div class="wrap">
+  <div class="head"><h2>Corners and spacing</h2><p>Small corners for things you press or type in, larger ones for things that hold content.</p></div>
+  <div>
+    <ul class="rad">
+      <li><i style="border-radius:var(--r-sm)"></i>4 px, buttons, fields, badges<br><code>--r-sm</code></li>
+      <li><i style="border-radius:var(--r)"></i>8 px, cards and panels<br><code>--r</code></li>
+    </ul>
+    <h3 class="sub">Spacing</h3>
+    <ul class="sp" id="space-list"></ul>
+  </div>
+</div></section>
+
+<section id="buttons"><div class="wrap">
+  <div class="head"><h2>Buttons</h2><p>Two main heights: 48, and 36 for buttons in a row. Product cards on phones use 40. The first column is live, so hover it or tab to it.</p><p class="swipe">Swipe the table to see every state.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Button states"><table class="st" id="btns">
+    <thead><tr><th scope="col"><span class="vh">Button</span></th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Disabled</th></tr></thead><tbody></tbody>
+  </table></div>
+</div></section>
+
+<section id="forms"><div class="wrap">
+  <div class="head"><h2>Forms and messages</h2><p>Text in fields is 16 px, so phones don’t zoom in when a buyer taps one.</p></div>
+  <div>
+    <div class="fs gbk-quote-form">
+      <label>Empty<input type="text" placeholder="Company"></label>
+      <label>Focus<input class="is-focus" type="text" placeholder="Company"></label>
+      <label>Filled<input type="text" value="Garden State Fleet"></label>
+    </div>
+    <h3 class="sub">Messages</h3>
+    <div class="msg">
+      <div class="gbk-help__ok"><strong>Request sent.</strong> We’ll reply by email within one business day. A copy is on its way to your inbox.</div>
+      <div class="gbk-help__err">Please add your email so we can reply.</div>
+    </div>
+    <h3 class="sub">Badges</h3>
+    <ul class="badges">
+      <li><span class="gbk-stock-badge gbk-stock-badge--in">In stock: 10</span><br>Product card</li>
+      <li><span class="gbk-status gbk-status--done">Active</span><br>Wholesale account</li>
+      <li><span class="gbk-status gbk-status--hold">Pending</span><br>Wholesale account</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="in-use"><div class="wrap">
+  <div class="head"><h2>In use</h2><p>A product card and the quote form. Both work here, but nothing is ordered or sent.</p></div>
+  <div class="use">
+    <div class="woocommerce"><ul class="products"><li class="product" id="card">
+      <a class="woocommerce-LoopProduct-link woocommerce-loop-product__link" href="https://gbkparts.com/product/b-1308q-gbk-brake-shoe-kit-15-x-4-23k-meritor-q-front/" target="_blank" rel="noopener">
+        <img src="assets/b-1308q.webp" width="300" height="300" alt="Brake shoe kit with hardware">
+        <span class="gbk-stock-badge gbk-stock-badge--in">In Stock: 10</span>
+        <p class="gbk-card-cross-ref"><span class="gbk-card-cross-ref__label">Cross Ref:</span> <span class="gbk-card-cross-ref__value">1308, Meritor A3222F1982, Haldex GR1308QN</span></p>
+        <h3 class="woocommerce-loop-product__title">B-1308Q GBK Brake Shoe Kit, 15″ x 4″, 23K, Meritor Q Front</h3>
+        <span class="price">$90.00</span>
+      </a>
+      <a class="button add_to_cart_button" href="#in-use" role="button">Add to cart</a>
+      <div class="gbk-qty-stepper">
+        <button type="button" class="gbk-qty-stepper__btn gbk-qty-stepper__btn--remove is-trash" aria-label="Remove from cart"></button>
+        <input class="gbk-qty-stepper__input" type="number" value="1" min="1" aria-label="Quantity in cart">
+        <button type="button" class="gbk-qty-stepper__btn gbk-qty-stepper__btn--add" aria-label="Add one more"></button>
+      </div>
+    </li></ul></div>
+    <div class="quote" id="quote">
+      <h3>Request a Quote</h3>
+      <p class="note">B-1308Q GBK Brake Shoe Kit, 15″ x 4″, 23K, Meritor Q Front</p>
+      <form class="gbk-quote-form" autocomplete="off">
+        <div class="gbk-quote-grid">
+          <input type="text" placeholder="Your name *" aria-label="Your name" required>
+          <input type="text" placeholder="Company" aria-label="Company">
+          <input type="email" placeholder="Email *" aria-label="Email" required>
+          <input type="tel" placeholder="Phone" aria-label="Phone">
+          <input type="number" placeholder="Quantity needed" aria-label="Quantity needed" min="1" class="gbk-quote-grid__full">
+        </div>
+        <textarea rows="3" placeholder="Anything else we should know?" aria-label="Anything else we should know?"></textarea>
+        <button type="submit" class="gbk-quote-submit">Send request</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <div class="head"><h2>Rules</h2><p>What to check before adding anything new.</p></div>
+  <div class="rules">
+    <div><h3>No fifth size</h3><p>If small text needs less weight on the page, change its color to muted.</p></div>
+    <div><h3>Part number first</h3><p>The product page shows the cross-reference numbers above the price, so a buyer can check the match first.</p></div>
+    <div><h3>Few capitals</h3><p>Page titles, 14 px labels and small green buttons use capitals. Product names, large buttons and headings inside shop and article pages do not.</p></div>
+    <div><h3>No raw values</h3><p>A script I run before a release lists hex colors, font sizes and radii that skip the variables.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>See it live</h2>
+  <a href="https://gbkparts.com/" target="_blank" rel="noopener">Home</a>
+  <a href="https://gbkparts.com/shop/" target="_blank" rel="noopener">Shop</a>
+  <a href="https://gbkparts.com/product/b-1308q-gbk-brake-shoe-kit-15-x-4-23k-meritor-q-front/" target="_blank" rel="noopener">Product page</a>
+  <a href="https://gbkparts.com/wholesale/" target="_blank" rel="noopener">Wholesale</a>
+  <a href="https://gbkparts.com/catalog/" target="_blank" rel="noopener">Catalog</a>
+</div></footer>
+
+<div class="vh" aria-live="polite" id="live"></div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, root = getComputedStyle(document.documentElement);
+
+  /* before / after */
+  var cmp = $('#cmp'), range = $('input', cmp), state = { page: 'cart', dev: 'desktop' };
+  function at(v) {
+    range.value = v; cmp.style.setProperty('--x', v + '%'); $('.line', cmp).hidden = v < 1 || v > 99;
+    document.querySelectorAll('#when button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v)); });
+  }
+  range.addEventListener('input', function () { at(range.value); });
+  $('#when').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) at(b.dataset.v); });
+  function show() {
+    cmp.dataset.dev = state.dev;
+    ['after', 'before'].forEach(function (w) {
+      var im = $(w === 'after' ? '.a' : '.b', cmp);
+      im.src = 'shots/' + state.page + '-' + state.dev + '-' + w + '.webp';
+      im.alt = $('#pages [data-v=' + state.page + ']').textContent + ' page ' + w + ' the change';
+    });
+  }
+  [['#pages', 'page'], ['#devs', 'dev']].forEach(function (g) {
+    $(g[0]).addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      state[g[1]] = b.dataset.v; show();
+    });
+  });
+
+  if (matchMedia('(max-width:640px)').matches) $('#devs [data-v=mobile]').click();
+
+  /* colors: values are read from system.css */
+  var groups = [
+    ['Brand', [['gbk-green', 'Green', 'Prices, links, main buttons, focus ring'], ['gbk-green-dark', 'Green dark', 'Hover, text links'], ['gbk-green-deep', 'Green deep', 'Small text on green tint'], ['gbk-green-tint', 'Green tint', 'In-stock badge, B2B strip']]],
+    ['Text and lines', [['gbk-ink', 'Ink', 'Headings, black buttons'], ['gbk-text', 'Text', 'Body text'], ['gbk-muted', 'Muted', 'Notes, placeholders'], ['gbk-line-strong', 'Line strong', 'Field and button borders'], ['gbk-line', 'Line', 'Dividers, card borders'], ['gbk-bg', 'Background', 'Panels, table headers']]],
+    ['Status', [['gbk-warn', 'Warning', 'Freight notes, low stock, on hold'], ['gbk-warn-tint', 'Warning tint', 'Behind warning text'], ['gbk-danger', 'Danger', 'Errors, overdue orders'], ['gbk-danger-tint', 'Danger tint', 'Behind error text'], ['gbk-info', 'Info', 'Notes at checkout'], ['gbk-info-tint', 'Info tint', 'Behind info text']]]
+  ];
+  $('#colors').innerHTML = groups.map(function (g) {
+    return '<h3 class="sub">' + g[0] + '</h3><div class="sw">' + g[1].map(function (c) {
+      return '<button type="button" data-var="--' + c[0] + '"><i style="background:var(--' + c[0] + ')"></i><span><b>' + c[1] + '</b><small>' + root.getPropertyValue('--' + c[0]).trim() + '</small><small>' + c[2] + '</small></span></button>';
+    }).join('') + '</div>';
+  }).join('');
+  $('#colors').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var t = 'var(' + b.dataset.var + ')', name = $('b', b), old = name.dataset.name || name.textContent; name.dataset.name = old;
+    function said(m) { name.textContent = m; $('#live').textContent = m + ' ' + t; clearTimeout(b._t); b._t = setTimeout(function () { name.textContent = old; }, 1400); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { said('Copied'); }, function () { said(t); }); else said(t);
+  });
+
+  /* spacing */
+  $('#space-list').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { var v = root.getPropertyValue('--gbk-sp-' + n).trim(); return '<li><i style="width:' + v + ';height:' + v + '"></i>' + parseInt(v, 10) + '</li>'; }).join('');
+
+  /* buttons */
+  var kinds = [
+    ['Green', '48 px, main action', 'gbk-btn gbk-btn-primary', 'Add to cart'],
+    ['Outline', '48 px, second action', 'gbk-btn gbk-btn-outline-dark', 'Request a quote'],
+    ['Black', '48 px, pallet orders', 'gbk-pallet-box__btn', 'Add pallet to cart'],
+    ['Small green', '36 px, in a row', 'gbk-btn gbk-btn-primary gbk-btn-sm', 'Apply for a B2B account'],
+    ['Small outline', '36 px, in a row', 'gbk-btn gbk-btn-outline-dark gbk-btn-sm', 'Request a quote']
+  ];
+  $('#btns tbody').innerHTML = kinds.map(function (k) {
+    return '<tr class="gbk-buy__row--pallet"><th scope="row">' + k[0] + '<small>' + k[1] + '</small></th>' + ['', ' is-hover', ' is-focus', 'x'].map(function (s) {
+      return '<td><button type="button" class="' + k[2] + (s === 'x' ? '' : s) + '"' + (s === 'x' ? ' disabled' : s ? ' tabindex="-1"' : '') + '>' + k[3] + '</button></td>';
+    }).join('') + '</tr>';
+  }).join('');
+
+  /* product card */
+  var svg = function (d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var TRASH = svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'), MINUS = svg('<line x1="5" y1="12" x2="19" y2="12"/>'), PLUS = svg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>');
+  var card = $('#card'), qty = $('input', card), rm = $('.gbk-qty-stepper__btn--remove', card), add = $('.gbk-qty-stepper__btn--add', card), cta = $('.add_to_cart_button', card);
+  add.innerHTML = PLUS;
+  function draw() { var one = +qty.value <= 1; rm.innerHTML = one ? TRASH : MINUS; rm.classList.toggle('is-trash', one); rm.setAttribute('aria-label', one ? 'Remove from cart' : 'Remove one'); }
+  cta.addEventListener('click', function (e) { e.preventDefault(); qty.value = 1; draw(); card.classList.add('gbk-in-cart'); add.focus(); });
+  add.addEventListener('click', function () { qty.value = +qty.value + 1; draw(); });
+  rm.addEventListener('click', function () { if (+qty.value <= 1) { card.classList.remove('gbk-in-cart'); cta.focus(); } else { qty.value = +qty.value - 1; draw(); } });
+  qty.addEventListener('change', function () { if (!(+qty.value >= 1)) qty.value = 1; draw(); });
+  draw();
+
+  /* quote form: demo only */
+  $('#quote form').addEventListener('submit', function (e) {
+    e.preventDefault(); var d = document.createElement('div'); d.className = 'gbk-quote-thanks'; d.tabIndex = -1;
+    d.textContent = 'Thanks! We received your request and will get back to you shortly.'; this.replaceWith(d); d.focus();
+  });
+})();
+</script>
+</body>
+</html>

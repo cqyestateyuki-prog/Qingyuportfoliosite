@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- GBK Parts 首图模板。build.py 把 {{...}} 填好、和截图放进 out/ 一起渲染,别直接打开这份。 -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  :root { --bg: #262c22; --green: #a8e063; --site: #6aa121; --ink: #f4f6f0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1200px; overflow: hidden; background: var(--bg); }
+  body { position: relative; font-family: 'Poppins', sans-serif; }
+
+  /* asphalt grain */
+  .grain { position: absolute; inset: 0; opacity: .55; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+
+  /* the road: pages parked in lanes, tilted the other way from a typical deck shot */
+  .plane { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px;
+    transform-origin: 1300px 640px; transform: perspective(3000px) rotateX(30deg) rotateZ(8deg) translate(250px, 70px); }
+  .lane { position: absolute; left: -900px; width: 4200px; height: 12px;
+    background: repeating-linear-gradient(90deg, var(--green) 0 150px, transparent 150px 250px); opacity: .55; }
+  .edge { position: absolute; left: -900px; width: 4200px; height: 6px; background: var(--green); opacity: .22; }
+  .card { position: absolute; border-radius: 20px; overflow: hidden; background: #fff;
+    box-shadow: 0 12px 0 #8f968a, 0 13px 0 #5f665b, 0 60px 70px rgba(8,12,6,.55); }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%); }
+
+  h1 { position: absolute; left: 112px; top: 92px; font-weight: 700; font-size: 108px; line-height: 1.02;
+    letter-spacing: -.035em; color: var(--ink); white-space: nowrap; }
+  h1 em { font-style: normal; color: var(--green); }
+
+  /* GBK's own cross-reference search, floating above the road */
+  .search { position: absolute; left: 112px; top: 556px; width: 980px; font-family: 'Inter', sans-serif; }
+  .bar { display: flex; align-items: center; height: 104px; padding: 0 12px 0 22px; background: #fff; border-radius: 18px;
+    border: 3px solid var(--site); box-shadow: 0 34px 70px rgba(8,12,6,.55); }
+  .bar .logo { width: 62px; height: 62px; margin-right: 22px; }
+  .bar .brand { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .02em; color: #15180f; padding-right: 26px; margin-right: 26px; border-right: 2px solid #d5dacd; line-height: 56px; }
+  .bar .q { flex: 1; font-size: 44px; font-weight: 600; color: #15180f; letter-spacing: .01em; display: flex; align-items: center; }
+  .bar .q::after { content: ''; width: 3px; height: 48px; background: var(--site); margin-left: 6px; }
+  .bar .go { width: 84px; height: 76px; border-radius: 12px; background: var(--site); display: grid; place-items: center; }
+  .drop { margin-top: 14px; background: #fff; border-radius: 18px; padding: 26px 30px 26px 26px; display: flex; gap: 26px; align-items: center;
+    box-shadow: 0 34px 70px rgba(8,12,6,.55); }
+  .drop .thumb { width: 132px; height: 132px; border-radius: 14px; border: 1.5px solid #e4e7df; background: #fff; display: grid; place-items: center; flex: none; }
+  .drop .thumb img { width: 116px; }
+  .drop .sku { font-size: 26px; font-weight: 700; color: var(--site); letter-spacing: .04em; }
+  .drop .name { margin-top: 6px; font-size: 29px; white-space: nowrap; font-weight: 600; color: #15180f; }
+  .drop .xref { margin-top: 12px; font-size: 22px; color: #5d6457; white-space: nowrap; }
+  .drop .xref b { font-weight: 700; letter-spacing: .06em; color: #3d4337; margin-right: 10px; }
+  .drop .xref mark { background: #e2f3c8; color: #2e5a07; font-weight: 700; padding: 1px 3px; border-radius: 5px; }
+  .url { position: absolute; left: 112px; bottom: 76px; display: flex; align-items: center; gap: 14px;
+    font-weight: 600; font-size: 34px; letter-spacing: .01em; color: var(--ink); }
+  .url svg { flex: none; }
+
+  /* 16:9 版(Selected Work 大卡):build.py 给 <html> 加 w169,画布 1920×1080,纵向位置收紧 */
+  .w169, .w169 body { height: 1080px; }
+  .w169 .plane { transform: perspective(3000px) rotateX(30deg) rotateZ(8deg) translate(250px, 30px); }
+  .w169 h1 { top: 80px; }
+  .w169 .search { top: 506px; }
+  .w169 .url { bottom: 66px; }
+  /* 2026-10-26 关键词一行(她定):招聘官扫一眼就看到 agent 和 human-in-the-loop */
+  .kw { position: absolute; left: 112px; top: 902px; display: flex; gap: 14px; font-family: 'Inter', sans-serif; }
+  .kw span { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 26px;
+    border: 2px solid rgba(168,224,99,.6); background: #2b3226; box-shadow: 0 14px 30px rgba(8,12,6,.45); color: var(--ink); font-weight: 700; font-size: 25px; }
+  .kw span i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .w169 .kw { top: 846px; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="plane">
+    <div class="edge" style="top:-40px"></div>
+    <div class="lane" style="top:560px"></div>
+    <div class="lane" style="top:1160px"></div>
+    <div class="edge" style="top:1760px"></div>
+
+    <div class="card" style="left:860px;  top:-560px; width:800px; height:500px"><img src="c-catalog.jpg"></div>
+    <div class="card" style="left:1720px; top:-560px; width:800px; height:500px"><img src="c-wholesale.jpg"></div>
+    <div class="card" style="left:640px;  top:40px;   width:800px; height:500px"><img src="c-home.jpg"></div>
+    <div class="card" style="left:1500px; top:40px;   width:800px; height:500px"><img src="c-category.jpg"></div>
+    <div class="card" style="left:420px;  top:620px;  width:800px; height:500px"><img src="c-product.jpg"></div>
+    <div class="card" style="left:1280px; top:620px;  width:800px; height:472px"><img src="c-shopby.jpg"></div>
+    <div class="card" style="left:200px;  top:1200px; width:800px; height:500px"><img src="c-quick.jpg"></div>
+    <div class="card" style="left:1060px; top:1200px; width:800px; height:500px"><img src="c-footer.jpg"></div>
+  </div>
+
+  <h1>A complete B2B<br>e-commerce<br><em>solution.</em></h1>
+
+  <div class="search">
+    <div class="bar">
+      <img class="logo" src="logo.png" alt="">
+      <div class="brand">GBK PARTS</div>
+      <div class="q">{{SEARCH}}</div>
+      <div class="go"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg></div>
+    </div>
+    <div class="drop">
+      <div class="thumb"><img src="result.png" alt=""></div>
+      <div>
+        <div class="sku">{{SKU}}</div>
+        <div class="name">{{NAME}}</div>
+        <div class="xref"><b>CROSS REF</b>{{XREF}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="kw"><span><i></i>AI Agents</span><span><i></i>Human-in-the-loop</span><span><i></i>B2B Website</span></div>
+  <div class="url"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8e063" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5M12 2.5C9.2 5.1 7.8 8.3 7.8 12s1.4 6.9 4.2 9.5"/></svg>gbkparts.com</div>
+</body>
+</html>

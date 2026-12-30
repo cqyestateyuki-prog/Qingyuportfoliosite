@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect } from 'react';
 // 页面组件
 import HomePage from './pages/HomePage';
 import ProjectDetail from './pages/ProjectDetail';
-import AboutStory from './pages/AboutStory';
+import AboutStory from './pages/AboutStory'; // 正式 About 页(一页四幕)
 // 全局样式(含 cosmos 日/夜主题令牌)
 import './App.css';
 // 分析工具
@@ -13,6 +13,8 @@ import { initGA } from './components/Analytics';
 import { CosmosProvider } from './cosmos/CosmosProvider';
 // 游戏 HUD 层(角框/章节导航/滚动进度)
 import HudLayer from './hud/HudLayer';
+// 全站光标(和 Elaris 九域同一套)
+import SiteCursor from './components/cursor/SiteCursor';
 // 兜底:浏览器翻译等扩展改写 DOM 后,React 的一次渲染错误不该白掉整页
 import ErrorBoundary from './components/ErrorBoundary';
 
@@ -45,6 +47,7 @@ function App() {
 
         {/* 游戏 HUD(z-40,Navbar 之下) */}
         <HudLayer />
+        <SiteCursor />
       </div>
     </CosmosProvider>
   );

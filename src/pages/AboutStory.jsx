@@ -131,7 +131,7 @@ const AboutStory = () => {
   const labels = ACT_LABELS[lang];
 
   return (
-    <div className={`as-page${deckMode ? ' is-deck' : ''}`} lang={lang}>
+    <div className={`as-page${deckMode ? ' is-deck' : ''}`} lang={lang} data-can-scroll={act < ACT_COUNT - 1 ? 'true' : undefined}>
       <Navbar />
 
       {deckMode ? (
@@ -152,21 +152,35 @@ const AboutStory = () => {
             className="chapter-nav as-chapter-nav fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col"
             aria-label={lang === 'zh' ? '章节切换' : 'Acts'}
           >
-            <span className="chapter-rail" aria-hidden="true">
-              <i style={{ transform: `scaleY(${(act + 1) / ACT_COUNT})`, transition: 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' }} />
-            </span>
-            {labels.map((label, idx) => (
+            <div className="as-chapter-list">
+              <span className="chapter-rail" aria-hidden="true">
+                <i style={{ transform: `scaleY(${(act + 1) / ACT_COUNT})`, transition: 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' }} />
+              </span>
+              {labels.map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-current={act === idx ? 'true' : undefined}
+                  aria-label={label}
+                  onClick={() => { lockUntil.current = performance.now() + 400; setAct(idx); }}
+                >
+                  <span className="chapter-label">{label}</span>
+                  <span className="chapter-tick" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            {act < ACT_COUNT - 1 && (
               <button
-                key={label}
                 type="button"
-                aria-current={act === idx ? 'true' : undefined}
-                aria-label={label}
-                onClick={() => { lockUntil.current = performance.now() + 400; setAct(idx); }}
+                className="as-nav-scroll"
+                data-cue="down"
+                aria-label={lang === 'zh' ? '下一幕' : 'Next section'}
+                onClick={() => stepAct(1)}
               >
-                <span className="chapter-label">{label}</span>
-                <span className="chapter-tick" aria-hidden="true" />
+                <span className="as-nav-scroll-line" aria-hidden="true"><i /></span>
+                <span className="as-nav-scroll-chev" aria-hidden="true" />
               </button>
-            ))}
+            )}
           </nav>
         </main>
       ) : (

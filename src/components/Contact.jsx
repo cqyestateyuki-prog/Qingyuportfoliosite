@@ -85,7 +85,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-20 overflow-x-clip">
       <div className="container mx-auto px-6 md:px-20 lg:px-28">
         {/* 标题 */}
         <div className={`text-center mb-16 transition-all duration-1000 ${
@@ -93,7 +93,7 @@ const Contact = () => {
         }`}>
           {/* HUD 区块标签(与 Work 章节统一) */}
           <p
-            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-4 font-['Poppins']"
+            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-4"
             style={{ color: 'var(--section-tag)' }}
           >
             <MoonIcon /> 03 · {t('chapters.contact')} ✦

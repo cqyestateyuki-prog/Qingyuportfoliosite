@@ -69,8 +69,14 @@ export const localizeProject = (project, language = 'en') => {
       challenges: getLocalizedArray(project.overview.challenges, language),
       // Why I'm building this 也支持双语(ProjectDetail 直接读这个字段渲染)
       whyIBuild: getLocalizedText(project.overview.whyIBuild, language),
+      mainImage: project.overview.mainImage ? {
+        ...project.overview.mainImage,
+        alt: getLocalizedText(project.overview.mainImage.alt, language),
+        caption: getLocalizedText(project.overview.mainImage.caption, language),
+      } : undefined,
       buttons: project.overview.buttons?.map(btn => ({
         ...btn,
+        label: getLocalizedText(btn.label, language),
         text: getLocalizedText(btn.text, language),
       })),
     } : {}, // 没写 overview 的项目(如 gbkparts/miaworld)给空对象,读字段时整块跳过而不是崩
@@ -88,6 +94,46 @@ export const localizeProject = (project, language = 'en') => {
       mainTitle: getLocalizedText(section.mainTitle, language),
       briefContent: getLocalizedText(section.briefContent, language),
       content: section.content ? getLocalizedArray(section.content, language) : undefined,
+      problem: section.problem ? getLocalizedText(section.problem, language) : undefined,
+      solution: section.solution ? getLocalizedText(section.solution, language) : undefined,
+      bullets: section.bullets ? getLocalizedArray(section.bullets, language) : undefined,
+      quote: section.quote ? getLocalizedText(section.quote, language) : undefined,
+      hmw: section.hmw ? getLocalizedText(section.hmw, language) : undefined,
+      tabsTitle: section.tabsTitle ? getLocalizedText(section.tabsTitle, language) : undefined,
+      tabs: section.tabs?.map(tab => ({
+        ...tab,
+        label: getLocalizedText(tab.label, language),
+        alt: getLocalizedText(tab.alt, language),
+        caption: getLocalizedText(tab.caption, language),
+      })),
+      screensCaption: section.screensCaption ? getLocalizedText(section.screensCaption, language) : undefined,
+      screens: section.screens?.map(sc => ({
+        ...sc,
+        label: getLocalizedText(sc.label, language),
+      })),
+      showcases: section.showcases?.map(sc => ({
+        ...sc,
+        title: getLocalizedText(sc.title, language),
+        text: getLocalizedText(sc.text, language),
+        problem: sc.problem ? getLocalizedText(sc.problem, language) : undefined,
+        solution: sc.solution ? getLocalizedText(sc.solution, language) : undefined,
+        tabs: sc.tabs?.map(tab => ({
+          ...tab,
+          label: getLocalizedText(tab.label, language),
+          alt: getLocalizedText(tab.alt, language),
+          caption: getLocalizedText(tab.caption, language),
+        })),
+      })),
+      stats: section.stats?.map(st => ({
+        ...st,
+        value: getLocalizedText(st.value, language),
+        label: getLocalizedText(st.label, language),
+      })),
+      columns: section.columns?.map(col => ({
+        ...col,
+        label: getLocalizedText(col.label, language),
+        text: getLocalizedText(col.text, language),
+      })),
       // 章节级 The Challenge(挂在 section 上的那张卡)
       challenge: section.challenge ? getLocalizedText(section.challenge, language) : undefined,
       challenges: section.challenges ? getLocalizedArray(section.challenges, language) : undefined,
@@ -106,13 +152,16 @@ export const localizeProject = (project, language = 'en') => {
       // features 的本地化
       features: section.features?.map(feature => ({
         ...feature,
+        label: getLocalizedText(feature.label, language),
         name: getLocalizedText(feature.name, language),
         description: getLocalizedText(feature.description, language),
         detail: getLocalizedText(feature.detail, language),
+        imageCaption: getLocalizedText(feature.imageCaption, language),
       })),
       // images 的本地化
       images: section.images?.map(img => ({
         ...img,
+        label: getLocalizedText(img.label, language),
         alt: getLocalizedText(img.alt, language),
         caption: getLocalizedText(img.caption, language),
       })),

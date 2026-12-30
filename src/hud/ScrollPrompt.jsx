@@ -27,7 +27,7 @@ const ScrollPrompt = ({ label = 'Scroll to Explore' }) => {
           aria-hidden="true"
         >
           <span
-            className="text-[10px] tracking-[0.45em] uppercase font-['Poppins']"
+            className="text-[10px] tracking-[0.45em] uppercase"
             style={{ color: 'var(--hud-fg-muted)' }}
           >
             {label}

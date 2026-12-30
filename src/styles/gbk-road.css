@@ -1,0 +1,20 @@
+/* 首页 GBK Parts:大半屏的画面在上,文字在下。
+   宽度按屏幕高度算:导航栏 + 画面 + 文字,一屏刚好看全 */
+.groad {
+  --w: var(--work-w);
+  position: relative;
+  scroll-margin-top: 84px;
+  width: var(--w);
+  margin-left: calc(50% - var(--w) / 2);
+  font-family: var(--font-site);
+}
+.groad-stage { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #262c22; }
+.groad-stage img, .groad-stage span, .groad-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.groad-stage img { object-fit: cover; }
+.groad-stage span { opacity: 0; transition: opacity .5s ease; }
+.groad[data-on='yes'] .groad-stage span { opacity: 1; }
+@media (max-width: 900px) {
+  .groad { --w: 100vw; }
+  .groad-stage { aspect-ratio: 1.12; border-radius: 0; }
+  .groad .work-text { padding: 24px 24px 0; }
+}

@@ -4,7 +4,7 @@ export const worldexecute = {
   id: 'worldexecute',
   year: '2026',
   featured: false,
-  order: 5, // Passion Projects 里的位次:第二行第一张(一行三张,排在 petiboxy 的 4 后面)
+  order: 0.4, // More Projects 第二排左一(2026-10-26 她定)
 
   // 首页卡 hover:60 秒无声精选段(0:15 前奏起,到 CRT 关机),卡片本来就静音循环
   hoverVideo: '/media/projects/worldexecute/videos/excerpt-60s.mp4',
@@ -15,8 +15,8 @@ export const worldexecute = {
 
   title: { en: 'world.execute(me);', zh: 'world.execute(me);' },
   subtitle: {
-    en: 'AIMV · An AI-generated music video, made entirely in code',
-    zh: 'AIMV · 完全用代码生成的 AI 音乐视频',
+    en: 'AIMV · AI-generated, directed and revised by me',
+    zh: 'AIMV · AI 生成，由我导演、修正与调整',
   },
   categories: ['AIMV', 'Creative Design'],
   tags: ['AIMV', 'Creative Coding', 'Generative Motion', 'Canvas'],
@@ -28,8 +28,8 @@ export const worldexecute = {
   heroVideo: '/media/projects/worldexecute/videos/mv-720p.mp4',
 
   brief: {
-    en: "An AIMV, an AI-generated music video, for Mili's world.execute(me); with [[no drawn characters]]. Every frame is a pure function of time, cut to the beat. What you see is twelve [[simulations that are actually running]] and the math the lyrics talk about.",
-    zh: '给 Mili《world.execute(me);》做的 AIMV，AI 生成的音乐视频，[[一个人物都没画]]。每一帧都是时间的纯函数，卡着节拍切。画面里是十二个[[真的在跑的模拟]]，和歌词里说到的数学。',
+    en: "I directed this AIMV for Mili's world.execute(me); an AI-generated music video with [[no drawn characters]]. Every frame is a pure function of time, cut to the beat, and I corrected and adjusted each pass until it held. What you see is twelve [[simulations that are actually running]] and the math the lyrics talk about.",
+    zh: '这支 AIMV 由我导演：给 Mili《world.execute(me);》做的 AI 生成音乐视频，[[一个人物都没画]]。每一帧都是时间的纯函数，卡着节拍切，每一版都经我修正和调整。画面里是十二个[[真的在跑的模拟]]，和歌词里说到的数学。',
   },
 
   domain: [
@@ -44,7 +44,7 @@ export const worldexecute = {
   meta: {
     duration: '2026',
     team: 'Solo',
-    role: 'Direction, Concept & Creative Code',
+    role: 'Director: concept, direction, corrections and adjustments',
     stack: 'HTML Canvas · JavaScript · Beat map JSON · Playwright frame render · FFmpeg',
   },
 
@@ -72,8 +72,8 @@ export const worldexecute = {
       // content 的格式:数组,每段可以是 { en, zh }(localizeProject 用 getLocalizedArray 逐段取语言)
       content: [
         {
-          en: "In Mili's song a simulation program falls in love with the person who runs it, deletes the other programs when they leave, gets abandoned as broken, and in the final execution reruns the world again and again looking for a way out. This AI-generated film keeps that story but draws no one: everything on screen is code, logs, formulas and simulations that are actually running. Its one idea is that the user is continuous and the program is discrete, so every attempt to reach them is a rasterization whose error never gets to zero. The limit is you, and no finite step ever is, which is why it ends by starting over.",
-          zh: 'Mili 的原曲讲一个模拟程序爱上了使用它的人，主人走后它删掉其他程序，又被当成坏掉而弃用，最后的 Execution 是一遍遍重跑世界去找一个出口。这支 AI 生成的改编保留了这个故事，但一个人都没画，屏幕上只有代码、日志、公式和真的在运行的模拟。它只讲一件事，你是连续的，我是离散的，所以我每一次靠近你都只是在光栅化你，误差永远到不了零。极限等于你，可任何有限的一步都不是，所以它的结尾是重新开始。',
+          en: "In Mili's song a simulation program falls in love with the person who runs it, deletes the other programs when they leave, gets abandoned as broken, and in the final execution reruns the world again and again looking for a way out. I directed this AI-generated film to keep that story while drawing no one: everything on screen is code, logs, formulas and simulations that are actually running. Its one idea is that the user is continuous and the program is discrete, so every attempt to reach them is a rasterization whose error never gets to zero. The limit is you, and no finite step ever is, which is why it ends by starting over.",
+          zh: 'Mili 的原曲讲一个模拟程序爱上了使用它的人，主人走后它删掉其他程序，又被当成坏掉而弃用，最后的 Execution 是一遍遍重跑世界去找一个出口。我导演的这支 AI 生成改编保留了这个故事，但一个人都没画，屏幕上只有代码、日志、公式和真的在运行的模拟。它只讲一件事，你是连续的，我是离散的，所以我每一次靠近你都只是在光栅化你，误差永远到不了零。极限等于你，可任何有限的一步都不是，所以它的结尾是重新开始。',
         },
         'Project Type: AIMV (AI-Generated Music Video)',
         'Music: world.execute(me); by Mili, used under non-commercial fan-work guidelines, [projectmili.com](https://projectmili.com)',
@@ -134,8 +134,8 @@ export const worldexecute = {
       sectionTag: 'Everything Is Real',
       mainTitle: { en: 'No picture of a thing. The thing.', zh: '不画意思，放真的东西' },
       briefContent: {
-        en: "The twelve windows are twelve simulations computing live: Conway's Life, Lorenz, a double pendulum, the three-body figure eight, boids, Mandelbrot, Rule 30, Langton's ant, heat diffusion, Brownian motion, the wave equation and an Ising model held at its critical temperature. The error on screen is a real Java stack trace, the killed process exits with code 137, and when the years count backwards they jump from 1 AD to 1 BC, because there was no year zero.",
-        zh: '十二个窗口是十二个真的在算的模拟：生命游戏、洛伦兹、双摆、三体八字解、鸟群、曼德博、Rule 30、兰顿蚂蚁、热传导、布朗运动、波动方程，还有一个停在临界温度上的伊辛模型。屏幕上的报错是真的 Java 栈追踪。被杀掉的进程退出码是 137。年份倒着数，跳过了公元 0 年，因为它本来就不存在。',
+        en: "Behind the twelve windows are twelve simulations I put in, all computing live: Conway's Life, Lorenz, a double pendulum, the three-body figure eight, boids, Mandelbrot, Rule 30, Langton's ant, heat diffusion, Brownian motion, the wave equation and an Ising model held at its critical temperature. The error on screen is a real Java stack trace, the killed process exits with code 137, and when the years count backwards they jump from 1 AD to 1 BC, because there was no year zero.",
+        zh: '十二个窗口背后是我放进去的十二个模拟，全都真的在算：生命游戏、洛伦兹、双摆、三体八字解、鸟群、曼德博、Rule 30、兰顿蚂蚁、热传导、布朗运动、波动方程，还有一个停在临界温度上的伊辛模型。屏幕上的报错是真的 Java 栈追踪。被杀掉的进程退出码是 137。年份倒着数，跳过了公元 0 年，因为它本来就不存在。',
       },
       icon: '⚙',
       imageDisplayMode: 'two-column',
@@ -186,8 +186,8 @@ export const worldexecute = {
       sectionTag: 'Structure & Rhythm',
       mainTitle: { en: 'One line, one image, cut on the beat', zh: '一句一个画面，刀落在拍上' },
       briefContent: {
-        en: 'The opening is a single unbroken shot: a CRT powers on, the camera follows the power cable in 3D, lands flat, a gold pen draws the circle, the grid rasterizes it, the heartbeat fires once, the floor rolls up into a tunnel of code and the title lands on the downbeat. After that every lyric gets a real object of its own: a Sierpinski triangle grown from a point set, the true circumference beside the staircase one, a tangent whose slope is cos x, a sequence closing in on e. From 1:20 the film alternates 2D and 3D. Slow passages hold a shot for four beats and the chorus cuts every two, [[about one change every 1.4 seconds]], and every cut and white flash sits on the beat map.',
-        zh: '开头是一个不切的长镜头：CRT 开机，镜头在 3D 里跟着电源线走，落成平面，金笔画圆，网格光栅化它，心电图跳出第一下，地面卷成代码隧道，歌名砸在重拍上。之后每一句歌词都有一个属于它的真实对象：从点集长出来的谢尔宾斯基三角，真周长旁边放着阶梯周长，斜率等于 cos x 的切线，一步步逼近 e 的数列。1:20 以后 2D 和 3D 交替。慢段一个镜头停四拍，副歌两拍一刀，[[平均约 1.4 秒一次变化]]，每一刀和每一次白闪都落在节拍表上。',
+        en: 'I open on a single unbroken shot: a CRT powers on, the camera follows the power cable in 3D, lands flat, a gold pen draws the circle, the grid rasterizes it, the heartbeat fires once, the floor rolls up into a tunnel of code and the title lands on the downbeat. After that I give every lyric a real object of its own: a Sierpinski triangle grown from a point set, the true circumference beside the staircase one, a tangent whose slope is cos x, a sequence closing in on e. From 1:20 I alternate 2D and 3D. I hold a shot for four beats in the slow passages and cut every two in the chorus, [[about one change every 1.4 seconds]], and every cut and white flash sits on the beat map.',
+        zh: '开头我用一个不切的长镜头：CRT 开机，镜头在 3D 里跟着电源线走，落成平面，金笔画圆，网格光栅化它，心电图跳出第一下，地面卷成代码隧道，歌名砸在重拍上。之后我给每一句歌词一个属于它的真实对象：从点集长出来的谢尔宾斯基三角，真周长旁边放着阶梯周长，斜率等于 cos x 的切线，一步步逼近 e 的数列。1:20 以后我让 2D 和 3D 交替。慢段我一个镜头停四拍，副歌两拍一刀，[[平均约 1.4 秒一次变化]]，每一刀和每一次白闪都落在节拍表上。',
       },
       icon: '♪',
       imageDisplayMode: 'single',
@@ -238,8 +238,8 @@ export const worldexecute = {
       sectionTag: 'Easter Eggs',
       mainTitle: { en: 'Details for people who read logs', zh: '给会读日志的人' },
       briefContent: {
-        en: 'The exception is thrown at Me.java line 212, the length of the song in seconds. God.java fails on line 1. The exit code is 137, which is 128 plus 9, the real signature of a process killed by SIGKILL. The chant counts one to six in binary, the machine\'s first language. The only process left alive is pid 1, because init cannot be killed. Each of the twelve simulations was picked for what it means: emergence, the butterfly effect, chaos, order growing out of chaos, infinite detail, warmth spreading out, a critical point.',
-        zh: '异常抛在 Me.java 第 212 行，歌的长度正好 212 秒。God.java 死在第 1 行。退出码 137 等于 128 加 9，是进程被 SIGKILL 杀掉的真实签名。咏唱里的一到六用二进制数，那是机器的母语。唯一活下来的进程是 pid 1，因为 init 杀不掉。十二个模拟每一个都是按含义选的：涌现、蝴蝶效应、混沌、混沌里长出秩序、无限细节、温暖扩散、临界点。',
+        en: 'The exception is thrown at Me.java line 212, the length of the song in seconds. God.java fails on line 1. The exit code is 137, which is 128 plus 9, the real signature of a process killed by SIGKILL. The chant counts one to six in binary, the machine\'s first language. The only process left alive is pid 1, because init cannot be killed. I picked each of the twelve simulations for what it means: emergence, the butterfly effect, chaos, order growing out of chaos, infinite detail, warmth spreading out, a critical point.',
+        zh: '异常抛在 Me.java 第 212 行，歌的长度正好 212 秒。God.java 死在第 1 行。退出码 137 等于 128 加 9，是进程被 SIGKILL 杀掉的真实签名。咏唱里的一到六用二进制数，那是机器的母语。唯一活下来的进程是 pid 1，因为 init 杀不掉。十二个模拟每一个都是我按含义选的：涌现、蝴蝶效应、混沌、混沌里长出秩序、无限细节、温暖扩散、临界点。',
       },
       icon: '✦',
       imageDisplayMode: 'single',
@@ -260,8 +260,8 @@ export const worldexecute = {
       sectionTag: 'How It Was Made',
       mainTitle: { en: 'A film rendered by a function', zh: '一部由函数渲染出来的片子' },
       briefContent: {
-        en: 'The whole video is one HTML page with a pure function, render(t): give it a time in seconds and it draws that frame. Beats and line timings live in a JSON beat map, so a cut moves by editing a number. Playwright steps through the function thirty times a second and FFmpeg stitches the frames to the track. It took five full rewrites to get here. The first version was a single image. The second drew characters and was thrown out for being too literal. The fifth removed every explanatory caption and replaced it with the arrows, the heartbeat and the crystals. The music is Mili\'s, used under their non-commercial license.',
-        zh: '整支片子是一个 HTML 页面加一个纯函数 render(t)：给它一个秒数，它画出那一帧。节拍和每句的时间点放在一个 JSON 节拍表里，改一个数字就能挪一刀。Playwright 每秒把函数走三十次，FFmpeg 把帧和音轨缝起来。走到这一版推翻重写了五次。第一版只有一个画面。第二版画了人物，因为太具象被整个扔掉。第五版删掉所有解释性文字，换成箭头、心电图和晶枝。音乐来自 Mili，按其非商业授权使用。',
+        en: 'The frames are AI-generated from my direction. The whole video is one HTML page with a pure function, render(t): give it a time in seconds and it draws that frame. Beats and line timings sit in a JSON beat map, so a cut moves by editing a number. Playwright steps through the function thirty times a second and FFmpeg stitches the frames to the track. Each pass I went through frame by frame, corrected what had drifted from the storyboard, and adjusted timing and composition. That loop ran five full times. The first version was a single image. The second drew characters, and I threw it out for being too literal. In the fifth I removed every explanatory caption and replaced it with the arrows, the heartbeat and the crystals. The music is Mili\'s, used under their non-commercial license.',
+        zh: '画面由 AI 按我的导演意图生成。整支片子是一个 HTML 页面加一个纯函数 render(t)：给它一个秒数，它画出那一帧。节拍和每句的时间点放在一个 JSON 节拍表里，改一个数字就能挪一刀。Playwright 每秒把函数走三十次，FFmpeg 把帧和音轨缝起来。每一版我都逐帧过一遍，修正偏离分镜的地方，调整节奏和构图。这个循环整整跑了五轮。第一版只有一个画面。第二版画了人物，太具象，我整个扔掉。第五版我删掉所有解释性文字，换成箭头、心电图和晶枝。音乐来自 Mili，按其非商业授权使用。',
       },
       icon: '⌘',
       imageDisplayMode: 'single',

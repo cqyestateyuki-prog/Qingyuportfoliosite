@@ -3,7 +3,7 @@ export const stumbldoor = {
     // ========== Stumbldoor Project 图书系统==========
     id: 'stumbldoor',
     year: '2024',
-    featured: true, order: 4, // Selected Work · 第 4 位
+    featured: false, order: 0.7, // More Projects:Worlds & Artifacts 之后(2026-12-28 她定,从 Selected Work 移回)
     title: 'Stumbldoor',
     subtitle: {
       en: 'Reimagining the Library Experience for the Future',

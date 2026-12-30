@@ -250,7 +250,6 @@ const SplitStage = ({ c, mode, targetP = 0, horizontal = false, reduced = false 
         <path ref={curveRef} className="as-seam-curve" />
         <polyline ref={stairRef} className="as-seam-stair" />
       </svg>
-      {showAct1 && <p className="as-hint1">{c.hint1}</p>}
       {showAct2 && <Act2 c={c} live={live} />}
     </div>
   );

@@ -68,7 +68,7 @@ const NarrativeSequence = ({ lines, activeIndex, onSkip, onAdvance, skipLabel = 
           e.stopPropagation();
           onSkip();
         }}
-        className="absolute bottom-12 text-xs tracking-[0.35em] uppercase transition-opacity hover:opacity-100 opacity-60 font-['Poppins']"
+        className="absolute bottom-12 text-xs tracking-[0.35em] uppercase transition-opacity hover:opacity-100 opacity-60"
         style={{ color: 'var(--hud-fg)' }}
       >
         {skipLabel} ▸

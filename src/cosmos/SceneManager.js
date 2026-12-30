@@ -46,6 +46,15 @@ export default class SceneManager {
       disperseTarget: 1,
       duo: 0,
       duoTarget: 0,
+      arc: 1, // 星云里那道月牙的显隐(首页 Hero 有自己的月亮时为 0)
+      arcTarget: 1,
+      rem: 0, // 首页月亮开场拉远的剩余量 1 → 0,星星跟着收回来
+      remSpeed: 0,
+      focus: 0, // 光标指着能点的东西
+      focusTarget: 0,
+      pulse: [0.5, 0.5], // 上一次点击的位置和过了多久
+      pulseAge: 9,
+      remLast: 0,
       palette: createPaletteBuffer(),
     };
 
@@ -106,6 +115,19 @@ export default class SceneManager {
         s.duoTarget = value;
         if (immediate) s.duo = value;
         break;
+      case 'rem':
+        s.rem = value;
+        break;
+      case 'focus':
+        s.focusTarget = value;
+        break;
+      case 'pulse':
+        if (!immediate) { s.pulse = value; s.pulseAge = 0; }
+        break;
+      case 'arc':
+        s.arcTarget = value;
+        if (immediate) s.arc = value;
+        break;
       default: {
         // 透传给图层(如形状摆位)
         for (const layer of this.layers) layer.setParam?.(key, value);
@@ -145,6 +167,12 @@ export default class SceneManager {
     s.morph += (s.morphTarget - s.morph) * 0.035;
     s.disperse += (s.disperseTarget - s.disperse) * 0.03;
     s.duo += (s.duoTarget - s.duo) * 0.03;
+    s.arc += (s.arcTarget - s.arc) * 0.04;
+    s.focus += (s.focusTarget - s.focus) * 0.08;
+    s.pulseAge += dt;
+    const pull = dt > 0 ? Math.max(0, s.remLast - s.rem) / dt : 0;
+    s.remLast = s.rem;
+    s.remSpeed += (Math.min(pull, 1.2) - s.remSpeed) * 0.25;
 
     lerpPalette(s.palette, NIGHT, DAY, s.dayness);
 
@@ -153,7 +181,8 @@ export default class SceneManager {
 
     for (let i = 0; i < this.layers.length; i++) {
       this.layers[i].update(s);
-      this.renderer.render({ scene: this.layers[i].mesh, clear: i === 0 });
+      if (this.layers[i].render) this.layers[i].render(this.renderer);
+      else this.renderer.render({ scene: this.layers[i].mesh, clear: false });
     }
   }
 

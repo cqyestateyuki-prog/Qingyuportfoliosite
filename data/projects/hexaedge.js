@@ -14,8 +14,8 @@ export const hexaedge = {
 
     thumbnail: '/media/projects/hexaedge/sections/s01-cover.png',
     brief: {
-      en: 'Liuyao is a 3,000-year-old decision framework that was [[binary long before Leibniz]]. HexaEdge re-engineers it into a [[deterministic engine]] for reading a market or a personal call.',
-      zh: '六爻是一套三千年的决策框架，[[比莱布尼茨更早用上二进制]]。HexaEdge 把它重建为一台[[确定性推理引擎]]，用来读一笔行情或一个人生决断。'
+      en: 'HexaEdge is an [[AI product for market and personal decisions]]. You ask a question, toss three coins and get a written reading. Paid plans add a full PDF report. I designed it, wrote the code and launched it on my own.',
+      zh: 'HexaEdge 是一款将三千年六爻推演体系工程化的 [[AI 决策辅助产品]]，覆盖金融信号研判与个人决断场景。用户通过三枚铜钱起卦即可获取结构化盘面与深度解读，并可付费导出完整 PDF 决策报告；我独立完成了产品定义、新中式设计系统、全栈研发与商业化上线闭环。'
     },
     heroImage: '/media/projects/hexaedge/sections/s01-cover.png',
     // 宣传片(50s,有声,原片 20MB,moov 已在前能边下边播)。首页碎片墙:悬停静音起播 / 点击有声播放,播完碎开成案例页;详情页主图也用它。
@@ -76,7 +76,7 @@ export const hexaedge = {
       // Why I'm building this(hero meta 之下)+ 六爻线条母题(新中式鎏金)
       whyIBuild: {
         en: 'HexaEdge started as a quant decision system I built for my own calls, and AI and vibe coding are what let me take it from [[a tool for one person to a product anyone can use]].',
-        zh: 'HexaEdge 最早是我给自己做决策用的量化系统，是 AI 和 vibe coding 让我把它从[[一个人的工具变成谁都能用的产品]]。'
+        zh: 'HexaEdge 最初源于我个人使用的决策量化系统，借助 AI 工程化工作流，我将其[[从个人效率工具重构为面向全球用户的商业化 AI 产品]]。'
       },
       whyIBuildHexagram: [1, 0, 1, 1, 0, 1], // 1=阳(整) 0=阴(断),自下而上
       whyIBuildHexagramColor: '#F2F6F7', // 六爻线条颜色(近白,压在深色 hero 上)
@@ -90,7 +90,7 @@ export const hexaedge = {
         sectionTag: 'The Problem',
         mainTitle: {
           en: 'Legacy Usability Crisis',
-          zh: '老界面的可用性危机'
+          zh: '传统界面的信息过载与体验危机'
         },
         briefContent: {
           en: 'Look up traditional I Ching divination today and you land on a web page that has not been touched since the 2000s: dense tables, unexplained jargon, a layout that fights you. [[The interface is what makes a rigorous logic system read as superstition]]. HexaEdge removes that [[visual friction]] so the logic underneath can be seen.',
@@ -120,11 +120,11 @@ export const hexaedge = {
         sectionTag: 'Market & Opportunity',
         mainTitle: {
           en: 'The Intersection of Two Appetites',
-          zh: '两种胃口的交汇处'
+          zh: '理性概率推演与情绪确定性需求的交汇'
         },
         briefContent: {
           en: 'The same young person carries two appetites: [[the deep emotional need for clarity]] and [[the high-stakes thrill of financial trading]]. They turn to traditional tools for mindfulness, then navigate modern markets with aggressive speculation.\n\nUnderneath both appetites sits [[a market worth hundreds of billions]], and no one is [[building it with taste]]. I bridge that gap through design.',
-          zh: '同一个年轻人身上装着两种胃口：[[想把事情看清楚的情绪需求]]，和[[在市场上下重注的那点刺激]]。他们一边用传统方术求个心安，一边在现代市场里激进投机。\n\n两种胃口底下压着[[一个几千亿的市场]]，却[[没人把它做得有品位]]。这道缝，我用设计来接。'
+          zh: '同一批年轻用户身上并存着两种强需求：[[在不确定性中寻求心理锚点的情绪诉求]]，以及[[在金融市场中博弈的高风险偏好]]。他们一方面借助传统东方智慧寻求确定感，另一方面在现代资本市场高频决策。\n\n双重力量的交汇形成了一个[[千亿美元级的全球消费决策市场]]，但赛道至今[[缺乏具备现代审美与交互水准的产品体验]]——这正是我通过产品设计与全栈工程填补的体验空白。'
         },
         icon: '📈',
         imageDisplayMode: 'single',

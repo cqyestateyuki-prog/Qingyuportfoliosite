@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../../data/projects.js';
+import { moreProjects } from '../../data/projects/index.js';
 import { trackProjectClick } from './Analytics';
 import Showcase from './Showcase';
 import HudTabs from '../hud/HudTabs';
@@ -37,8 +38,9 @@ const PassionCard = ({ project, title, meta, onClick, onOpen }) => {
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const clip = localVideo(project.hoverVideo || project.heroVideo);
-  // 放映厅要有片可放才值得进;没片的项目进去只有一张静图,还得再点一次才到案例页
-  const hasFilm = Boolean(localVideo(project.theaterVideo) || clip);
+  // 放映厅要有片可放才值得进;没片的项目进去只有一张静图,还得再点一次才到案例页。
+  // skipTheater:正文才是主角的项目(如 gbkparts),hover 照样放片,点击直接进案例页
+  const hasFilm = !project.skipTheater && Boolean(localVideo(project.theaterVideo) || clip);
 
   const start = () => {
     if (!clip) return;
@@ -57,6 +59,7 @@ const PassionCard = ({ project, title, meta, onClick, onOpen }) => {
   return (
     <Wrapper
       {...wrapperProps}
+      data-cue={hasFilm ? 'view' : external ? 'out' : 'enter'}
       /* 有片的项目点一下先进放映厅大屏看视频,外站 / 案例页的入口在放映厅里;
          没片的直接走 href,一次就到。右键新开或中键点仍然是原来的目标 */
       onClick={(e) => {
@@ -104,11 +107,11 @@ const PassionCard = ({ project, title, meta, onClick, onOpen }) => {
       )}
 
       <div className="passion-meta">
-        <h3 className="text-[15px] leading-snug font-['Tenor_Sans'] mb-1" style={{ color: '#fff' }}>
+        <h3 className="text-[15px] leading-snug font-medium mb-1" style={{ color: '#fff' }}>
           {title}
         </h3>
         <p
-          className="text-[9px] tracking-[0.22em] uppercase font-['Poppins']"
+          className="text-[9px] tracking-[0.22em] uppercase"
           style={{ color: 'rgba(255,255,255,0.7)' }}
         >
           {meta}
@@ -145,7 +148,7 @@ const Portfolio = () => {
     return () => observer.disconnect();
   }, []);
 
-  const filters = ['All', 'Product Design', 'Creative Design', 'UIUX', 'Game Design'];
+  const filters = ['All', 'Product Design', 'Creative Design', 'UIUX'];
 
   // Featured = Professional Work(进 Showcase 大卡);其余 = Personal Projects(牌阵)
   // 两个版块互不重复:牌阵只展示非 featured 的个人项目
@@ -153,12 +156,7 @@ const Portfolio = () => {
     .filter((p) => p.featured)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   const showcaseItems = featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 3);
-  // 和上面的 Showcase 一样按 order 排,没写 order 的沉到后面、保持 registry 里的先后
-  const personalProjects = projects
-    .filter((p) => !p.featured)
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-
-  const filteredProjects = personalProjects.filter((project) => {
+  const filteredProjects = moreProjects.filter((project) => {
     if (activeFilter === 'All') return true;
     return project.categories?.includes(activeFilter);
   });
@@ -184,7 +182,7 @@ const Portfolio = () => {
         >
           {/* HUD 区块标签 */}
           <p
-            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-4 font-['Poppins']"
+            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-4"
             style={{ color: 'var(--section-tag)' }}
           >
             <MoonIcon /> {t('hud.archive')} ✦

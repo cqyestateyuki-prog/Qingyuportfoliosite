@@ -14,3 +14,6 @@ commit_msg.txt
 # UI Kit 截图产出
 scripts/sparkup-ui-kit/out/
 scripts/portfolio-ui-kit/out/
+
+# 首图脚本的中间产物
+scripts/visuals/*/out/

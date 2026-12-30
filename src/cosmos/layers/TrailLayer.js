@@ -24,7 +24,7 @@ void main() {
   vLife = aLife;
   vSeed = aSeed;
   gl_Position = vec4(position.x / uAspect, position.y, 0.0, 1.0);
-  gl_PointSize = mix(2.8, 8.0, aSeed) * uDpr * (0.35 + 0.65 * aLife);
+  gl_PointSize = mix(1.2, 4.2, aSeed * aSeed) * uDpr * (0.35 + 0.65 * aLife);
 }
 `;
 
@@ -98,8 +98,8 @@ export default class TrailLayer {
         const i = this.head;
         this.head = (this.head + 1) % COUNT;
         const f = (k + 1) / n;
-        this.positions[i * 2] = this._prev[0] + dx * f + (Math.random() - 0.5) * 0.012;
-        this.positions[i * 2 + 1] = this._prev[1] + dy * f + (Math.random() - 0.5) * 0.012;
+        this.positions[i * 2] = this._prev[0] + dx * f + (Math.random() - 0.5) * 0.03;
+        this.positions[i * 2 + 1] = this._prev[1] + dy * f + (Math.random() - 0.5) * 0.03;
         // 轻微随机漂散 + 微微上浮(仙气),并带一点点路径惯性
         this.vels[i * 2] = (Math.random() - 0.5) * 0.05 + dx * 0.4;
         this.vels[i * 2 + 1] = (Math.random() - 0.5) * 0.05 + dy * 0.4 + 0.018;

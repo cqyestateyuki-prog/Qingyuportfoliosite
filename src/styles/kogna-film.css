@@ -1,0 +1,35 @@
+/* 首页 Kbaso:左边窄栏文字,右边大半屏的画面。canvas 铺满整块,碎片可以飞出画框 */
+.kfilm {
+  --c: calc(var(--work-w) / 1.335);
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: clip;
+  font-family: var(--font-site);
+}
+.kfilm canvas { position: absolute; left: 0; top: -110px; width: 100%; height: calc(100% + 220px); pointer-events: none; }
+.kfilm-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--c);
+  gap: calc(var(--c) * .035);
+  width: var(--work-w);
+  margin: 0 auto;
+}
+.kfilm-text { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 8px; }
+.kfilm h3 { margin: 0; font-weight: 500; font-size: var(--work-title); line-height: 1; letter-spacing: -.04em; color: var(--text-hero); }
+.kfilm-line { margin: 22px 0; font-weight: 300; font-size: var(--work-line); line-height: 1.6; color: var(--text-body); }
+.kfilm-links { display: flex; gap: 22px; margin: 0; font-weight: 500; font-size: var(--work-line); color: var(--text-hero); }
+.kfilm-links a { padding-bottom: 3px; border-bottom: 1px solid currentColor; transition: opacity .2s ease; }
+.kfilm-links a:hover { opacity: .65; }
+.kfilm-frame { display: block; width: var(--c); aspect-ratio: 1.6; }
+
+@media (max-width: 900px) {
+  .kfilm { --c: 108vw; }
+  .kfilm-row { width: auto; padding: 0 16px; grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .kfilm-text { padding: 0 8px; }
+  .kfilm-line { margin: 16px 0 18px; max-width: 34em; }
+}
+
+/* 章节导航会叠在文字上,经过时先淡出(和九扇窗一样) */
+body:has(.kfilm[data-near='yes']) .chapter-nav { opacity: 0; pointer-events: none; }

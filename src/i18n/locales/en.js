@@ -22,7 +22,7 @@ export default {
   },
   hud: {
     scroll: 'Scroll to Explore',
-    archive: 'Self-Initiated',
+    archive: 'Archive',
   },
 
   // ============ Hero区域 ============
@@ -44,7 +44,7 @@ export default {
   // ============ 作品集区域 ============
   portfolio: {
     title: 'Selected Work',
-    moreProjects: 'Passion Projects',
+    moreProjects: 'More Projects',
     viewProject: 'View Project',
     viewCaseStudy: 'View Case Study',
     liveSite: 'Visit live site',

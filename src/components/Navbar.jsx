@@ -91,6 +91,7 @@ const Navbar = () => {
               <button
                 key={item.name}
                 onClick={() => handleNavClick(item.href, item.external)}
+                data-cue={item.external ? 'out' : undefined}
                 className="nav-link font-medium transition-colors hover:opacity-80"
                 style={{ color: 'var(--hud-fg)' }}
               >

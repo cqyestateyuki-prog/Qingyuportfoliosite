@@ -272,16 +272,22 @@
   }
 }
 
-/* 字体导入 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Tenor+Sans&display=swap');
-
-body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+/* 字体:全站只有两种(在 index.html 里加载)
+   --font-site  所有文字:标题 500,小标题 600,正文 400
+   --font-name  只给名字 Serena Cao、Elaris 和它所在的世界观画廊 */
+:root {
+  --font-site: 'Poppins', 'PingFang SC', -apple-system, sans-serif;
+  --font-name: 'Tenor Sans', 'Songti SC', 'Noto Serif SC', serif;
 }
+body, h1, h2, h3, h4, h5, h6 { font-family: var(--font-site); }
+h1, h2, h3 { font-weight: 500; }
+h4, h5, h6 { font-weight: 600; }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Poppins', 'Inter', sans-serif;
-}
+/* 页脚:每一页都一样,不受所在页面的文字样式影响 */
+footer.site-footer h3 { margin: 0 0 16px; font: 400 32px/1.1 var(--font-name); letter-spacing: -.01em; color: var(--text-hero); }
+footer.site-footer h4 { margin: 0 0 16px; }
+footer.site-footer p { font: 400 16px/1.625 var(--font-site); color: var(--text-muted); }
+footer.site-footer .site-footer-end p { font-size: 14px; }
 
 
 

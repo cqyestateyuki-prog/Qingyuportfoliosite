@@ -15,7 +15,7 @@ const NextProject = ({ nextProject }) => {
         {/* Section Header — same structure as ProjectDetail sections (Section Tag + Main Title + Brief) */}
         <div className="mb-8 md:mb-12 lg:mb-16">
           <div
-            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-3 md:mb-4 font-['Poppins']"
+            className="text-[11px] font-medium tracking-[0.3em] uppercase mb-3 md:mb-4"
             style={{ color: 'var(--section-tag)' }}
           >
             <MoonIcon /> Next Project ✦
@@ -24,7 +24,8 @@ const NextProject = ({ nextProject }) => {
             className="text-2xl md:text-2xl lg:text-3xl xl:text-4xl font-bold mb-4 md:mb-6 leading-tight"
             style={{
               color: 'var(--text-hero)',
-              fontFamily: "'Poppins', 'Inter', sans-serif"
+              fontFamily: 'var(--font-site)',
+              fontWeight: 500
             }}
           >
             Curious yet? Check out another project.
@@ -52,7 +53,7 @@ const NextProject = ({ nextProject }) => {
           </div>
           {/* 右侧：标题 + 副标题 + CTA */}
           <div className="flex-1 flex flex-col justify-center p-8 md:p-10 text-left">
-            <h3 className="text-2xl md:text-3xl font-bold mb-3 group-hover:text-[var(--custom-purple)] transition-colors" style={{ fontFamily: "'Poppins', 'Inter', sans-serif" }}>
+            <h3 className="text-2xl md:text-3xl font-bold mb-3 group-hover:text-[var(--custom-purple)] transition-colors" style={{ fontFamily: 'var(--font-site)' }}>
               {nextProject.title}
             </h3>
             <p className="text-base md:text-lg leading-relaxed mb-6 line-clamp-2" style={{ color: 'var(--text-body)' }}>

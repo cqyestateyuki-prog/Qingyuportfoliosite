@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kogna · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Source of truth: frontend/src/app/globals.css
+     Light = :root, Dark = .dark — kept 1:1 with the app.
+     ============================================================ */
+  :root{
+    --font-sans:'Inter',ui-sans-serif,system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+    --kogna-grad-cyan:#00EAFC; --kogna-grad-azure:#0D8CE2; --kogna-grad-blue:#115DF4; --kogna-grad-violet:#814AE9; --kogna-grad-magenta:#E932DD;
+    --kogna-gradient:linear-gradient(135deg,var(--kogna-grad-cyan) 0%,var(--kogna-grad-azure) 24%,var(--kogna-grad-blue) 46%,var(--kogna-grad-violet) 72%,var(--kogna-grad-magenta) 100%);
+
+    --page:#FFFFFF;
+    --surface-0:#F5F2FF; --surface-1:#FFFFFF; --surface-2:#FAFAFC;
+    --chrome-bg:#F5F2FF; --chrome-active:#FFFFFF; --chrome-border:rgba(124,83,217,0.12);
+    --chrome-fg:#4B3F6B; --chrome-fg-muted:#7A6F95; --chrome-fg-active:#6B3FC4;
+
+    --text-primary:#140826; --text-secondary:#4B3F6B; --text-tertiary:#7A6F95; --text-disabled:#BDB7C7; --text-on-accent:#FFFFFF;
+
+    --border-subtle:rgba(124,83,217,0.08); --border-default:rgba(124,83,217,0.14); --border-strong:rgba(124,83,217,0.22); --border-focus:#22D3EE;
+
+    --accent-primary:#814AE9; --accent-cyan:#22D3EE; --accent-violet:#814AE9; --accent-azure:#0D6DC2; --accent-pink:#E932DD;
+    --accent-action:#22D3EE; --accent-action-hover:#06B6D4; --accent-action-fg:#0B1220;
+
+    --swot-positive:#4F46E5; --swot-negative:#D97706;
+
+    --status-ok:#0E9F6E; --status-warn:#D97706; --status-bad:#E11D48; --status-info:#0D6DC2; --status-high:#EA580C;
+    --status-ok-fg:#047857; --status-ok-soft:rgba(52,211,153,0.14);
+    --status-warn-fg:#B45309; --status-warn-soft:rgba(251,191,36,0.14);
+    --status-bad-fg:#BE123C; --status-bad-soft:rgba(244,63,94,0.12);
+    --status-info-fg:#0C5C9E; --status-info-soft:rgba(13,140,226,0.12);
+    --status-high-fg:#C2410C; --status-high-soft:rgba(249,115,22,0.14);
+    --status-neutral-fg:#4B3F6B; --status-neutral-soft:rgba(124,83,217,0.10);
+
+    --avatar-1:#6B4FA0;
+    --selected-bg:rgba(124,58,237,0.08);
+
+    --chart-1:#6B3FC4; --chart-2:#0891B2; --chart-3:#059669; --chart-4:#D97706; --chart-5:#DC2626;
+
+    --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px; --r-pill:999px;
+
+    --shadow-xs:0 1px 2px rgba(20,8,38,0.04);
+    --shadow-sm:0 2px 6px rgba(20,8,38,0.06);
+    --shadow-md:0 8px 20px rgba(20,8,38,0.08);
+    --shadow-lg:0 20px 44px rgba(20,8,38,0.10);
+    --shadow-glow-violet:0 0 28px rgba(139,92,246,0.15);
+    --shadow-glow-cyan:0 0 28px rgba(34,211,238,0.12);
+
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:32px; --space-8:40px;
+
+    --text-2xs:10px; --text-xs:12px; --text-sm:14px; --text-md:16px; --text-lg:18px; --text-xl:20px; --text-2xl:24px; --text-3xl:30px; --text-4xl:40px; --text-5xl:56px; --text-6xl:72px;
+  }
+  .dark{
+    --page:#000000;
+    --surface-0:#0B0716; --surface-1:#120C24; --surface-2:#241A40;
+    --chrome-bg:#140E29; --chrome-active:#221940; --chrome-border:rgba(255,255,255,0.08);
+    --chrome-fg:#EDEAF8; --chrome-fg-muted:#B3AAD2; --chrome-fg-active:#F5F2FF;
+
+    --text-primary:#F5F2FF; --text-secondary:#C9C0E6; --text-tertiary:#938AB5; --text-disabled:#5F5681; --text-on-accent:#0B0716;
+
+    --border-subtle:rgba(255,255,255,0.06); --border-default:rgba(255,255,255,0.10); --border-strong:rgba(255,255,255,0.18); --border-focus:#22D3EE;
+
+    --accent-primary:#22D3EE; --accent-cyan:#22D3EE; --accent-violet:#9466F0; --accent-azure:#0D8CE2; --accent-pink:#E932DD;
+    --accent-action:#22D3EE; --accent-action-hover:#06B6D4; --accent-action-fg:#0B1220;
+
+    --swot-positive:#A5B4FC; --swot-negative:#FBBF24;
+
+    --status-ok:#34D399; --status-warn:#FBBF24; --status-bad:#FB7185; --status-info:#3D9BE8; --status-high:#F97316;
+    --status-ok-fg:#34D399; --status-ok-soft:rgba(52,211,153,0.16);
+    --status-warn-fg:#FBBF24; --status-warn-soft:rgba(251,191,36,0.16);
+    --status-bad-fg:#FB7185; --status-bad-soft:rgba(251,113,133,0.16);
+    --status-info-fg:#5AAEEE; --status-info-soft:rgba(13,140,226,0.18);
+    --status-high-fg:#FB923C; --status-high-soft:rgba(249,115,22,0.16);
+    --status-neutral-fg:#C9C0E6; --status-neutral-soft:rgba(255,255,255,0.08);
+
+    --avatar-1:#7C5FB0;
+    --selected-bg:rgba(124,83,217,0.16);
+
+    --chart-1:#22D3EE; --chart-2:#7C53D9; --chart-3:#34D399; --chart-4:#FBBF24; --chart-5:#F87171;
+
+    --shadow-xs:0 1px 2px rgba(0,0,0,0.35);
+    --shadow-sm:0 2px 6px rgba(0,0,0,0.4);
+    --shadow-md:0 8px 20px rgba(0,0,0,0.45);
+    --shadow-lg:0 20px 44px rgba(0,0,0,0.55);
+    --shadow-glow-violet:0 0 28px rgba(139,92,246,0.30);
+    --shadow-glow-cyan:0 0 28px rgba(34,211,238,0.25);
+  }
+
+  *{box-sizing:border-box}
+  body{font-family:var(--font-sans);background:var(--page);color:var(--text-primary);margin:0;padding:40px 36px 120px;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+  .wrap{max-width:1180px;margin:0 auto}
+  header.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+  h1{font-size:40px;font-weight:700;letter-spacing:-0.015em;margin:0}
+  .lede{color:var(--text-tertiary);font-size:16px;margin:8px 0 0;max-width:680px;line-height:1.5}
+  .toggle{font:700 13px var(--font-sans);cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--border-default);background:var(--surface-1);color:var(--text-primary)}
+  .toggle:hover{background:var(--surface-2)}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+  nav.toc a{font-size:13px;font-weight:600;text-decoration:none;color:var(--text-secondary);padding:7px 14px;border:1px solid var(--border-default);border-radius:999px}
+  nav.toc a:hover{background:var(--surface-2);color:var(--text-primary)}
+
+  section{margin-top:56px;scroll-margin-top:24px}
+  h2.sec{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tertiary);border-bottom:1px solid var(--border-default);padding-bottom:10px;margin:0 0 22px}
+  h3.grp{font-size:15px;font-weight:700;color:var(--text-secondary);margin:26px 0 12px}
+
+  /* swatches */
+  .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .sw{border:1px solid var(--border-default);border-radius:14px;overflow:hidden;background:var(--surface-1);box-shadow:var(--shadow-xs)}
+  .sw .chip-color{height:74px;border-bottom:1px solid var(--border-subtle)}
+  .sw .meta{padding:10px 12px}
+  .sw .vn{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--text-primary);word-break:break-all}
+  .sw .hex{font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary);margin-top:3px;text-transform:uppercase}
+  .sw.border-demo .chip-color{background:var(--surface-2)}
+  .sw.border-demo .ring{position:absolute;inset:14px;border-radius:8px}
+
+  /* gradient */
+  .grad{height:120px;border-radius:18px;background:var(--kogna-gradient);box-shadow:var(--shadow-md)}
+
+  /* typography */
+  .type-row{display:flex;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid var(--border-subtle)}
+  .type-spec{flex:none;width:230px;font-family:var(--font-mono);font-size:12px;color:var(--text-tertiary);line-height:1.5}
+  .type-spec b{color:var(--text-secondary);font-weight:600}
+  .type-sample{flex:1;min-width:0}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-weight:700;cursor:default;border:none;font-family:var(--font-sans);white-space:nowrap}
+  .btn svg{flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn.sm{height:32px;padding:0 12px;font-size:12px}  .btn.sm svg{width:14px;height:14px}
+  .btn.df{height:36px;padding:0 16px;font-size:13px}  .btn.df svg{width:16px;height:16px}
+  .btn.lg{height:40px;padding:0 24px;font-size:14px}  .btn.lg svg{width:16px;height:16px}
+  .btn.v-default{background:var(--accent-action);color:var(--accent-action-fg)}
+  .btn.v-brand{background:var(--accent-violet);color:var(--text-on-accent)}
+  .btn.v-destructive{background:var(--status-bad);color:#fff}
+  .btn.v-outline{background:transparent;color:var(--text-primary);border:1px solid var(--border-default)}
+  .btn.v-secondary{background:var(--surface-2);color:var(--text-primary)}
+  .btn.v-ghost{background:transparent;color:var(--text-secondary)}
+  .btn.v-link{background:transparent;color:var(--accent-azure);text-decoration:underline;text-underline-offset:3px}
+  .btn[disabled],.btn.is-disabled{opacity:.45}
+  .btn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-items:center}
+  .btn-cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .btn-cell .cap{font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)}
+  .brow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+  /* chips */
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+
+  /* cards/components panel */
+  .panel{background:var(--surface-1);border:1px solid var(--border-default);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)}
+  .panel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-subtle)}
+  .row:last-child{border-bottom:none}
+  .av{width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+  .nm b{display:block;font-size:14px;font-weight:600;color:var(--text-primary)}
+  .nm span{display:block;font-size:12px;color:var(--text-tertiary)}
+  .field{width:100%;height:40px;border-radius:10px;border:1px solid var(--border-default);background:var(--surface-2);color:var(--text-primary);padding:0 12px;font-size:14px;font-family:var(--font-sans)}
+  .field:focus{outline:2px solid var(--border-focus);outline-offset:1px;border-color:transparent}
+
+  /* spacing */
+  .sp-row{display:flex;align-items:center;gap:16px;padding:7px 0}
+  .sp-row .lab{width:120px;font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+  .sp-bar{height:14px;background:var(--accent-violet);border-radius:3px}
+
+  /* radius */
+  .rad-grid{display:flex;gap:18px;flex-wrap:wrap}
+  .rad{width:96px;height:96px;background:var(--surface-2);border:1.5px solid var(--accent-violet);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary)}
+
+  /* shadows */
+  .sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px}
+  .sh{height:96px;border-radius:14px;background:var(--surface-1);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)}
+
+  .note{font-size:13px;color:var(--text-tertiary);line-height:1.55;margin:0 0 18px;max-width:760px}
+  code{font-family:var(--font-mono);font-size:.9em;background:var(--surface-2);padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Kogna · Design System</h1>
+      <p class="lede">The maintained source of truth for color, type, spacing, elevation and components — mirrored 1:1 with <code>globals.css</code>. Toggle light/dark; every swatch resolves its live value.</p>
+    </div>
+    <button class="toggle" onclick="document.body.classList.toggle('dark')">◐ Dark / Light</button>
+  </header>
+
+  <nav class="toc">
+    <a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing</a>
+    <a href="#radius">Radius</a><a href="#shadow">Elevation</a><a href="#buttons">Buttons</a>
+    <a href="#chips">Status chips</a><a href="#components">Components</a>
+  </nav>
+
+  <!-- ============ COLOR ============ -->
+  <section id="color">
+    <h2 class="sec">Color tokens</h2>
+    <p class="note">One restrained palette. Violet is the brand carrier, cyan/azure the action color, status colors are brand-aligned (error = rose, info = azure, ok = green). Light mode runs one level darker than dark so nothing reads like a toy on white.</p>
+
+    <h3 class="grp">Brand gradient</h3>
+    <div class="grad"></div>
+
+    <h3 class="grp">Surface</h3>
+    <div class="sw-grid" data-vars="--surface-0,--surface-1,--surface-2,--selected-bg"></div>
+
+    <h3 class="grp">Chrome (sidebar &amp; top nav)</h3>
+    <div class="sw-grid" data-vars="--chrome-bg,--chrome-active,--chrome-fg,--chrome-fg-muted,--chrome-fg-active"></div>
+
+    <h3 class="grp">Text</h3>
+    <div class="sw-grid" data-vars="--text-primary,--text-secondary,--text-tertiary,--text-disabled,--text-on-accent"></div>
+
+    <h3 class="grp">Borders</h3>
+    <div class="sw-grid" data-vars="--border-subtle,--border-default,--border-strong,--border-focus"></div>
+
+    <h3 class="grp">Accents</h3>
+    <div class="sw-grid" data-vars="--accent-violet,--accent-cyan,--accent-azure,--accent-action,--accent-action-fg,--accent-pink"></div>
+
+    <h3 class="grp">SWOT / SOAR</h3>
+    <div class="sw-grid" data-vars="--swot-positive,--swot-negative"></div>
+
+    <h3 class="grp">Status — solid</h3>
+    <div class="sw-grid" data-vars="--status-ok,--status-warn,--status-bad,--status-info,--status-high"></div>
+
+    <h3 class="grp">Status — chip pairs (foreground on soft fill)</h3>
+    <div class="sw-grid" data-vars="--status-ok-fg,--status-ok-soft,--status-warn-fg,--status-warn-soft,--status-bad-fg,--status-bad-soft,--status-info-fg,--status-info-soft,--status-high-fg,--status-high-soft,--status-neutral-fg,--status-neutral-soft"></div>
+
+    <h3 class="grp">Avatar</h3>
+    <div class="sw-grid" data-vars="--avatar-1"></div>
+
+    <h3 class="grp">Chart series</h3>
+    <div class="sw-grid" data-vars="--chart-1,--chart-2,--chart-3,--chart-4,--chart-5"></div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section id="type">
+    <h2 class="sec">Typography — Kogna type ramp</h2>
+    <p class="note">Inter throughout; JetBrains Mono reserved for code/IDs. Hierarchy carried by weight, not just size. Negative tracking above ~24px, positive below ~12px.</p>
+    <div id="typeList"></div>
+  </section>
+
+  <!-- ============ SPACING ============ -->
+  <section id="space">
+    <h2 class="sec">Spacing — 4px base</h2>
+    <div id="spaceList"></div>
+  </section>
+
+  <!-- ============ RADIUS ============ -->
+  <section id="radius">
+    <h2 class="sec">Radius</h2>
+    <div class="rad-grid" id="radList"></div>
+  </section>
+
+  <!-- ============ SHADOW ============ -->
+  <section id="shadow">
+    <h2 class="sec">Elevation</h2>
+    <p class="note">Calm, low-spread shadows. Glow shadows reserved for AI/Kognii surfaces only.</p>
+    <div class="sh-grid" id="shadowList"></div>
+  </section>
+
+  <!-- ============ BUTTONS ============ -->
+  <section id="buttons">
+    <h2 class="sec">Buttons</h2>
+    <p class="note">Outline = light border (never black). Three sizes only (sm 32 / default 36 / lg 40). Connect-tier icon always <b>leads</b> the label.</p>
+
+    <h3 class="grp">Variants (default size)</h3>
+    <div class="brow">
+      <span class="btn df v-default">Primary</span>
+      <span class="btn df v-brand">Brand</span>
+      <span class="btn df v-destructive">Destructive</span>
+      <span class="btn df v-outline">Outline</span>
+      <span class="btn df v-secondary">Secondary</span>
+      <span class="btn df v-ghost">Ghost</span>
+      <span class="btn df v-link">Link</span>
+    </div>
+
+    <h3 class="grp">Sizes</h3>
+    <div class="brow">
+      <span class="btn sm v-default">Small · 32</span>
+      <span class="btn df v-default">Default · 36</span>
+      <span class="btn lg v-default">Large · 40</span>
+      <span class="btn df v-default is-disabled">Disabled</span>
+    </div>
+
+    <h3 class="grp">Connect-tier (icon leads) + direction arrows</h3>
+    <div class="brow">
+      <span class="btn df v-outline" data-ic="plus">Connect</span>
+      <span class="btn df v-outline" data-ic="rotate">Reconnect</span>
+      <span class="btn df v-outline" data-ic="unplug">Disconnect</span>
+      <span class="btn df v-outline" data-ic="cleft">Back</span>
+      <span class="btn df v-outline" data-ic-tr="cright">Next</span>
+    </div>
+  </section>
+
+  <!-- ============ CHIPS ============ -->
+  <section id="chips">
+    <h2 class="sec">Status chips &amp; role badges</h2>
+    <p class="note">All chips UPPERCASE. Role badges reuse the same status palette on a 3-tone permission tier (high violet / mid azure / low neutral) — no separate role colors.</p>
+    <h3 class="grp">Status</h3>
+    <div class="brow">
+      <span class="chip" style="background:var(--status-bad-soft);color:var(--status-bad-fg)">Critical</span>
+      <span class="chip" style="background:var(--status-high-soft);color:var(--status-high-fg)">High</span>
+      <span class="chip" style="background:var(--status-warn-soft);color:var(--status-warn-fg)">Medium</span>
+      <span class="chip" style="background:var(--status-info-soft);color:var(--status-info-fg)">Syncing</span>
+      <span class="chip" style="background:var(--status-ok-soft);color:var(--status-ok-fg)">Live</span>
+      <span class="chip" style="background:var(--status-neutral-soft);color:var(--status-neutral-fg)">Draft</span>
+    </div>
+    <h3 class="grp">Role tier</h3>
+    <div class="brow">
+      <span class="chip" style="background:var(--status-neutral-soft);color:var(--accent-violet)">Admin</span>
+      <span class="chip" style="background:var(--status-neutral-soft);color:var(--accent-violet)">Executive</span>
+      <span class="chip" style="background:var(--status-info-soft);color:var(--status-info-fg)">Director</span>
+      <span class="chip" style="background:var(--status-info-soft);color:var(--status-info-fg)">Team Leader</span>
+      <span class="chip" style="background:var(--status-neutral-soft);color:var(--status-neutral-fg)">Team Member</span>
+    </div>
+  </section>
+
+  <!-- ============ COMPONENTS ============ -->
+  <section id="components">
+    <h2 class="sec">Component samples</h2>
+    <div class="panel-grid">
+      <div class="panel">
+        <h3 class="grp" style="margin-top:0">Team list — avatars</h3>
+        <div class="row"><div class="av" style="background:var(--accent-azure)">SC</div><div class="nm"><b>Sarah Chen · you</b><span>sarah@kogna.ai</span></div><span class="chip" style="background:var(--status-neutral-soft);color:var(--accent-violet)">Admin</span></div>
+        <div class="row"><div class="av" style="background:var(--avatar-1)">JB</div><div class="nm"><b>Jennifer Bell</b><span>jen@kogna.ai</span></div><span class="chip" style="background:var(--status-info-soft);color:var(--status-info-fg)">Director</span></div>
+        <div class="row"><div class="av" style="background:var(--avatar-1)">AK</div><div class="nm"><b>Alex Kim</b><span>alex@kogna.ai</span></div><span class="chip" style="background:var(--status-neutral-soft);color:var(--status-neutral-fg)">Member</span></div>
+      </div>
+      <div class="panel">
+        <h3 class="grp" style="margin-top:0">Inputs</h3>
+        <input class="field" placeholder="Default field" style="margin-bottom:12px">
+        <input class="field" value="Focused field" style="outline:2px solid var(--border-focus);outline-offset:1px;border-color:transparent;margin-bottom:12px">
+        <div class="brow" style="margin-top:4px"><span class="btn sm v-default">Save</span><span class="btn sm v-outline">Cancel</span></div>
+      </div>
+      <div class="panel">
+        <h3 class="grp" style="margin-top:0">Metric card</h3>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary)">Active users</div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px">12,480</div>
+        <div style="margin-top:8px"><span class="chip" style="background:var(--status-ok-soft);color:var(--status-ok-fg)">▲ 8.2%</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Resolve a CSS var to its computed value (updates on light/dark toggle)
+  function resolve(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+
+  // Relative luminance of a #hex / rgb() color → 0..1 (for picking a contrasting backdrop)
+  function lum(c){
+    let r,g,b;
+    c=c.trim();
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);}
+    else{const m=c.match(/\d+(\.\d+)?/g)||[0,0,0];r=+m[0];g=+m[1];b=+m[2];}
+    return (0.2126*r+0.7152*g+0.0722*b)/255;
+  }
+
+  // ── Color swatches ──
+  function buildSwatch(v){
+    const val=resolve(v);
+    const isBorder=v.indexOf('border')>-1;
+    const isText=v.indexOf('text-')>-1||v.indexOf('-fg')>-1||v.indexOf('chrome-fg')>-1||v.indexOf('on-accent')>-1;
+    let inner;
+    if(isText){
+      // backdrop contrasts with the glyph so light text (e.g. on-accent #FFFFFF) stays visible
+      const bd = lum(val) > 0.6 ? '#1A1232' : 'var(--surface-2)';
+      inner=`<div class="chip-color" style="background:${bd};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:${val}">Aa</div>`;
+    }else if(isBorder){
+      inner=`<div class="chip-color" style="background:var(--surface-2);display:flex;align-items:center;justify-content:center"><div style="width:64%;height:48%;border-radius:8px;border:2px solid ${val}"></div></div>`;
+    }else{
+      inner=`<div class="chip-color" style="background:${val}"></div>`;
+    }
+    return `<div class="sw">${inner}<div class="meta"><div class="vn">${v}</div><div class="hex" data-h="${v}">${val}</div></div></div>`;
+  }
+  function buildAllSwatches(){
+    document.querySelectorAll('[data-vars]').forEach(g=>{
+      g.innerHTML=g.dataset.vars.split(',').map(v=>buildSwatch(v.trim())).join('');
+    });
+  }
+  buildAllSwatches();
+
+  // ── Typography specimen ──
+  const TYPES=[
+    ['kogna-display','Display','72 · 700 · -0.025em'],
+    ['kogna-h1','Heading 1','56 · 700 · -0.02em'],
+    ['kogna-h2','Heading 2','40 · 700 · -0.015em'],
+    ['kogna-h3','Heading 3','30 · 700 · -0.01em'],
+    ['kogna-title','Title','24 · 600 · -0.005em'],
+    ['kogna-subtitle','Subtitle','20 · 600'],
+    ['kogna-body-lg','Body Large','18 · 400'],
+    ['kogna-body','Body','14 · 400'],
+    ['kogna-body-strong','Body Strong','14 · 600'],
+    ['kogna-body-sm','Body Small','12 · 400 · +0.005em'],
+    ['kogna-label','Label','12 · 600 · +0.01em'],
+    ['kogna-caption','Caption','10 · 400 · +0.01em'],
+    ['kogna-overline','Overline','10 · 700 · +0.10em · UPPER'],
+    ['kogna-metric','Metric','24 · 700 · tabular'],
+    ['kogna-metric-sm','Metric Small','18 · 700 · tabular'],
+    ['kogna-code','Code','12 · 400 · mono'],
+  ];
+  const SPECS={
+    'kogna-display':'font:700 72px/1.06 var(--font-sans);letter-spacing:-0.025em',
+    'kogna-h1':'font:700 56px/1.07 var(--font-sans);letter-spacing:-0.02em',
+    'kogna-h2':'font:700 40px/1.15 var(--font-sans);letter-spacing:-0.015em',
+    'kogna-h3':'font:700 30px/1.27 var(--font-sans);letter-spacing:-0.01em',
+    'kogna-title':'font:600 24px/1.25 var(--font-sans);letter-spacing:-0.005em',
+    'kogna-subtitle':'font:600 20px/1.4 var(--font-sans)',
+    'kogna-body-lg':'font:400 18px/1.55 var(--font-sans);color:var(--text-secondary)',
+    'kogna-body':'font:400 14px/1.45 var(--font-sans);color:var(--text-secondary)',
+    'kogna-body-strong':'font:600 14px/1.45 var(--font-sans)',
+    'kogna-body-sm':'font:400 12px/1.35 var(--font-sans);letter-spacing:.005em;color:var(--text-tertiary)',
+    'kogna-label':'font:600 12px/1.35 var(--font-sans);letter-spacing:.01em;color:var(--text-secondary)',
+    'kogna-caption':'font:400 10px/1.4 var(--font-sans);letter-spacing:.01em;color:var(--text-tertiary)',
+    'kogna-overline':'font:700 10px/1.4 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary)',
+    'kogna-metric':'font:700 24px/1.2 var(--font-sans);letter-spacing:-.005em;font-variant-numeric:tabular-nums',
+    'kogna-metric-sm':'font:700 18px/1.2 var(--font-sans);font-variant-numeric:tabular-nums',
+    'kogna-code':'font:400 12px/1.5 var(--font-mono)',
+  };
+  document.getElementById('typeList').innerHTML=TYPES.map(([cls,name,spec])=>{
+    const sample=name==='Metric'||name==='Metric Small'?'1,248.50':(name==='Code'?'const id = "kogna_7f3a";':'The quick brown fox');
+    return `<div class="type-row"><div class="type-spec"><b>${name}</b><br>.${cls}<br>${spec}</div><div class="type-sample" style="${SPECS[cls]}">${sample}</div></div>`;
+  }).join('');
+
+  // ── Spacing ──
+  const SPACES=[['--space-1',4],['--space-2',8],['--space-3',12],['--space-4',16],['--space-5',20],['--space-6',24],['--space-7',32],['--space-8',40]];
+  document.getElementById('spaceList').innerHTML=SPACES.map(([v,px])=>
+    `<div class="sp-row"><div class="lab">${v} · ${px}px</div><div class="sp-bar" style="width:${px*3}px"></div></div>`).join('');
+
+  // ── Radius ──
+  const RADII=[['--r-xs',4],['--r-sm',6],['--r-md',8],['--r-lg',12],['--r-xl',16],['--r-2xl',20]];
+  document.getElementById('radList').innerHTML=RADII.map(([v,px])=>
+    `<div class="rad" style="border-radius:${px}px">${v}</div>`).join('');
+
+  // ── Shadow ──
+  const SH=['--shadow-xs','--shadow-sm','--shadow-md','--shadow-lg','--shadow-glow-violet','--shadow-glow-cyan'];
+  document.getElementById('shadowList').innerHTML=SH.map(v=>
+    `<div class="sh" style="box-shadow:${resolve(v)}">${v.replace('--shadow-','')}</div>`).join('');
+
+  // ── Button icons ──
+  const IC={
+    plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+    rotate:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+    unplug:'<path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/>',
+    cleft:'<path d="m15 18-6-6 6-6"/>',
+    cright:'<path d="m9 18 6-6-6-6"/>',
+  };
+  function svg(p){return `<svg viewBox="0 0 24 24">${p}</svg>`;}
+  document.querySelectorAll('[data-ic]').forEach(b=>{b.insertAdjacentHTML('afterbegin',svg(IC[b.dataset.ic]));});
+  document.querySelectorAll('[data-ic-tr]').forEach(b=>{b.insertAdjacentHTML('beforeend',svg(IC[b.dataset.icTr]));});
+
+  // ── Re-resolve hex labels + shadows on toggle ──
+  const obs=new MutationObserver(()=>{
+    buildAllSwatches(); // re-resolve every swatch color + hex + text backdrop for the new mode
+    document.getElementById('shadowList').innerHTML=SH.map(v=>`<div class="sh" style="box-shadow:${resolve(v)}">${v.replace('--shadow-','')}</div>`).join('');
+  });
+  obs.observe(document.body,{attributes:true,attributeFilter:['class']});
+</script>
+</body>
+</html>

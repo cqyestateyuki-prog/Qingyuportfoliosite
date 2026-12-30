@@ -196,6 +196,7 @@ const ShatterGrid = ({ project, language, expanded, page = 0, onToggle, onTileCl
         ref={gridRef}
         className="shatter"
         data-expanded={expanded ? '1' : '0'}
+        data-cue={expanded ? undefined : 'view'}
         data-armed={armed ? '1' : '0'}
         role={expanded ? undefined : 'button'}
         tabIndex={expanded ? -1 : 0}
@@ -242,6 +243,7 @@ const ShatterGrid = ({ project, language, expanded, page = 0, onToggle, onTileCl
                   type="button"
                   key={slide.src}
                   className="shatter-tile group/tile"
+                  data-cue={expanded ? (slide.kind === 'embed' ? 'out' : 'enter') : undefined}
                   tabIndex={expanded ? 0 : -1}
                   aria-hidden={expanded ? undefined : true}
                   aria-label={
@@ -478,31 +480,11 @@ const ShatterGrid = ({ project, language, expanded, page = 0, onToggle, onTileCl
         {/* 片子的进度条:细细一道紫,告诉人「播完会碎开」 */}
         <span ref={filmBarRef} className="shatter-film-bar" data-on={filmOn ? '1' : '0'} aria-hidden="true" />
 
-        {/* 折叠态的可点提示 —— 唯一会告诉访客「这里能点」的信号;播放中它就是跳过键 */}
+        {/* 放片时的小字:悬停静音时提示可以开声音,播放中提示可以跳过。平时不出现,光标自己会写 View */}
         <span className="shatter-hint" data-film={filmOn ? filmMode : 'off'} aria-hidden="true">
-          {film && filmMode === 'playing'
-            ? `⊕ SKIP → ${String(slides.length).padStart(2, '0')} FRAMES`
-            : film && filmMode === 'preview'
-              ? '▶ CLICK FOR SOUND'
-              : film
-                ? '▶ PLAY FILM'
-                : `⊕ EXPAND ${String(slides.length).padStart(2, '0')} FRAMES`}
+          {filmMode === 'playing' ? (language === 'zh' ? '跳过' : 'Skip') : (language === 'zh' ? '点一下开声音' : 'Click for sound')}
         </span>
       </div>
-
-      {/* 展开态的收起按钮。展开后点格子是进项目页,收回必须有独立入口 */}
-      <button
-        type="button"
-        className="shatter-collapse"
-        tabIndex={expanded ? 0 : -1}
-        aria-hidden={expanded ? undefined : true}
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggle(false);
-        }}
-      >
-        ⊗ COLLAPSE
-      </button>
     </div>
   );
 };

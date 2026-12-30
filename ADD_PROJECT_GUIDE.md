@@ -1,5 +1,12 @@
 # 如何添加项目详情 - 完整指南
 
+> **2026-10-18 更新**：本文写于 2024 年，部分做法已经变了。以下几份为准，冲突时以它们为准：
+> - `CLAUDE.md` 的「首页项目」：登记、排序 `order`、Selected Work / More Projects、分类、放映厅、撤下项目
+> - `VISUAL-GUIDE.md`：首图和案例配图的构图、配色、比例、丑图清单
+> - `WRITING-GUIDE.md`：案例英文文案
+>
+> 本文里已改成新规则的地方：项目数据位置、分类、图片规格。
+
 本指南将详细说明如何为作品集网站添加新的项目详情页面。
 
 ## 📋 目录
@@ -19,7 +26,7 @@
 ### 1. 确定项目信息
 在开始之前，请准备好以下信息：
 - 项目名称和副标题
-- 项目分类（UIUX、Programming、Research、3D、Graphic Design）
+- 项目分类：More Projects 的筛选只认 Product Design / Creative Design / UIUX / Game Design，`categories` 至少放一个
 - 项目简介和详细描述
 - 项目挑战和目标
 - 您的角色和职责
@@ -65,15 +72,15 @@ public/media/projects/your-project-id/
 ```
 
 ### 图片规格建议
-- **Hero Image**: 1920x1080px 或 16:9 比例
-- **Section Images**: 1200x800px 或 3:2 比例
-- **Thumbnail**: 400x300px 或 4:3 比例
-- **格式**: 推荐使用 WebP 格式，备选 JPG
+- **首图**：Selected Work（`featured: true`）必须 16:9，存 2880×1620；More Projects 卡片 16:10，存 2880×1800。缩略图不用另做，`scripts/build-thumbs.py` 自动出 WebP
+- **案例配图**：16:9，存 2880×1620
+- 文件名用 `<项目>-hero.png`，别和同目录老文件只差大小写
+- 详见 `VISUAL-GUIDE.md` 第五节
 
 ## 📝 项目数据配置
 
 ### 1. 打开项目数据文件
-编辑 `data/projects.js` 文件，在 `projects` 数组中添加新项目。
+新建 `data/projects/<id>.js`（一文件一项目，导出一个项目对象），再到 `data/projects/index.js` 加 import 和数组登记。`data/projects.js` 只是转发，别往里写。
 
 ### 2. 基本项目结构
 ```javascript
@@ -299,7 +306,7 @@ A: 检查图片路径是否正确，确保图片文件存在于指定位置。
 A: 在 `heroVideo` 字段中添加视频路径，支持 MP4 格式。
 
 ### Q: 如何修改项目分类？
-A: 在 `category` 字段中设置：'UIUX'、'Programming'、'Research'、'3D'、'Graphic Design'。
+A: 在 `categories` 数组里设置，筛选只认 'Product Design'、'Creative Design'、'UIUX'、'Game Design'（列表在 `src/components/Portfolio.jsx` 的 `filters`）。
 
 ### Q: 如何添加新的章节？
 A: 在 `sections` 数组中添加新的章节对象，包含 `title`、`displayMode`、`content` 和 `images`。

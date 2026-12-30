@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 //导入导航栏组件，包含网站logo和导航链接
 import Navbar from '../components/Navbar';
-//导入Hero组件：游戏开场式叙事 + 星月粒子(替代旧 HeroSpotlight)
-import ChapterHero from '../components/chapters/ChapterHero';
+//导入Hero组件：一个月亮(2026-12-27 替代 ChapterHero 的开场叙事,旧组件文件还留着)
+import MoonHero from '../components/moon-hero/MoonHero';
 //导入Portfolio组件，展示项目作品集的部分
 import Portfolio from '../components/Portfolio';
 import Contact from '../components/Contact';
@@ -18,22 +18,20 @@ function HomePage() {
   const { set } = useCosmos();
 
   // 全页滚动进度 → 星云 uScroll(滚动时天空在移动),ref 总线零重渲染
-  // 粒子编排:Hero 区(顶部)归 ChapterHero 管;中段星尘漫游;近 Contact 聚合成星
+  // 粒子编排:Hero 有自己的月亮,星尘只散着;近 Contact 聚合成星
+  // arc:星空自带的月牙,Hero 那屏藏起来,滚下去再出现
   useEffect(() => {
     const handleScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       set('scroll', p);
+      set('arc', window.scrollY > window.innerHeight * 0.9 ? 1 : 0);
       if (p > 0.82) {
         set('shape', 'star');
         set('disperse', 0);
-      } else if (p > 0.15) {
+      } else {
         set('shape', 'scatter');
         set('disperse', 0.8);
-      } else if (window.scrollY < 10) {
-        // 回到顶部:星月对角重新定格(叙事期间该值会被 ChapterHero 覆盖)
-        set('shape', 'moon');
-        set('disperse', 0.12);
       }
     };
     handleScroll();
@@ -46,25 +44,25 @@ function HomePage() {
     //启用平滑滚动效果，当点击锚点链接时页面会平滑滚动到目标位置
     document.documentElement.style.scrollBehavior = 'smooth';
     
-    //添加页面加载动画类，实现页面淡入效果
-    document.body.classList.add('fade-in');
-    
-    // 处理hash导航
+    // 带着 #work / #contact 进来:直接落到那一节。
+    // 上面的内容还在陆续加载、会把位置顶开,所以前 1.6 秒一直对齐;人一动手就停
+    let raf = 0;
+    const stop = () => cancelAnimationFrame(raf);
+    const hands = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
     const handleHashNavigation = () => {
-      const hash = window.location.hash;
-      if (hash === '#work') {
-        // 直接跳转到My Projects板块，无动画
-        const workSection = document.getElementById('work');
-        if (workSection) {
-          const offset = 100; // 考虑导航栏高度
-          const elementPosition = workSection.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - offset;
-          
-          // 直接跳转，无动画效果
-          window.scrollTo(0, offsetPosition);
-        }
-      }
+      stop();
+      const id = window.location.hash.slice(1);
+      if (!['work', 'projects', 'contact'].includes(id)) return;
+      const until = performance.now() + 1600;
+      const align = () => {
+        const el = document.getElementById(id);
+        const off = el ? el.getBoundingClientRect().top - (id === 'work' ? 100 : 0) : 0;
+        if (Math.abs(off) > 1) window.scrollTo({ top: window.scrollY + off, behavior: 'instant' });
+        if (performance.now() < until) raf = requestAnimationFrame(align);
+      };
+      align();
     };
+    hands.forEach((h) => window.addEventListener(h, stop, { passive: true }));
 
     // 初始检查hash
     handleHashNavigation();
@@ -76,6 +74,8 @@ function HomePage() {
     return () => {
       document.documentElement.style.scrollBehavior = 'auto';
       window.removeEventListener('hashchange', handleHashNavigation);
+      hands.forEach((h) => window.removeEventListener(h, stop));
+      stop();
     };
   }, []); //空依赖数组表示这个effect只在组件挂载时执行一次
 
@@ -100,8 +100,8 @@ function HomePage() {
       <Navbar />
       {/* 主要内容区域，包含所有页面部分 */}
       <main>
-        {/* Hero区域：开场叙事 + 星月粒子 */}
-        <ChapterHero />
+        {/* Hero区域：一个月亮 */}
+        <MoonHero />
         {/* 作品集展示区域 */}
         <Portfolio />
         {/* 联系我部分，联系表单和信息 */}

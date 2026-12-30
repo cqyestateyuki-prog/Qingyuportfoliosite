@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- 脚本加载前先铺好底色,夜版不闪白(默认夜版,和 main.jsx 一致) -->
+    <script>
+      try { document.documentElement.classList.add(localStorage.getItem('theme') === 'light' ? 'light' : 'dark') } catch (e) { document.documentElement.classList.add('dark') }
+    </script>
+    <style>html.dark { background: #150e2e } html.light { background: #fff }</style>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +13,8 @@
     <!-- Primary Meta Tags -->
     <title>Serena Cao — AI Product Designer & Design Engineer</title>
     <meta name="title" content="Serena Cao — AI Product Designer & Design Engineer" />
-    <meta name="description" content="Serena Cao is a product designer who codes — building AI products end-to-end, from design systems and UX to shipped React/Next.js frontends. Currently building Kogna, a live AI decision platform for the C-suite." />
-    <meta name="keywords" content="Serena Cao, AI Product Designer, Design Engineer, Product Designer, UX Engineer, Design Systems, designer who codes, React, Next.js, Figma, AI, Kogna" />
+    <meta name="description" content="Serena Cao is a product designer who codes — building AI products end-to-end, from design systems and UX to shipped React/Next.js frontends. Work includes GBK Parts, a B2B e-commerce platform with AI workflows, and Kbaso, an AI project management tool." />
+    <meta name="keywords" content="Serena Cao, AI Product Designer, Design Engineer, Product Designer, UX Engineer, Design Systems, designer who codes, React, Next.js, Figma, AI, Kbaso, Kogna" />
     <meta name="author" content="Serena Cao" />
     <meta name="robots" content="index, follow" />
     

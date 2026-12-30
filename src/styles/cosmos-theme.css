@@ -41,8 +41,8 @@ html:not(.dark) .hero-title {
 .dark {
   /* ---- 深夜紫宇宙(night) ---- */
   --cosmos-fallback-bg:
-    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(138, 129, 215, 0.18), transparent 50%),
-    linear-gradient(160deg, #1a1530 0%, #2a2450 35%, #433a6b 70%, #3d3560 100%);
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgba(108, 97, 184, 0.16), transparent 60%),
+    linear-gradient(170deg, #171030 0%, #1d1540 50%, #120c28 100%);
 
   --surface-scrim: rgba(16, 12, 32, 0.55);
   --surface-scrim-strong: rgba(16, 12, 32, 0.8);
@@ -418,7 +418,7 @@ html:not(.dark) .cosmos-canvas-el {
   align-items: baseline;
   gap: 8px;
   padding: 20px 10px 7px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-site);
   text-align: left;
   background: linear-gradient(to top, rgba(10, 8, 22, 0.9), transparent);
   opacity: 0;
@@ -505,37 +505,21 @@ html:not(.dark) .cosmos-canvas-el {
   .hero-spin { animation: none; transform: translate(-50%, -50%); }
 }
 
-/* 折叠态的「可点」提示 */
+/* 放宣传片时右下角的一行小字 */
 .shatter-hint {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
+  right: 24px;
+  bottom: 20px;
   z-index: 4; /* 要压在宣传片(z 3)之上 */
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-family: "Poppins", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(16, 12, 32, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
+  font: 500 15px/1.4 var(--font-site);
+  color: #fff;
   opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 
-.shatter[data-expanded="0"]:hover .shatter-hint,
-.shatter[data-expanded="0"]:focus-visible .shatter-hint {
+.shatter[data-expanded="0"] .shatter-hint:is([data-film="preview"], [data-film="playing"]) {
   opacity: 1;
-  transform: translateY(0);
-}
-
-/* 播放中提示常驻(鼠标离开也在):这是跳过的唯一入口 */
-.shatter[data-expanded="0"] .shatter-hint[data-film="playing"] {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* 折叠态宣传片:盖在切片和转动件之上,起播有画面后才淡入,免得闪黑 */
@@ -578,36 +562,6 @@ html:not(.dark) .cosmos-canvas-el {
   opacity: 1;
 }
 
-/* 收起按钮:只在展开态可见可点 */
-.shatter-collapse {
-  position: absolute;
-  top: -14px;
-  right: 0;
-  z-index: 3;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: "Poppins", sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: var(--hud-fg);
-  background: var(--surface-scrim-strong);
-  border: 1px solid var(--hud-line);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.shatter-wrap:has(.shatter[data-expanded="1"]) .shatter-collapse {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.shatter-collapse:hover {
-  color: var(--text-accent);
-  border-color: var(--hud-line-strong);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .shatter,
   .shatter-row,
@@ -622,212 +576,6 @@ html:not(.dark) .cosmos-canvas-el {
   .shatter[data-expanded="1"] .shatter-tile {
     transform: none;
   }
-}
-
-/* 项目抬头右侧:线上跑着的那版的入口。
-   静止状态就带光晕 —— 这是整块里唯一通向站外真产品的入口,得让人一眼看见 */
-.live-link {
-  color: var(--text-accent);
-  border: 1px solid var(--hud-line-strong);
-  background: var(--surface-scrim);
-  backdrop-filter: blur(8px);
-  /* 光晕从 --text-accent 调,不用 --hud-glow:后者日间只有 0.16 透明度,
-     白底上根本看不出在发光 */
-  text-shadow: 0 0 12px color-mix(in srgb, var(--text-accent) 55%, transparent);
-  box-shadow:
-    0 0 22px color-mix(in srgb, var(--text-accent) 38%, transparent),
-    0 0 48px color-mix(in srgb, var(--text-accent) 22%, transparent),
-    inset 0 0 16px color-mix(in srgb, var(--text-accent) 16%, transparent);
-  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.live-link:hover {
-  color: var(--text-hero);
-  border-color: var(--hud-line-strong);
-  box-shadow:
-    0 0 34px color-mix(in srgb, var(--text-accent) 55%, transparent),
-    0 0 76px color-mix(in srgb, var(--text-accent) 34%, transparent),
-    inset 0 0 20px color-mix(in srgb, var(--text-accent) 26%, transparent);
-}
-
-/* 缩略图翻页 */
-/* 竖着贴在卡片右外侧,和左边那条章节导航呼应。
-   容器 max-w-7xl 居中,两侧本来就有留白,够放这一条。
-   屏幕不够宽(装不下 56px 的边距)时退回卡片内部右上角,不然会顶出容器 */
-.shatter-pager-side {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  margin-left: 26px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  z-index: 5;
-}
-
-/* 页码做成和 Live Site 同款的发光胶囊 —— 那个按钮是这一屏唯一会发光的东西,
-   翻页跟它同一套,右侧这条就不再像一串没人管的小字 */
-.shatter-pager.shatter-pager-side button {
-  position: relative; /* 给 ::after 的提示做定位锚点 */
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  border: 1px solid var(--hud-line);
-  background: var(--surface-scrim);
-  backdrop-filter: blur(8px);
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
-  /* 没 hover 也常亮,和 Live Site 一个处理。
-     不做呼吸:这条只有三个小元素,明灭起来像在报警,而不是在招手 */
-  color: var(--text-accent);
-  border-color: var(--hud-line-strong);
-  text-shadow: 0 0 12px color-mix(in srgb, var(--text-accent) 50%, transparent);
-  box-shadow:
-    0 0 20px color-mix(in srgb, var(--text-accent) 34%, transparent),
-    0 0 44px color-mix(in srgb, var(--text-accent) 18%, transparent),
-    inset 0 0 14px color-mix(in srgb, var(--text-accent) 14%, transparent);
-  transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.shatter-pager.shatter-pager-side button:hover {
-  color: var(--text-hero);
-  box-shadow:
-    0 0 32px color-mix(in srgb, var(--text-accent) 55%, transparent),
-    0 0 70px color-mix(in srgb, var(--text-accent) 32%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--text-accent) 24%, transparent);
-  text-shadow: 0 0 16px color-mix(in srgb, var(--text-accent) 65%, transparent);
-}
-
-/* hover 时往左浮出说明。不用原生 title:它要等一秒才弹,样式也管不了。
-   往左是因为这条贴着卡片右外侧,朝右会顶出容器 */
-.shatter-pager.shatter-pager-side button::after {
-  content: attr(data-tip);
-  position: absolute;
-  right: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--hud-line);
-  background: var(--surface-scrim);
-  backdrop-filter: blur(8px);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-accent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.shatter-pager.shatter-pager-side button:hover::after {
-  opacity: 1;
-}
-
-/* 翻页条第一次滚进视野时的引导:下箭头推三下,说明同步浮出来。
-   播完就停 —— 常驻呼吸的话这三个小元素会一直在明灭,像在报警;
-   人自己翻过一页(pages 里记上了)提示就撤掉,不再打扰 */
-@keyframes pager-nudge {
-  0%,
-  55%,
-  100% {
-    transform: translateY(0);
-  }
-  22% {
-    transform: translateY(5px);
-  }
-  38% {
-    transform: translateY(1px);
-  }
-}
-
-@keyframes pager-nudge-tip {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  20%,
-  55% {
-    opacity: 1;
-  }
-}
-
-.shatter-pager-side.is-hinting button:last-of-type {
-  animation: pager-nudge 1.9s cubic-bezier(0.34, 1.4, 0.64, 1) 0.7s 3;
-}
-
-.shatter-pager-side.is-hinting button:last-of-type::after {
-  animation: pager-nudge-tip 1.9s ease-in-out 0.7s 3;
-}
-
-/* 鼠标一挪过来就交给 hover 那套,别让引导动画抢着闪 */
-.shatter-pager-side.is-hinting:hover button:last-of-type,
-.shatter-pager-side.is-hinting:hover button:last-of-type::after {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shatter-pager-side.is-hinting button:last-of-type,
-  .shatter-pager-side.is-hinting button:last-of-type::after {
-    animation: none;
-  }
-}
-
-/* 页码竖着叠三行:当前页 / 分隔 / 总页数 */
-.shatter-pager-side .pager-count {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  line-height: 1.45;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--text-accent);
-  /* 只让字发光。这是个 span,给它 box-shadow 会画出一个方框光晕,很难看 */
-  text-shadow: 0 0 12px color-mix(in srgb, var(--text-accent) 50%, transparent);
-}
-
-.shatter-pager-side .pager-count i {
-  font-style: normal;
-  opacity: 0.4;
-}
-
-@media (max-width: 1420px) {
-  .shatter-pager-side {
-    left: auto;
-    right: 14px;
-    top: 14px;
-    transform: none;
-    margin-left: 0;
-  }
-}
-
-.shatter-pager button {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  border: 1px solid var(--hud-line);
-  color: var(--hud-fg);
-  line-height: 1;
-  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.shatter-pager button:hover {
-  color: var(--text-accent);
-  border-color: var(--hud-line-strong);
-  box-shadow: 0 0 16px var(--hud-glow);
-}
-
-.shatter-pager .pager-count {
-  min-width: 62px;
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--hud-fg-muted);
 }
 
 /* ---- Passion Projects 纯图卡片 ---- */
@@ -1004,6 +752,168 @@ html:not(.dark) .cosmos-canvas-el {
   --detail-highlight: #F2F6F7;
 }
 
+/* 纯色页(项目数据 pageStyle: 'calm'):星空不透出来,长文阅读不被背景抢戏。
+   根节点自建层叠上下文(z-index 2,高于 WebGL 画布的 1),::before 才能盖住画布 */
+.project-detail--calm {
+  position: relative;
+  z-index: 2;
+}
+.project-detail--calm::before {
+  background: #f5f5f7; /* 中性浅灰,不带暖黄 */
+}
+.dark .project-detail--calm::before {
+  background: #14121d;
+}
+
+/* Kogna 式块状标签(KTag / Problem·Solution / 标签页):Kit v2 的积木块,蓝 #3778F5、紫 #7B4BF0,底边 3px 压感 */
+.ktag {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: 600 13px/1 var(--font-site);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+.ktag--sm {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+.ktag--blue {
+  background: #3778F5;
+  box-shadow: 0 3px 0 #1F4FB8;
+}
+.ktag--violet {
+  background: #7B4BF0;
+  box-shadow: 0 3px 0 #5B35C9;
+}
+.ktab {
+  cursor: pointer;
+  white-space: nowrap;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: 600 14px/1 var(--font-site);
+  color: var(--text-hero);
+  background: var(--surface-scrim-strong);
+  /* 一块能按的键:清楚的边框 + 3px 底边,和 Kit v2 的按钮一样 */
+  border: 1.5px solid #C9BCF7;
+  box-shadow: 0 3px 0 #C9BCF7;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s, color 0.12s;
+}
+.ktab:hover {
+  transform: translateY(-1px);
+  border-color: #7B4BF0;
+  color: #4B2BB0;
+  box-shadow: 0 4px 0 #7B4BF0;
+}
+.ktab:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7B4BF0;
+}
+.ktab:focus-visible {
+  outline: 3px solid #09EAFC;
+  outline-offset: 2px;
+}
+.ktab--on,
+.ktab--on:hover {
+  background: #7B4BF0;
+  border-color: #7B4BF0;
+  color: #fff;
+  font-weight: 700;
+  transform: none;
+  box-shadow: 0 3px 0 #5B35C9;
+}
+.dark .ktab {
+  border-color: rgba(196, 190, 240, 0.4);
+  box-shadow: 0 3px 0 rgba(196, 190, 240, 0.4);
+}
+.dark .ktab:hover {
+  border-color: #9B7BF5;
+  color: #fff;
+  box-shadow: 0 4px 0 #9B7BF5;
+}
+.dark .ktab--on,
+.dark .ktab--on:hover {
+  border-color: #7B4BF0;
+  box-shadow: 0 3px 0 #5B35C9;
+}
+/* Solution 标签是蓝色(和上面 Solution 的蓝色小块一致),迭代标签是紫色 */
+.ktab--solution {
+  border-color: #9DBBFA;
+  color: #2F6EEB;
+  box-shadow: 0 3px 0 #9DBBFA;
+}
+.ktab--solution:hover {
+  border-color: #3778F5;
+  color: #1F4FB8;
+  box-shadow: 0 4px 0 #3778F5;
+}
+.ktab--solution:active {
+  box-shadow: 0 1px 0 #3778F5;
+}
+.ktab--solution.ktab--on,
+.ktab--solution.ktab--on:hover {
+  background: #3778F5;
+  border-color: #3778F5;
+  color: #fff;
+  box-shadow: 0 3px 0 #1F4FB8;
+}
+.dark .ktab--solution {
+  border-color: rgba(125, 165, 250, 0.6);
+  color: #9DBBFA;
+  box-shadow: 0 3px 0 rgba(125, 165, 250, 0.6);
+}
+.dark .ktab--solution:hover {
+  border-color: #5B8FF7;
+  color: #fff;
+  box-shadow: 0 4px 0 #5B8FF7;
+}
+.dark .ktab--solution.ktab--on,
+.dark .ktab--solution.ktab--on:hover {
+  background: #3778F5;
+  border-color: #3778F5;
+  color: #fff;
+  box-shadow: 0 3px 0 #1F4FB8;
+}
+
+/* 更大的标题 */
+.project-detail--calm .detail-h2 {
+  font-family: var(--font-site);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1.1;
+}
+
+/* V1 → V2 差异对比黄色高亮字 (.v2-diff-mark) */
+.v2-diff-mark {
+  color: #fde047 !important;
+  background: #272009;
+  border-bottom: 2px solid #facc15;
+  padding: 0.06em 0.34em;
+  border-radius: 5px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dark .v2-diff-mark {
+  color: #fde047 !important;
+  background: rgba(250, 204, 21, 0.18);
+  border-bottom: 2px solid #facc15;
+}
+.project-detail--calm .detail-h3 {
+  font-family: var(--font-site);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.2;
+}
+
 /* 详情页 hero 面板:窗户玻璃 — 透出星空,只靠 blur 和细边成形 */
 .detail-hero-panel {
   background: color-mix(in srgb, var(--surface-scrim) 32%, transparent);
@@ -1021,9 +931,10 @@ html:not(.dark) .cosmos-canvas-el {
   color: var(--text-body);
 }
 
-/* 章节小标题统一字效:夜=Stumbldoor 式淡紫渐变字,日=强调紫(不再每个项目一种颜色) */
+/* 章节小标题:夜=统一的 Stumbldoor 式淡紫渐变字;日=跟大标题、高亮一样回到项目自己的颜色
+   (10-27 她指出日版全站一律紫色,和 GBK 这类绿色项目不搭)。--detail-tag 由 ProjectDetail 根节点给 */
 .project-detail .detail-accent-text {
-  color: var(--text-accent);
+  color: var(--detail-tag, var(--text-accent));
 }
 
 .dark .project-detail .detail-accent-text {
@@ -1121,7 +1032,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
   top: -42px;
   padding: 7px 14px;
   border-radius: 999px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-site);
   font-size: 10px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -1229,7 +1140,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
 .theater-time {
   flex: 0 0 auto;
   min-width: 102px;
-  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-family: var(--font-site);
   font-size: 12px;
   letter-spacing: 0.08em;
   opacity: 0.85;
@@ -1290,7 +1201,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
 }
 .theater-eyebrow {
   margin: 0 0 8px;
-  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-family: var(--font-site);
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -1298,7 +1209,8 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
 }
 .theater-title {
   margin: 0 0 8px;
-  font-family: "Tenor Sans", serif;
+  font-family: var(--font-site);
+  font-weight: 500;
   font-size: 30px;
   line-height: 1.15;
   color: var(--text-hero);
@@ -1306,7 +1218,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
 .theater-brief {
   margin: 0;
   max-width: 720px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-site);
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-body);
@@ -1320,7 +1232,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
   gap: 8px;
   padding: 12px 20px;
   border-radius: 999px;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-site);
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1346,3 +1258,38 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
   .theater-brief { font-size: 14px; }
   .theater-time { min-width: 0; }
 }
+
+/* 全站光标:自己画的那套出现后,藏起系统箭头;输入框和内嵌网页留着原来的 */
+html.qy-cursor, html.qy-cursor *:not(input, textarea, select, [contenteditable='true'], iframe) { cursor: none !important; }
+
+.qy-dive { position: fixed; z-index: 2147483646; border-radius: 50%; background: #150e2e; box-shadow: inset 0 0 90px 12px rgba(214, 202, 255, .85), 0 0 60px rgba(190, 170, 255, .5); will-change: transform, opacity; }
+.light .qy-dive { background: #fff; box-shadow: inset 0 0 90px 12px rgba(140, 114, 236, .6), 0 0 60px rgba(140, 114, 236, .35); }
+.qy-moon { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; contain: strict; }
+.qy-moon canvas { position: absolute; left: 0; top: 0; width: 120px; height: 120px; visibility: hidden; will-change: transform; }
+.qy-moon svg { position: absolute; left: 0; top: 0; overflow: visible; opacity: 0; will-change: transform; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(176, 152, 255, .75)); }
+.qy-moon .e { stroke: rgba(20, 16, 54, .5); stroke-width: 3.8; }
+.qy-moon .c { stroke: #F7F3FF; stroke-width: 1.7; }
+.qy-moon svg g { transition: opacity .18s; }
+.qy-moon .arrow, .qy-moon[data-go='out'] svg:nth-of-type(2) g:first-child, .qy-moon[data-go='down'] svg:nth-of-type(3) g:first-child { opacity: 0; }
+.qy-moon[data-go='out'] svg:nth-of-type(2) .arrow, .qy-moon[data-go='down'] svg:nth-of-type(3) .arrow { opacity: 1; animation: qy-go 1.6s ease-in-out infinite; }
+.qy-moon[data-go='down'] svg:nth-of-type(3) .arrow { --gx: 0px; --gy: 3px; }
+@keyframes qy-go { 0%, 100% { transform: translate(3px, -1px); } 50% { transform: translate(calc(3px + var(--gx, 3px)), calc(-1px + var(--gy, -3px))); } }
+@media (prefers-reduced-motion: reduce) { .qy-moon .arrow { animation: none !important; } }
+html.qy-cursor .nav-link:hover::after { width: 0; }
+.light .qy-moon svg { filter: none; }
+.light .qy-moon .e { stroke: rgba(255, 255, 255, .7); }
+.light .qy-moon .c { stroke: #4A36A8; }
+
+/* 右缘章节导航 */
+.chapter-nav { animation: chapter-in .5s ease both; }
+.chapter-nav button { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 34px; padding-right: 16px; color: var(--hud-fg); }
+.chapter-tick { width: 8px; height: 2px; border-radius: 2px; background: currentColor; opacity: .45; transition: width .35s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+.chapter-nav button:hover .chapter-tick { width: 14px; opacity: 1; }
+.chapter-nav [aria-current] .chapter-tick { width: 18px; opacity: 1; }
+.chapter-label { position: absolute; right: 44px; padding: 5px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--text-hero); background: var(--surface-scrim-strong); opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.chapter-nav:hover .chapter-label, .chapter-nav button:focus-visible .chapter-label { opacity: .72; transform: none; }
+.chapter-nav button:hover .chapter-label, .chapter-nav button:focus-visible .chapter-label { opacity: 1; }
+.chapter-rail { position: absolute; right: 8px; top: 17px; bottom: 17px; width: 1px; background: var(--hud-line); }
+.chapter-rail i { display: block; height: 100%; background: var(--hud-line-strong); transform-origin: top; }
+@keyframes chapter-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chapter-nav, .chapter-nav * { animation: none; transition: none; } }

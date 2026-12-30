@@ -150,17 +150,13 @@ export const musicEncounter = {
           "Current limitations include a limited music generation library that selects from pre-composed tracks rather than truly generating music based on personality data. Future improvements would integrate AI music generation APIs like Google's MusicLM for more dynamic, personalized musical experiences.",
           "The project can also explore connecting external MIDI devices and integrating with music streaming platforms like YouTube Music for enhanced personalization and social sharing capabilities in the future. Future development includes implementing Universal Design principles to accommodate diverse individual differences and ensure the game is accessible to players with various abilities and needs."
         ],
-        imageDisplayMode: 'two-column',
+        // 原先引用的 unity-code.jpg / music-system.jpg 从没进过仓库(页面上是两张裂图),换成文件夹里现成的 Unity 编辑器截图
+        imageDisplayMode: 'single',
         images: [
           {
-            src: '/media/projects/musicencounter/unity-code.jpg',
-            alt: 'Unity C# Code',
-            caption: 'Core game mechanics and music interaction code'
-          },
-          {
-            src: '/media/projects/musicencounter/music-system.jpg',
-            alt: 'Music System',
-            caption: 'Technical architecture for music generation and interaction'
+            src: '/media/projects/musicencounter/unity.png',
+            alt: 'Unity editor showing the instrument switcher and the music library',
+            caption: 'The instrument system in the Unity editor'
           },
         ]
       },

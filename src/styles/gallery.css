@@ -1,0 +1,453 @@
+/**
+ * Gallery — 美术馆长卷页(src/pages/GalleryDetail.jsx)
+ *
+ * 日版墙面:每个展厅用自己世界的浅底色,取自各产品的 token
+ *   meos 晨雾 #E8EBF6(--bg-0) · elaris 月雾银白 #F1EEFA
+ * 夜版墙面:一律走站点现有的深色,各展厅不变色。
+ * 图不加投影、不加雾光,只靠墙面和留白。
+ */
+
+.wa {
+  --wa-wall: #ffffff;
+  --wa-ink: var(--text-hero);
+  --wa-ink-2: var(--text-body);
+  --wa-accent: #243E66;
+  --wa-gutter: clamp(20px, 5vw, 72px);
+  --wa-column: min(100% - 2 * var(--wa-gutter), 1360px);
+  --wa-gap: clamp(88px, 13vw, 200px);
+  --wa-serif: var(--font-name);
+  --wa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+}
+
+.wa[data-room='meos'] { --wa-wall: #E8EBF6; }
+.wa[data-room='elaris'] { --wa-wall: #F1EEFA; }
+
+/* 展厅自己的墨色和强调色,写在展厅上而不是墙上,换墙时文字不跟着闪 */
+.wa #meos { --wa-ink: #1B1833; --wa-ink-2: #57526F; --wa-accent: #6C50B8; }
+.wa #elaris { --wa-ink: #1C1A4A; --wa-ink-2: #4B5563; --wa-accent: #553B80; }
+
+/* 夜版:开场和结尾透出星空(和其他详情页一样),进了展厅墙就合上,用 calm 页同一个深色 */
+.dark .wa[data-room] { --wa-wall: #14121d; }
+.dark .wa[data-room='lobby'] { --wa-wall: var(--surface-scrim); }
+.dark .wa #meos,
+.dark .wa #elaris {
+  --wa-ink: var(--text-hero);
+  --wa-ink-2: var(--text-body);
+  --wa-accent: var(--text-accent);
+}
+
+.project-detail.wa::before {
+  background: var(--wa-wall);
+  transition: background-color 1.4s var(--wa-ease);
+}
+
+/* ---- 网格与墙上文字 ---- */
+.wa-grid {
+  width: var(--wa-column);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.wa-room {
+  padding-block: clamp(120px, 17vw, 260px) 0;
+}
+
+.wa-wall-text {
+  align-items: end;
+  margin-bottom: clamp(64px, 9vw, 140px);
+}
+
+.wa-number {
+  grid-column: 1 / span 5;
+  font-family: var(--font-name);
+  font-size: clamp(120px, 20vw, 304px);
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+  color: var(--wa-ink);
+}
+
+.wa-intro { grid-column: 7 / -1; }
+.wa-intro--start { grid-column: 1 / span 7; }
+
+.wa-room-name {
+  font: 500 13px/1.4 var(--font-site);
+  letter-spacing: 0.08em;
+  color: var(--detail-highlight, var(--wa-accent));
+  margin-bottom: 18px;
+}
+
+.wa-room-title,
+.wa-note-title {
+  font-family: var(--wa-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3.9vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--wa-ink);
+  text-wrap: balance;
+  /* 中文标题只在数据里写了 \u200b 的地方折行,不拆词 */
+  word-break: keep-all;
+}
+
+.wa-note-title { font-size: clamp(28px, 2.8vw, 42px); }
+
+.wa-copy {
+  margin-top: 26px;
+  max-width: 60ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.75;
+  color: var(--wa-ink-2);
+  text-wrap: pretty;
+}
+
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding-bottom: 4px;
+  font: 500 15px/1.4 var(--font-site);
+  color: var(--wa-ink);
+  border-bottom: 1px solid currentColor;
+}
+.wa-link svg { width: 16px; height: 16px; transition: transform 0.3s var(--wa-ease); }
+.wa-link:hover svg { transform: translateX(4px); }
+
+/* ---- 画框 ---- */
+.wa-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--wa-ink) 6%, transparent);
+}
+.wa-media[data-cinema='yes'] { aspect-ratio: 2.39 / 1; }
+.wa-media--poster { aspect-ratio: 3 / 4; }
+
+.wa-media > img,
+.wa-media > video,
+.wa-media > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.wa-media > video,
+.wa-media > iframe {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.wa-media > video { pointer-events: none; }
+.wa-media > [data-ready='yes'] { opacity: 1; }
+
+.wa-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: zoom-in;
+  background: transparent;
+}
+
+.wa :is(.wa-open, .wa-fullscreen, .wa-link, .wa-stops button, .wa-lightbox button):focus-visible {
+  outline: 2px solid var(--detail-highlight, var(--wa-accent));
+  outline-offset: 3px;
+}
+.wa .wa-open:focus-visible { outline-offset: -4px; }
+
+/* 开场文字栏:桌面和通用详情页同宽,手机和下面的展签对齐 */
+.wa-lobby { width: min(100% - 2 * var(--wa-gutter), 64rem); }
+
+.wa-cover {
+  width: var(--wa-column);
+  max-width: 1360px;
+  margin: clamp(56px, 7vw, 96px) auto 0;
+  aspect-ratio: 16 / 10;
+}
+
+.wa-fullscreen {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 999px;
+  font: 500 12.5px/1 var(--font-site);
+  color: var(--text-hero);
+  background: var(--surface-scrim-strong);
+  transition: opacity 0.2s;
+}
+.wa-fullscreen:hover { opacity: 0.8; }
+.wa-fullscreen svg { width: 14px; height: 14px; }
+
+/* ---- 展签 ---- */
+.wa-placard {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--wa-ink) 22%, transparent);
+  text-align: left;
+}
+
+.wa-code {
+  font: 500 12.5px/1.4 var(--font-site);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--detail-highlight, var(--wa-accent));
+}
+
+.wa-work-title {
+  margin-top: 6px;
+  font-family: var(--wa-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--wa-ink);
+}
+
+.wa-medium {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--wa-ink-2);
+  opacity: 0.78;
+}
+
+.wa-medium--intro { margin-top: 18px; }
+
+.wa-text {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--wa-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---- 挂法 ---- */
+.wa-work {
+  width: var(--wa-column);
+  margin: 0 auto var(--wa-gap);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.wa-room > :last-child { margin-bottom: 0; }
+
+/* 满宽:画贴到屏幕两侧,展签回到栏内 */
+.wa-work[data-hang='bleed'] { width: 100%; }
+.wa-work[data-hang='bleed'] > .wa-media { grid-column: 1 / -1; border-radius: 0; }
+.wa-work[data-hang='bleed'] > .wa-placard {
+  grid-column: 1 / -1;
+  width: var(--wa-column);
+  margin-inline: auto;
+}
+.wa-work[data-hang='wide'] > .wa-media { grid-column: 1 / -1; }
+.wa-work[data-hang='wide'] > .wa-placard { grid-column: 1 / -1; }
+
+/* 满宽和整栏的展签横着排:左边编号与名称,右边一句话 */
+.wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > :is(.wa-code) { grid-column: 1 / span 1; grid-row: 1; padding-top: 7px; }
+.wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-work-title { grid-column: 2 / span 5; grid-row: 1; margin-top: 0; }
+.wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-medium { grid-column: 2 / span 5; grid-row: 2; }
+.wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-text { grid-column: 7 / -1; grid-row: 1 / span 2; margin-top: 2px; max-width: 56ch; }
+
+/* 偏挂:展签落在画的另一侧,和画的下沿对齐 */
+.wa-work:is([data-hang='left'], [data-hang='right'], [data-hang='narrow']) { align-items: end; }
+.wa-work[data-hang='left'] > .wa-media { grid-column: 1 / span 9; }
+.wa-work[data-hang='left'] > .wa-placard { grid-column: 10 / -1; }
+.wa-work[data-hang='right'] > .wa-media { grid-column: 5 / -1; grid-row: 1; }
+.wa-work[data-hang='right'] > .wa-placard { grid-column: 1 / span 3; grid-row: 1; }
+.wa-work[data-hang='narrow'] > .wa-media { grid-column: 4 / span 6; }
+.wa-work[data-hang='narrow'] > .wa-placard { grid-column: 10 / -1; }
+
+/* 错落双图 */
+.wa-pair {
+  width: var(--wa-column);
+  margin: 0 auto var(--wa-gap);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: start;
+}
+.wa-pair > .wa-work { width: 100%; margin: 0; display: block; }
+.wa-pair > .wa-work > .wa-placard { margin-top: 24px; max-width: 46ch; }
+.wa-pair > .wa-work + .wa-work { margin-top: clamp(96px, 14vw, 220px); }
+
+/* 可交互展品 */
+.wa-work[data-live='yes'] > .wa-media {
+  aspect-ratio: auto;
+  height: min(86vh, 58vw, 850px);
+}
+
+/* ---- 海报墙 ---- */
+.wa-posters {
+  width: var(--wa-column);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.4vw, 52px);
+}
+.wa-posters .wa-placard { margin-top: 20px; }
+
+/* ---- 制作说明 ---- */
+.wa-workflow {
+  padding-block: clamp(110px, 14vw, 220px) clamp(90px, 11vw, 170px);
+}
+.wa-workflow > :first-child { grid-column: 1 / span 5; }
+.wa-workflow > .wa-note { grid-column: 7 / -1; }
+.wa-note > .wa-copy:first-child { margin-top: 0; }
+
+/* ---- 浮现 ---- */
+.wa-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--wa-ease), transform 1.2s var(--wa-ease);
+}
+.wa-reveal[data-in='yes'] { opacity: 1; transform: none; }
+
+/* ---- 展厅索引 ---- */
+.wa-stops {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  z-index: 30;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  /* 走在白墙和深色画面上都看得见 */
+  mix-blend-mode: difference;
+}
+.wa-stops button {
+  padding: 6px;
+  font: 500 12px/1 var(--font-site);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.wa-stops button:hover { opacity: 0.8; }
+.wa[data-room='meos'] [data-stop='meos'],
+.wa[data-room='elaris'] [data-stop='elaris'],
+.wa[data-room='posters'] [data-stop='posters'] { opacity: 1; }
+@media (min-width: 1280px) { .wa-stops { display: flex; } }
+
+/* ---- 看大图 ---- */
+.wa-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(84px, 9vh, 96px) clamp(16px, 7vw, 104px) 28px;
+  background: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.dark .wa-lightbox { background: #14121d; }
+.wa-lightbox[data-open='yes'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.wa-lightbox > img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.wa-lightbox-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-body);
+}
+.wa-lightbox button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--text-hero);
+  background: var(--surface-scrim-strong);
+  border: 1px solid var(--card-glass-border);
+  cursor: pointer;
+}
+.wa-lightbox button svg { width: 18px; height: 18px; }
+.wa-lightbox-close { top: 26px; right: 26px; }
+.wa-lightbox-step { top: 50%; transform: translateY(-50%); }
+.wa-lightbox-step[data-side='previous'] { left: 26px; }
+.wa-lightbox-step[data-side='next'] { right: 26px; }
+
+/* ---- 平板与手机:单列,展签落到图下 ---- */
+@media (max-width: 900px) {
+  .wa-number { grid-column: 1 / -1; font-size: clamp(112px, 34vw, 200px); }
+  .wa-intro,
+  .wa-intro--start { grid-column: 1 / -1; margin-top: 40px; }
+  .wa-intro--start { margin-top: 0; }
+
+  .wa-work { gap: 18px 0; }
+  .wa-work > .wa-media,
+  .wa-work[data-hang] > .wa-media { grid-column: 1 / -1; grid-row: auto; }
+  .wa-work > .wa-placard,
+  .wa-work[data-hang] > .wa-placard { grid-column: 1 / -1; grid-row: auto; }
+  .wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard { display: block; }
+  .wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-code { padding-top: 0; }
+  .wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-work-title { margin-top: 6px; }
+  .wa-work:is([data-hang='bleed'], [data-hang='wide']) > .wa-placard > .wa-text { margin-top: 12px; }
+
+  /* 单列里靠宽窄做节奏:窄幅仍然比别的窄,靠右 */
+  .wa-work[data-hang='narrow'] { padding-left: 18%; }
+
+  /* 2.39:1 在手机上只剩一条缝,裁成 16:10,点开看全幅 */
+  .wa-media[data-cinema='yes'] { aspect-ratio: 16 / 10; }
+  .wa-work[data-live='yes'] > .wa-media { aspect-ratio: 4 / 5; height: auto; }
+
+  .wa-pair { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  .wa-pair > .wa-work + .wa-work { margin-top: 0; }
+
+  /* 海报横向滑着看,露出下一张的边 */
+  .wa-posters {
+    width: 100%;
+    grid-template-columns: repeat(3, 76vw);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: var(--wa-gutter);
+    scroll-padding-inline: var(--wa-gutter);
+    scrollbar-width: none;
+  }
+  .wa-posters::-webkit-scrollbar { display: none; }
+  .wa-posters > figure { scroll-snap-align: start; }
+
+  .wa-workflow > :first-child,
+  .wa-workflow > .wa-note { grid-column: 1 / -1; }
+  .wa-workflow > .wa-note { margin-top: 28px; }
+
+  .wa-lightbox { padding-inline: 12px; }
+  .wa-lightbox-step { top: auto; bottom: 14px; transform: none; }
+  .wa-lightbox-caption { padding-bottom: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-reveal { opacity: 1; transform: none; transition: none; }
+  .project-detail.wa::before { transition: none; }
+}

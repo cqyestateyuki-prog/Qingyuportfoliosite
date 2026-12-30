@@ -6,13 +6,20 @@ export const sidePocket = {
     year: '2026',
     featured: false, order: 0.5, // More Projects 第二排第二张(2026-10-26 顺延)
     title: 'Side Pocket',
-    subtitle: 'A Global Side-Income Ledger with a Tax Layer',
+    subtitle: {
+      en: 'A Global Side-Income Ledger with a Tax Layer',
+      zh: '面向全球自由职业者的多币种副业账本与智能税务分层系统'
+    },
     categories: ['AI', 'Product Design', 'UIUX', 'Design System'],
     tags: ['Product Design', 'Design Engineering', 'Fintech', 'AI Agents', 'Mascot Design', 'Design System'],
     techTags: ['#Claude Code', '#Python', '#FastAPI', '#JavaScript', '#LLM Tool Use', '#Remotion', '#Vercel'],
 
-    thumbnail: '/media/projects/sidepocket/cover.png',
-    brief: 'Side income now comes from many platforms, currencies and fee rules. Side Pocket puts eight platforms into [[one ledger]] with a tax layer, and [[every number links to its source]].',
+    thumbnail: '/media/projects/sidepocket/cover-16x10.png', // More Projects 卡片是 16:10;详情页和放映厅仍用 16:9 的 cover.png
+    // 2026-10-20 她亲自写的 Product Overview(原文不改,只加高亮):先说产品帮谁、什么价值,再说怎么做到
+    brief: {
+      en: 'Side Pocket helps people with side income [[understand where their money goes]]. It breaks down each payout into platform fees and actual earnings, then calculates [[how much to set aside for taxes]] based on a rate they choose.',
+      zh: 'Side Pocket 致力于帮全球副业者与创作者[[厘清每一笔真实资金流向]]。系统将多平台到账拆解为平台抽成与净收入，依据用户自选税率实时测算[[应预留税款额度]]，并结合确定性代码计算与 AI 辅助解读，确保财务结果零幻觉。'
+    },
     heroImage: '/media/projects/sidepocket/cover.png',
     // 作品集短片(61 秒,有声,Remotion 做的,按配乐 134 BPM 卡点)。16MB,moov 在前。
     heroVideo: '/media/projects/sidepocket/side-pocket-film.mp4',
@@ -31,10 +38,10 @@ export const sidePocket = {
     ],
     collaborators: [],
     meta: {
-      role: 'Founder & Product Designer',
-      duration: 'Oct 2026 · MONEY TALKS Hackathon',
-      team: 'Solo, with AI agents for code, copy and art',
-      stack: 'Claude Code · Python · FastAPI · JavaScript · Vercel · Remotion',
+      role: { en: 'Founder & Product Designer', zh: '发起人 & 产品设计师' },
+      duration: { en: 'Oct 2026 · MONEY TALKS Hackathon', zh: '2026.10 · 纽约 MONEY TALKS 黑客松' },
+      team: { en: 'Solo, with AI agents for code, copy and art', zh: '个人全栈主导，协同 AI Agents 完成编码与视觉生成' },
+      stack: 'Claude Code · LLM Tool Use · Python · FastAPI · JavaScript · Vercel · Remotion',
     },
 
     colors: {
@@ -56,11 +63,20 @@ export const sidePocket = {
     sections: [
       {
         id: 'the-problem',
-        title: 'The Problem',
-        sectionTag: 'The Problem',
-        mainTitle: 'Keeping Track Became a Second Job',
-        briefContent: '64 million Americans freelanced in 2023 (Upwork), and 18.5 million work as digital nomads (MBO Partners, 2025). Their income comes from many platforms, each with its own currency, schedule and fees. [[Tracking it, tax included, turns into a second job.]]',
-        challenge: 'How might we make side income from every platform easy to track, tax included?',
+        title: { en: 'The Problem', zh: '业务痛点' },
+        sectionTag: { en: 'The Problem', zh: '核心痛点 · 跨平台对账成本' },
+        mainTitle: {
+          en: 'Keeping Track Became a Second Job',
+          zh: '多平台、多币种与异构手续费规则导致自由职业者财务对账沦为第二份全职工作'
+        },
+        briefContent: {
+          en: '64 million Americans freelanced in 2023 (Upwork), and 18.5 million work as digital nomads (MBO Partners, 2025). Their income comes from many platforms, each with its own currency, schedule and fees. [[Tracking it, tax included, turns into a second job.]]',
+          zh: '面对跨平台、多币种与不透明抽成的碎片化结算格式，个体经营者与创作者难以核算真实净收入，[[手动归集账单与预留税款逐渐演变为高负荷的重复性劳动]]。'
+        },
+        challenge: {
+          en: 'How might we make side income from every platform easy to track, tax included?',
+          zh: '如何打造清晰可信的副业收入账本，帮助用户一目了然地拆解多平台净收益与税务预留？'
+        },
         icon: '💡',
         imageDisplayMode: 'single',
         images: [
@@ -70,18 +86,27 @@ export const sidePocket = {
 
       {
         id: 'research',
-        title: 'Research',
-        sectionTag: 'Research',
-        mainTitle: 'People Wanted Proof Before Tax',
-        briefContent: 'I read Reddit threads from freelancers and creators and ranked seven pain points. The loudest was [[forms that did not match what landed]], with fees nobody could explain. So the ledger came first, with fees and tax in separate columns. Desk research only.',
+        title: { en: 'Research', zh: '用户洞察' },
+        sectionTag: { en: 'Research', zh: '需求优先级排序' },
+        mainTitle: {
+          en: 'People Wanted Proof Before Tax',
+          zh: '相比自动化报税，用户更迫切需要“实际到账与手续费对齐”的可溯源凭证'
+        },
+        briefContent: {
+          en: 'I read Reddit threads from freelancers and creators and ranked seven pain points. The loudest was [[forms that did not match what landed]], with fees nobody could explain. So the ledger came first, with fees and tax in separate columns. Desk research only.',
+          zh: '通过对 Reddit 自由职业者与创作者社区痛点的桌面调研排序，最高频抱怨集中在[[税单金额与实际银行到账始终对不上]]。产品因此确立“先账本后税务”的信息架构，将平台抽成与应税额独立分栏展示。'
+        },
         icon: '🔎'
       },
 
       {
         id: 'iteration',
-        title: 'Iteration',
-        sectionTag: 'Iteration',
-        mainTitle: 'Six Rounds of Iteration',
+        title: { en: 'Iteration', zh: '多轮演进' },
+        sectionTag: { en: 'Iteration', zh: '六轮产品与可信度迭代' },
+        mainTitle: {
+          en: 'Six Rounds of Iteration',
+          zh: '从财务幻觉拦截、IP 情绪陪伴到隐私脱敏，历经六轮聚焦迭代'
+        },
         icon: '🔁',
         // 六轮迭代收在一节里:每轮一两句 + 一行横向对比(showcases 自动编号 01-06)。block.text 不解析 [[ ]]
         showcases: [
@@ -148,28 +173,40 @@ export const sidePocket = {
 
       {
         id: 'outcome',
-        title: 'Outcome',
-        sectionTag: 'Outcome',
-        mainTitle: 'Built in a Day, Checked Against 89 Answers',
-        briefContent: 'Submitted to the MONEY TALKS hackathon in New York. v1.4 went live the same night. All data is fictional.',
+        title: { en: 'Outcome', zh: '交付成果' },
+        sectionTag: { en: 'Outcome', zh: '工程校验与黑客松上线' },
+        mainTitle: {
+          en: 'Built in a Day, Checked Against 89 Answers',
+          zh: '单日完成从首行提交至 v1.4 上线，确定性数学改造使 89 项基准测试准确率提升至 100%'
+        },
+        briefContent: {
+          en: 'Submitted to the MONEY TALKS hackathon in New York. v1.4 went live the same night. All data is fictional.',
+          zh: '项目提交于纽约 MONEY TALKS 黑客松并在当晚完成 v1.4 全量上线（演示账单均为脱敏模拟数据）。'
+        },
         icon: '🚀',
         stats: [
-          { value: '89/89', label: 'answers correct once the math moved into code, up from 72/81.' },
-          { value: '73', label: 'design decisions logged in the kit.' },
-          { value: '129', label: 'automated tests passing.' },
-          { value: '1 day', label: 'from first commit to v1.4 live.' }
+          { value: '89/89', label: { en: 'answers correct once the math moved into code, up from 72/81.', zh: '将数值核算下沉至确定性代码后，准确率由 72/81 跃升至 89/89 满分' } },
+          { value: '73', label: { en: 'design decisions logged in the kit.', zh: 'Design Kit 中沉淀 73 项可复用界面设计决策' } },
+          { value: '129', label: { en: 'automated tests passing.', zh: '全链路通过 129 项自动化测试校验' } },
+          { value: '1 day', label: { en: 'from first commit to v1.4 live.', zh: '从首次提交到 v1.4 生产环境上线仅耗时 1 天' } }
         ]
       },
 
       {
         id: 'reflection',
-        title: 'Reflection',
-        sectionTag: 'Reflection',
-        mainTitle: 'What I Learned',
+        title: { en: 'Reflection', zh: '项目复盘' },
+        sectionTag: { en: 'Reflection', zh: '人机边界复盘' },
+        mainTitle: { en: 'What I Learned', zh: 'AI 编码时代的设计师核心职责：划定边界与严守审核门禁' },
         icon: '💭',
         columns: [
-          { label: 'What I learned', text: 'With agents doing the building, my job was setting limits and reviewing. That review changed the architecture and caught a reversed label.' },
-          { label: 'If I had more time', text: 'Test all eight statement formats against real exports, then connect the platforms that have APIs.' }
+          {
+            label: { en: 'What I learned', zh: '核心收获' },
+            text: { en: 'With agents doing the building, my job was setting limits and reviewing. That review changed the architecture and caught a reversed label.', zh: '当 AI 承担高频编码与文案生成后，产品与设计的核心护城河在于定义规则边界与严格审查：这不仅直接重构了账本计算架构，也在验收中及时拦截了语义完全相反的界面文案错误。' }
+          },
+          {
+            label: { en: 'If I had more time', zh: '后续迭代规划' },
+            text: { en: 'Test all eight statement formats against real exports, then connect the platforms that have APIs.', zh: '基于真实导出数据压测 8 类主流平台对账单解析器，并推进开放 API 平台的自动化直连同步。' }
+          }
         ]
       }
     ]

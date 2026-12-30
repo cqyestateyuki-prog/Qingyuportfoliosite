@@ -1,56 +1,107 @@
 /**
- * Desk — 第三幕:我的桌面。全部用真素材(6 件,排成 2 行,桌面端刚好落在一屏 100svh 内)。
- * 悬停 / 聚焦 / 点击一件东西,弹出它的故事;第二行卡片的故事向上弹,防止被视口底边裁掉。
+ * Desk — 第三幕:我的桌面(2026)。
+ * 第一行:ME OS(重点大图) + 纽约黑客松合照(拍立得) + Serena 月之灵个人 IP。
+ * 第二行:HexaEdge 个人玄学品牌 + 七角色量化交易系统卡片 + GBK Parts / Kbaso 两张小卡片(已有独立案例页)。
  */
 import { useState } from 'react';
-
-const ITEMS = [
-  { k: 'me', kind: 'polaroid', src: '/files/profile picture/profile_picture3.jpg', span: 3, r: -3.5, row: 1 },
-  { k: 'claude', kind: 'shot', src: '/files/profile picture/claude-max-usage.png', span: 5, r: 1.5, pos: 'top', row: 1 },
-  { k: 'note', kind: 'sticky', span: 4, r: -2, row: 1 },
-  { k: 'hexaedge', kind: 'shot', src: '/media/about/hexaedge.webp', span: 4, r: 2, row: 2 },
-  { k: 'ticket', kind: 'ticket', span: 4, r: -2, row: 2 },
-  { k: 'agents', kind: 'shot', src: '/media/projects/gbkparts/gbk-hero-169.png', span: 4, r: 1.5, row: 2 },
-];
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const Desk = ({ c }) => {
   const [open, setOpen] = useState(null);
+  const toggle = (k) => setOpen((o) => (o === k ? null : k));
+  const d = c.desk;
+
   return (
     <section className="as-desk" aria-labelledby="as-desk-title">
       <header className="as-desk-head">
         <h2 id="as-desk-title">{c.deskTitle}</h2>
       </header>
+
       <div className="as-desk-grid">
-        {ITEMS.map((it) => {
-          const d = c.desk[it.k];
-          return (
-            <button
-              type="button"
-              key={it.k}
-              className={`as-obj as-obj--${it.kind}${it.row === 2 ? ' is-up' : ''}${open === it.k ? ' is-open' : ''}`}
-              style={{ '--r': `${it.r}deg`, '--span': it.span }}
-              aria-expanded={open === it.k}
-              onClick={() => setOpen((o) => (o === it.k ? null : it.k))}
-            >
-              {it.kind === 'polaroid' && (
-                <>
-                  <img src={it.src} alt="" />
-                  <span className="cap">{d.cap}</span>
-                </>
-              )}
-              {it.kind === 'shot' && <img src={it.src} alt="" style={{ objectPosition: it.pos || 'center' }} />}
-              {it.kind === 'sticky' && <span className="as-sticky-text">{d.text}</span>}
-              {it.kind === 'ticket' && (
-                <span className="as-ticket-in">
-                  <small>{d.top}</small>
-                  <b>{d.title}</b>
-                  <small>{d.sub}</small>
-                </span>
-              )}
-              <span className="as-story" role="note">{d.story}</span>
-            </button>
-          );
-        })}
+        {/* Row 1: ME OS (featured) · Hackathon Polaroid · Moon Spirit IP */}
+        <button
+          type="button"
+          className={`as-obj as-obj--shot as-obj--meos${open === 'meos' ? ' is-open' : ''}`}
+          style={{ '--r': '-1.2deg', '--span': 5 }}
+          aria-expanded={open === 'meos'}
+          onClick={() => toggle('meos')}
+        >
+          <img src="/media/about/meos-desk.webp" alt="ME OS" />
+          <span className="as-badge">{d.meos.tag}</span>
+          <span className="as-story" role="note">{d.meos.story}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`as-obj as-obj--polaroid${open === 'photo' ? ' is-open' : ''}`}
+          style={{ '--r': '2.4deg', '--span': 3 }}
+          aria-expanded={open === 'photo'}
+          onClick={() => toggle('photo')}
+        >
+          <img src="/media/about/hackathon.webp" alt={d.photo.cap} />
+          <span className="cap">{d.photo.cap}</span>
+          <span className="as-story" role="note">{d.photo.story}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`as-obj as-obj--shot as-obj--ip${open === 'ip' ? ' is-open' : ''}`}
+          style={{ '--r': '-1.8deg', '--span': 4 }}
+          aria-expanded={open === 'ip'}
+          onClick={() => toggle('ip')}
+        >
+          <img src="/media/about/moon-spirit.webp" alt={d.ip.tag} />
+          <span className="as-badge">{d.ip.tag}</span>
+          <span className="as-story" role="note">{d.ip.story}</span>
+        </button>
+
+        {/* Row 2: HexaEdge Brand · Quant Multi-Agent Case Study · Compact GBK + Kbaso */}
+        <button
+          type="button"
+          className={`as-obj as-obj--shot is-up${open === 'hexaedge' ? ' is-open' : ''}`}
+          style={{ '--r': '1.6deg', '--span': 4 }}
+          aria-expanded={open === 'hexaedge'}
+          onClick={() => toggle('hexaedge')}
+        >
+          <img src="/media/about/hexaedge.webp" alt="HexaEdge" />
+          <span className="as-badge">{d.hexaedge.tag}</span>
+          <span className="as-story" role="note">{d.hexaedge.story}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`as-obj as-obj--quant is-up${open === 'quant' ? ' is-open' : ''}`}
+          style={{ '--r': '-1.4deg', '--span': 4 }}
+          aria-expanded={open === 'quant'}
+          onClick={() => toggle('quant')}
+        >
+          <span className="as-quant-in">
+            <span className="as-quant-k">{d.quant.kicker}</span>
+            <b>{d.quant.title}</b>
+            <span className="as-quant-metrics">
+              {d.quant.stats.map((s) => <em key={s}>{s}</em>)}
+            </span>
+          </span>
+          <span className="as-story" role="note">{d.quant.story}</span>
+        </button>
+
+        <div className="as-mini-stack">
+          <Link to="/project/gbkparts" className="as-obj as-obj--mini is-up" style={{ '--r': '1.5deg' }} data-cue="enter">
+            <img src="/media/projects/gbkparts/gbk-hero-169.png" alt="GBK Parts" />
+            <span className="as-mini-bar">
+              <b>GBK Parts</b>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </span>
+          </Link>
+          <Link to="/project/kogna" className="as-obj as-obj--mini is-up" style={{ '--r': '-1.5deg' }} data-cue="enter">
+            <img src="/media/projects/kogna/redesign-2026-10/kit-home.jpg" alt="Kbaso" />
+            <span className="as-mini-bar">
+              <b>Kbaso</b>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ export default {
   },
   hud: {
     scroll: '滚动探索',
-    archive: '独立创作',
+    archive: '作品档案',
   },
 
   // ============ Hero区域 ============
@@ -44,7 +44,7 @@ export default {
   // ============ 作品集区域 ============
   portfolio: {
     title: '精选作品',
-    moreProjects: '热爱之作',
+    moreProjects: '更多项目',
     viewProject: '查看项目',
     viewCaseStudy: '查看案例',
     liveSite: '访问线上站',

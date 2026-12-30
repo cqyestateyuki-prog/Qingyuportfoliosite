@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 const HudTabs = ({ categories, active, onSelect }) => (
   <div
-    className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 font-['Poppins']"
+    className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2"
     role="tablist"
   >
     {categories.map((cat) => {

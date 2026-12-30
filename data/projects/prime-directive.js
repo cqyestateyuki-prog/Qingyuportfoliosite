@@ -23,7 +23,7 @@ export const primeDirective = {
       { en: 'Level Design', zh: '关卡设计' },
       { en: '2D Art', zh: '2D 美术' }
     ],
-    collaborators: ['Serena Cao(Lead Artist & Level Designer)', 'Griffin Mckee(Artist)', 'Tyler C.Mueller(Programmer)','Yifan Zhu(Programmer)'],
+    collaborators: ['Serena Cao (Lead Artist & Level Designer)', 'Griffin Mckee (Artist)', 'Tyler C. Mueller (Programmer)', 'Yifan Zhu (Programmer)'],
     
     colors: {
       heroGradient: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
