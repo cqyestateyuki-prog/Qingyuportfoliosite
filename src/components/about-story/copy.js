@@ -51,9 +51,11 @@ export const STORY = {
       },
       gbk: {
         tag: 'GBK Parts · B2B & AI Ops',
+        story: 'B2B ordering platform, cross-channel dashboard, and human-approved AI ops that cut wasted ad spend from 39% to 20% and lifted ad sales 69%.',
       },
       kbaso: {
         tag: 'Kbaso · Design System',
+        story: 'Product UX and design system for Kbaso Insights, turning fragmented data into Smart Tiles and shipping React UI with automated design QA.',
       },
       photo: {
         cap: 'NYC Hackathon',
@@ -138,9 +140,11 @@ export const STORY = {
       },
       gbk: {
         tag: 'GBK Parts · B2B 与智能体',
+        story: '主导自助 B2B 订货站、多渠道看板与带人工审批门禁的智能体流程，无效广告占比从 39% 降至 20%，广告销售额增长 69%。',
       },
       kbaso: {
         tag: 'Kbaso · 设计系统',
+        story: '主导 Kbaso Insights 信息架构与设计系统，将分散数据整合成卡片式看板，直接在生产代码交付界面并搭建自动化走查工具。',
       },
       photo: {
         cap: '纽约黑客松',
