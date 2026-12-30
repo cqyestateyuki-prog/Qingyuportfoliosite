@@ -173,21 +173,48 @@ const AboutStory = () => {
                 </button>
               ))}
             </div>
-            {act < ACT_COUNT - 1 && (
+          </nav>
+
+          {act < ACT_COUNT - 1 && (
+            <>
+              {act === 0 && (
+                <svg className="as-gold-arc" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="as-arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#f5d98b" stopOpacity="0" />
+                      <stop offset="45%" stopColor="#f5d98b" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#fff9e6" stopOpacity="1" />
+                    </linearGradient>
+                  </defs>
+                  <path className="as-gold-arc-guide" d="M 4,24 C 145,155 375,172 588,136" pathLength="100" />
+                  <path className="as-gold-arc-beam" d="M 4,24 C 145,155 375,172 588,136" pathLength="100" />
+                </svg>
+              )}
+
               <button
                 type="button"
-                className="as-nav-scroll"
+                className="as-scroll-cue"
                 data-cue="down"
                 aria-label={lang === 'zh' ? '向下滚动切换下一幕' : 'Scroll to next section'}
                 onClick={() => stepAct(1)}
               >
-                <span className="as-nav-scroll-fly" aria-hidden="true" />
-                <span className="as-nav-scroll-label">{lang === 'zh' ? '向下滚动' : 'SCROLL'}</span>
-                <span className="as-nav-scroll-track" aria-hidden="true"><i /></span>
-                <span className="as-nav-scroll-chevs" aria-hidden="true"><i /><i /></span>
+                <span className="as-scroll-hand" aria-hidden="true">
+                  <svg viewBox="0 0 28 32" width="24" height="28" fill="none">
+                    <path
+                      d="M14 4v12M14 10.5c0-1.1.9-2 2-2s2 .9 2 2V15m0-3c0-1.1.9-2 2-2s2 .9 2 2v5.5c0 4.8-3.4 8.5-8.2 8.5H13c-3.1 0-5.4-1.7-7-4.5l-2.3-4c-.6-1-.2-2.3.8-2.8 1-.5 2.2-.2 2.8.8L9 18V5.5c0-1.1.9-2 2-2s2 .9 2 2V13"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path className="as-hand-arrow" d="M23.5 5v8M21 10.5L23.5 13 26 10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span className="as-scroll-text">{lang === 'zh' ? '向下滚动' : 'SCROLL'}</span>
+                <span className="as-scroll-chevs" aria-hidden="true"><i /><i /></span>
               </button>
-            )}
-          </nav>
+            </>
+          )}
         </main>
       ) : (
         <>

@@ -78,112 +78,144 @@ html:not(.dark) .as-a1--r .as-facts li { border-color: rgba(26, 21, 48, 0.14); }
     visibility 0s linear 0s;
 }
 
-/* 复用全站首页的 .chapter-nav 右缘刻度条,悬停才显示文字,底部带金光飞线 + 醒目 SCROLL 引导 */
+/* 复用全站首页的 .chapter-nav 右缘刻度条,悬停才显示文字 */
 .as-chapter-nav { align-items: flex-end; }
 .as-chapter-list { position: relative; display: flex; flex-direction: column; }
 .as-chapter-nav button { cursor: pointer; }
 .as-chapter-nav .chapter-rail i { background: linear-gradient(180deg, var(--lav), var(--yolk)); box-shadow: 0 0 8px rgba(245, 217, 139, 0.5); }
 .as-chapter-nav [aria-current] .chapter-tick { background: var(--yolk); box-shadow: 0 0 10px rgba(245, 217, 139, 0.65); }
-.as-chapter-nav .as-nav-scroll {
-  position: relative;
-  width: 56px; height: auto; padding: 14px 8px 6px 0; margin-top: 12px;
-  display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 10px;
-  background: none; border: 0; overflow: visible;
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-.as-chapter-nav .as-nav-scroll:hover { transform: translateY(2px); filter: brightness(1.18); }
 
-/* 进场时一条醒目的金光从画面中缝向右飞射至右侧导航，随后点亮 SCROLL */
-.as-nav-scroll-fly {
-  position: absolute;
-  right: 8px;
-  top: 22px;
-  width: 46vw;
-  height: 2.5px;
-  border-radius: 999px;
+/* 进场金色弧线：从画面金色中缝优雅画弧飞向右下角 Scroll 手势提示 */
+.as-gold-arc {
+  position: fixed;
+  left: 50%;
+  right: 178px;
+  bottom: 22px;
+  height: 150px;
+  width: calc(50% - 178px);
+  z-index: 38;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(245, 217, 139, 0.28) 35%, #f5d98b 82%, #fff8dc 100%);
-  box-shadow: 0 0 16px rgba(245, 217, 139, 0.95), 0 0 34px rgba(245, 217, 139, 0.55);
-  transform-origin: right center;
+  overflow: visible;
+}
+.as-gold-arc-guide {
+  fill: none;
+  stroke: rgba(245, 217, 139, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
   opacity: 0;
-  animation: as-gold-fly 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 both;
+  animation: as-arc-guide-in 2.4s ease-out 0.35s 1 both;
 }
-.as-nav-scroll-fly::after {
-  content: '';
-  position: absolute; right: -3px; top: 50%;
-  width: 9px; height: 9px; border-radius: 50%;
-  transform: translateY(-50%);
-  background: #fff9e6;
-  box-shadow: 0 0 16px 5px rgba(245, 217, 139, 1), 0 0 36px 10px rgba(245, 217, 139, 0.65);
-}
-
-.as-nav-scroll-label {
-  writing-mode: vertical-rl;
-  font: 600 12px/1 var(--mono);
-  letter-spacing: 0.28em;
-  color: #fde9a2;
-  text-shadow: 0 0 12px rgba(245, 217, 139, 0.9), 0 0 26px rgba(245, 217, 139, 0.45);
-  margin-right: -5px;
-  animation: as-scroll-label-in 0.7s ease-out 0.65s both, as-scroll-glow 2.4s ease-in-out 1.4s infinite;
-}
-.as-page[lang='zh'] .as-nav-scroll-label {
-  letter-spacing: 0.22em;
-  font: 600 13px/1 var(--sans);
+.as-gold-arc-beam {
+  fill: none;
+  stroke: url(#as-arc-grad);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(245, 217, 139, 0.95)) drop-shadow(0 0 22px rgba(245, 217, 139, 0.65));
+  stroke-dasharray: 34 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: as-arc-fly 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 both;
 }
 
-.as-nav-scroll-track {
-  position: relative; display: block; width: 2px; height: 68px; overflow: hidden;
+/* 右下角醒目金色人手滑动 + SCROLL 胶囊引导 */
+.as-scroll-cue {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 18px 11px 14px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(245, 217, 139, 0.14), rgba(245, 217, 139, 0.45), rgba(245, 217, 139, 0.14));
-  box-shadow: 0 0 10px rgba(245, 217, 139, 0.35);
+  border: 1.5px solid rgba(245, 217, 139, 0.68);
+  background: rgba(14, 10, 36, 0.88);
+  backdrop-filter: blur(12px);
+  color: #fde9a2 !important;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 217, 139, 0.32), inset 0 0 14px rgba(245, 217, 139, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: as-cue-ignite 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both, as-cue-pulse 2.6s ease-in-out 1.8s infinite;
 }
-.as-nav-scroll-track i {
-  position: absolute; left: 0; top: 0; width: 2px; height: 28px; border-radius: 999px;
-  background: linear-gradient(180deg, transparent 0%, #f5d98b 55%, #fff9e6 100%);
-  box-shadow: 0 0 14px 2px rgba(245, 217, 139, 0.95);
-  animation: as-scroll-drop 1.55s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+.as-scroll-cue:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #fff3c4;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 36px rgba(245, 217, 139, 0.6);
 }
-
-.as-nav-scroll-chevs {
-  display: flex; flex-direction: column; align-items: center; gap: 1px;
-  margin-right: -3.5px; margin-top: -4px;
+.as-scroll-hand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(245, 217, 139, 0.85));
+  animation: as-hand-bob 1.7s ease-in-out infinite;
 }
-.as-nav-scroll-chevs i {
-  display: block; width: 8px; height: 8px;
-  border-right: 1.8px solid #fde9a2; border-bottom: 1.8px solid #fde9a2;
-  filter: drop-shadow(0 0 6px rgba(245, 217, 139, 0.95));
+.as-hand-arrow {
+  animation: as-hand-arrow 1.7s ease-in-out infinite;
+}
+.as-scroll-text {
+  font: 600 13px/1 var(--mono);
+  letter-spacing: 0.22em;
+  color: #fff5cf;
+  text-shadow: 0 0 12px rgba(245, 217, 139, 0.75);
+}
+.as-page[lang='zh'] .as-scroll-text {
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.14em;
+}
+.as-scroll-chevs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: -2px;
+}
+.as-scroll-chevs i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid #fde9a2;
+  border-bottom: 1.8px solid #fde9a2;
   transform: rotate(45deg);
-  animation: as-scroll-chev 1.55s ease-in-out infinite;
+  animation: as-scroll-chev 1.5s ease-in-out infinite;
 }
-.as-nav-scroll-chevs i:last-child { animation-delay: 0.22s; }
+.as-scroll-chevs i:last-child { animation-delay: 0.22s; }
 
-@keyframes as-gold-fly {
-  0% { opacity: 0; transform: translateX(-42vw) scaleX(0.2); }
-  22% { opacity: 1; transform: translateX(-16vw) scaleX(0.95); }
-  62% { opacity: 1; transform: translateX(0) scaleX(1); }
-  100% { opacity: 0; transform: translateX(0) scaleX(0.06); }
+@keyframes as-arc-fly {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { stroke-dashoffset: -36; opacity: 0; }
 }
-@keyframes as-scroll-label-in {
-  0% { opacity: 0; transform: translateY(-6px); }
+@keyframes as-arc-guide-in {
+  0% { opacity: 0; }
+  30% { opacity: 0.9; }
+  75% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+@keyframes as-cue-ignite {
+  0% { opacity: 0; transform: translateX(16px) scale(0.92); }
+  70% { opacity: 1; transform: translateX(-2px) scale(1.04); box-shadow: 0 0 42px rgba(245, 217, 139, 0.85); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes as-scroll-glow {
-  0%, 100% { opacity: 0.82; text-shadow: 0 0 10px rgba(245, 217, 139, 0.75); }
-  50% { opacity: 1; text-shadow: 0 0 18px rgba(245, 217, 139, 1), 0 0 32px rgba(245, 217, 139, 0.65); }
+@keyframes as-cue-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(245, 217, 139, 0.3); }
+  50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 38px rgba(245, 217, 139, 0.62); }
 }
-@keyframes as-scroll-drop {
-  0% { transform: translateY(-28px); opacity: 0; }
-  20% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(72px); opacity: 0; }
+@keyframes as-hand-bob {
+  0%, 100% { transform: translateY(-2.5px); }
+  50% { transform: translateY(3px); }
+}
+@keyframes as-hand-arrow {
+  0%, 100% { opacity: 0.45; transform: translateY(-1px); }
+  50% { opacity: 1; transform: translateY(2px); }
 }
 @keyframes as-scroll-chev {
   0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.35; }
-  55% { transform: translateY(4px) rotate(45deg); opacity: 1; }
+  55% { transform: translateY(3.5px) rotate(45deg); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .as-nav-scroll-fly { display: none; }
-  .as-nav-scroll-label, .as-nav-scroll-track i, .as-nav-scroll-chevs i { animation: none; }
+  .as-gold-arc { display: none; }
+  .as-scroll-cue, .as-scroll-hand, .as-hand-arrow, .as-scroll-chevs i { animation: none; }
 }
 
 /* ---------------- 舞台(第一幕 + 过场 + 第二幕) ---------------- */
