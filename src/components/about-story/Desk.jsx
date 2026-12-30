@@ -10,7 +10,7 @@ const ITEMS = [
   { k: 'note', kind: 'sticky', span: 4, r: -2, row: 1 },
   { k: 'hexaedge', kind: 'shot', src: '/media/about/hexaedge.webp', span: 4, r: 2, row: 2 },
   { k: 'ticket', kind: 'ticket', span: 4, r: -2, row: 2 },
-  { k: 'agents', kind: 'shot', src: '/media/about/agents.webp', span: 4, r: 1.5, row: 2 },
+  { k: 'agents', kind: 'shot', src: '/media/projects/gbkparts/gbk-hero-169.png', span: 4, r: 1.5, row: 2 },
 ];
 
 const Desk = ({ c }) => {
@@ -18,9 +18,7 @@ const Desk = ({ c }) => {
   return (
     <section className="as-desk" aria-labelledby="as-desk-title">
       <header className="as-desk-head">
-        <p className="as-tag">{c.deskTag}</p>
         <h2 id="as-desk-title">{c.deskTitle}</h2>
-        <p>{c.deskSub}</p>
       </header>
       <div className="as-desk-grid">
         {ITEMS.map((it) => {

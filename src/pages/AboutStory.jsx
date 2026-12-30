@@ -68,11 +68,20 @@ const AboutStory = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    set('arc', 0);
+    set('arc', 1);
     set('shape', 'scatter');
     set('disperse', 0.85);
-    return () => set('arc', 1);
+    return () => {
+      set('arc', 1);
+      set('scroll', 0);
+    };
   }, [set]);
+
+  // 切幕时让底层真实 WebGL 星空微微视差移动
+  useEffect(() => {
+    if (!deckMode) return;
+    set('scroll', act / (ACT_COUNT - 1));
+  }, [act, deckMode, set]);
 
   // 桌面端同屏四幕:滚轮与方向键直接切换下一幕/上一幕,屏蔽触控板惯性连跳
   useEffect(() => {
@@ -139,18 +148,23 @@ const AboutStory = () => {
             <CastYourOwn c={c} reduced={reduced} />
           </div>
 
-          <nav className="as-dots" aria-label={lang === 'zh' ? '章节切换' : 'Acts'}>
+          <nav
+            className="chapter-nav as-chapter-nav fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col"
+            aria-label={lang === 'zh' ? '章节切换' : 'Acts'}
+          >
+            <span className="chapter-rail" aria-hidden="true">
+              <i style={{ transform: `scaleY(${(act + 1) / ACT_COUNT})`, transition: 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' }} />
+            </span>
             {labels.map((label, idx) => (
               <button
                 key={label}
                 type="button"
-                className={`as-dot${act === idx ? ' is-on' : ''}`}
-                aria-current={act === idx ? 'step' : undefined}
+                aria-current={act === idx ? 'true' : undefined}
                 aria-label={label}
                 onClick={() => { lockUntil.current = performance.now() + 400; setAct(idx); }}
               >
-                <span className="as-dot-label">{label}</span>
-                <i aria-hidden="true" />
+                <span className="chapter-label">{label}</span>
+                <span className="chapter-tick" aria-hidden="true" />
               </button>
             ))}
           </nav>

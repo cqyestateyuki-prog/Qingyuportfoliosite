@@ -71,8 +71,7 @@ export const hexaedge = {
       // 正文与 challenge 已移走:TL;DR 在 hero 说清"是什么",challenge 移到 The Problem 做开场。
       // 这里只保留产品大图下的入口按钮和 Why I'm building this。
       buttons: [
-        { label: 'Live Site', url: 'https://hexaedge.co', type: 'primary' },
-        { label: 'GitHub', url: 'https://github.com/cqyestateyuki-prog/LiuyaoSaaSProject', type: 'secondary' }
+        { label: 'Live Site', url: 'https://hexaedge.co', type: 'primary' }
       ],
       // Why I'm building this(hero meta 之下)+ 六爻线条母题(新中式鎏金)
       whyIBuild: {

@@ -49,8 +49,7 @@ export const sidePocket = {
     // overview 只放入口按钮;问题陈述在 The Problem
     overview: {
       buttons: [
-        { label: 'Live Site', url: 'https://side-pocket-app.vercel.app', type: 'primary' },
-        { label: 'GitHub', url: 'https://github.com/cqyestateyuki-prog/side-pocket', type: 'secondary' }
+        { label: 'Live Site', url: 'https://side-pocket-app.vercel.app', type: 'primary' }
       ]
     },
 
