@@ -179,13 +179,6 @@ export const gbkparts = {
       title: 'Impact',
       sectionTag: 'Impact',
       mainTitle: 'Live at gbkparts.com',
-      // 广告数字:W/周报/10.14广告报表 原始报表重算,10/6 改动前后各 7 天(9/29–10/5 对 10/7–10/13)。
-      // 同一周还涨了价,所以只放花费和零单词占比(由出价和否定词直接决定),不放 ROAS/ACOS。14 天复查做完再看要不要更新
-      // 排名:工作台看板 site_weeks(Search Console 经 Site Kit),8/17 那周平均排名 20.4、10/12 那周 9.4。同期点击一直约 20 次/周,面试被问照实说
-      // 2026-10-25 四个数做成一张配图(案例配图/源文件/build.py 第 7 节),替掉原来的 stats 小卡
-      // 同日按用户意见改:第三张从卡箍单个活动换成 10/6 一起调过的 3 个活动合计 ACOS 21% → 15%(10-06改动复查.md,花费 −29%、销售额 −0.9%)
-      // 10-25 第二版配图:6 张卡(上排排名、浪费的广告、ACOS;下排订单差异 54/272≈20%、交叉号改正 79/479≈16%、agent 18 自己做 / 9 交给人定),数字出处见作品集文档「Impact 页数据」
-      // 10-27 她指出旧文案过时、不对:项目是从网站开始的,不是从广告开始;反思里「批准清单后 agent 自己上传」和图上「27 条里 18 条 agent 自己做」对不上;14 天复查 10/23 已做
       briefContent: 'Putting every channel in one view surfaced orders the books had missed for months.',
       icon: '🚀',
       imageDisplayMode: 'single',

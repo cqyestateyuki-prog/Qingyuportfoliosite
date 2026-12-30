@@ -295,7 +295,7 @@ const GalleryDetail = ({ project }) => {
             className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight mb-5 animate-fade-in"
             style={{ color: 'var(--text-hero)', textShadow: '0 0 40px var(--hud-glow)' }}
           >
-            <DecryptedText text={tx(project.title)} className="max-md:!whitespace-normal" />
+            {tx(project.title)}
           </h1>
           <div className="mt-9">
             <p

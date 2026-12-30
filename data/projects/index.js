@@ -46,8 +46,8 @@ export const projects = [
   worldsAndArtifacts,
 ];
 
-// V2 导师优化版（不进首页卡片流，仅在详情页顶部通过 V1/V2 切换条或 /project/<id>-v2 访问）
-const versionedProjects = [kognaV2, gbkpartsV2];
+// V2 草稿仅在本地 dev 预览开放，线上生产构建不暴露未发布草稿
+const versionedProjects = import.meta.env.DEV ? [kognaV2, gbkpartsV2] : [];
 
 // ========== helpers ==========
 /** 首页 More Projects 那一区,月亮上的小星球也用这份 */

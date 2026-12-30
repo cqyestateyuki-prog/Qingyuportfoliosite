@@ -757,7 +757,7 @@ const ProjectDetail = () => {
             className="text-4xl md:text-6xl font-medium leading-[1.05] tracking-tight mb-5 animate-fade-in"
             style={{ color: 'var(--text-hero)', textShadow: '0 0 40px var(--hud-glow)' }}
           >
-            <DecryptedText text={stripHighlightMarkers(project.title)} />
+            {stripHighlightMarkers(project.title)}
           </h1>
           {project.subtitle && (id === `${baseId}-v2` || !tldr) && (
             <p
@@ -923,7 +923,7 @@ const ProjectDetail = () => {
             {project.id === 'hexaedge' && (
               <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
                 <a
-                  href="https://hexaedge.vercel.app/en"
+                  href="https://hexaedge.co"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center px-8 py-4 bg-white/90 backdrop-blur-sm text-[#14233A] font-semibold rounded-xl hover:bg-white hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl border border-white/50"

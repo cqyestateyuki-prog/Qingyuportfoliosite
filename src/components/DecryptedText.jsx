@@ -39,17 +39,29 @@ const DecryptedText = ({
     : characters;
 
   const startAnimation = () => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setDisplayText(text);
+      return;
+    }
+
     iterationRef.current = 0;
     clearInterval(intervalRef.current);
-    
+
+    // Cap total animation time to ~500ms regardless of text length
+    const maxFrames = Math.max(1, Math.floor(500 / Math.max(16, speed)));
+    const totalNeeded = sequential ? text.length * maxIterations : maxIterations;
+    const step = Math.max(1, totalNeeded / maxFrames);
+
     intervalRef.current = setInterval(() => {
-      setDisplayText(prevText => {
+      setDisplayText(() => {
         const result = text.split('').map((char, index) => {
           if (char === ' ') return ' ';
-          
-          // Determine if this character should be revealed
+
           let shouldReveal = false;
-          
           if (sequential) {
             if (revealDirection === "start") {
               shouldReveal = index < iterationRef.current / maxIterations;
@@ -67,23 +79,16 @@ const DecryptedText = ({
           if (shouldReveal) {
             return char;
           }
-          
+
           return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
         }).join('');
-        
-        if (sequential) {
-          if (iterationRef.current >= text.length * maxIterations) { 
-            clearInterval(intervalRef.current);
-            return text;
-          }
-        } else {
-          if (iterationRef.current >= maxIterations) {
-            clearInterval(intervalRef.current);
-            return text;
-          }
+
+        if (iterationRef.current >= totalNeeded) {
+          clearInterval(intervalRef.current);
+          return text;
         }
-        
-        iterationRef.current += 1; // Increase speed
+
+        iterationRef.current += step;
         return result;
       });
     }, speed);
