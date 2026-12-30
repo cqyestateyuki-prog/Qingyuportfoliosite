@@ -188,6 +188,7 @@ const AboutStory = () => {
                   </defs>
                   <path className="as-gold-arc-guide" d="M 4,24 C 145,155 375,172 588,136" pathLength="100" />
                   <path className="as-gold-arc-beam" d="M 4,24 C 145,155 375,172 588,136" pathLength="100" />
+                  <path className="as-gold-arc-head" d="M 573,126 L 591,135.5 L 576,149" />
                 </svg>
               )}
 

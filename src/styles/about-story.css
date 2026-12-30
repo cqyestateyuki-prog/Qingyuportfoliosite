@@ -116,6 +116,16 @@ html:not(.dark) .as-a1--r .as-facts li { border-color: rgba(26, 21, 48, 0.14); }
   opacity: 0;
   animation: as-arc-fly 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 both;
 }
+.as-gold-arc-head {
+  fill: none;
+  stroke: #fff6d1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(245, 217, 139, 1)) drop-shadow(0 0 22px rgba(245, 217, 139, 0.7));
+  opacity: 0;
+  animation: as-arc-head-in 2.1s ease-out 0.95s 1 both;
+}
 
 /* 右下角醒目金色人手滑动 + SCROLL 胶囊引导 */
 .as-scroll-cue {
@@ -191,6 +201,12 @@ html:not(.dark) .as-a1--r .as-facts li { border-color: rgba(26, 21, 48, 0.14); }
   30% { opacity: 0.9; }
   75% { opacity: 0.55; }
   100% { opacity: 0; }
+}
+@keyframes as-arc-head-in {
+  0% { opacity: 0; transform: translate(-8px, 3px) scale(0.75); }
+  25% { opacity: 1; transform: none; }
+  70% { opacity: 0.95; transform: none; }
+  100% { opacity: 0; transform: translate(3px, 0) scale(0.9); }
 }
 @keyframes as-cue-ignite {
   0% { opacity: 0; transform: translateX(16px) scale(0.92); }
