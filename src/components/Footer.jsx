@@ -5,14 +5,14 @@ import { useLanguage } from '../i18n';
 const COPY = {
   en: {
     name: 'Serena Cao',
-    line: 'I am a product designer who builds and ships AI products.',
+    line: 'I am an AI builder and product designer who creates and ships real-world products.',
     links: 'Quick Links', work: 'Work', about: 'About', contact: 'Contact',
     touch: 'Get in Touch', city: 'New York, NY',
     made: ['Made with', 'and lots of coffee.'], built: 'Built with React & Tailwind CSS', top: 'Back to top',
   },
   zh: {
     name: '曹清瑜',
-    line: '我是产品设计师，能把 AI 产品从头做到上线。',
+    line: '我是 AI Builder & 产品设计师，将构想落地成真实产品。',
     links: '快速链接', work: '作品', about: '关于', contact: '联系',
     touch: '联系我', city: '纽约',
     made: ['用', '和很多咖啡做成。'], built: '使用 React 和 Tailwind CSS 搭建', top: '回到顶部',
@@ -63,7 +63,7 @@ const Footer = () => {
           {/* 快速链接 */}
           <div>
             <h4 className="text-lg font-semibold mb-4">{c.links}</h4>
-            <ul className="space-y-2">
+            <ul className="md:space-y-2">
               {[
                 { name: c.work, href: '#work' },
                 { name: c.about, href: '/about' },
@@ -72,7 +72,7 @@ const Footer = () => {
                 <li key={link.href}>
                   <button
                     onClick={() => go(link.href)}
-                    className="transition-colors duration-300 hover:text-[var(--text-accent)]" style={{ color: 'var(--text-muted)' }}
+                    className="py-2 md:py-0 transition-colors duration-300 hover:text-[var(--text-accent)]" style={{ color: 'var(--text-muted)' }}
                   >
                     {link.name}
                   </button>
@@ -93,7 +93,7 @@ const Footer = () => {
 
         {/* 分割线 */}
         <div className="site-footer-end pt-8" style={{ borderTop: '1px solid var(--card-glass-border)' }}>
-          <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center pr-16 md:pr-0">
             <p className="text-sm mb-4 md:mb-0" style={{ color: 'var(--text-muted)' }}>
               © {currentYear} {c.name}{lang === 'zh' ? '。' : '. '}{c.made[0]}{' '}
               <Heart className="inline w-4 h-4 text-red-500 mx-1" />

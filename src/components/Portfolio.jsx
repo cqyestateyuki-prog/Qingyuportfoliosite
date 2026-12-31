@@ -111,10 +111,10 @@ const PassionCard = ({ project, title, meta, onClick, onOpen }) => {
           {title}
         </h3>
         <p
-          className="text-[9px] tracking-[0.22em] uppercase"
+          className="flex gap-x-4 text-[11px] tracking-[0.14em] uppercase"
           style={{ color: 'rgba(255,255,255,0.7)' }}
         >
-          {meta}
+          {meta.map((m) => <span key={m}>{m}</span>)}
         </p>
       </div>
     </Wrapper>
@@ -148,7 +148,15 @@ const Portfolio = () => {
     return () => observer.disconnect();
   }, []);
 
-  const filters = ['All', 'Product Design', 'Creative Design', 'UIUX'];
+  // 按行业分,不按工种分:每个项目都用到 UIUX,按工种筛等于没筛。
+  // 每个项目只属于一类,写在 data/projects/<id>.js 的 industry.key
+  const filters = [
+    { key: 'All', en: 'All', zh: '全部' },
+    { key: 'fintech', en: 'Fintech', zh: '金融科技' },
+    { key: 'ai', en: 'AI Platforms', zh: 'AI 平台' },
+    { key: 'consumer', en: 'Consumer & Retail', zh: '消费与零售' },
+    { key: 'media', en: 'Media & Entertainment', zh: '文娱与媒体' },
+  ].map((f) => ({ key: f.key, label: getLocalizedText(f, language) }));
 
   // Featured = Professional Work(进 Showcase 大卡);其余 = Personal Projects(牌阵)
   // 两个版块互不重复:牌阵只展示非 featured 的个人项目
@@ -158,7 +166,7 @@ const Portfolio = () => {
   const showcaseItems = featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 3);
   const filteredProjects = moreProjects.filter((project) => {
     if (activeFilter === 'All') return true;
-    return project.categories?.includes(activeFilter);
+    return project.industry?.key === activeFilter;
   });
 
   const handleProjectClick = (project) => {
@@ -203,7 +211,7 @@ const Portfolio = () => {
           </h2>
 
           {/* HUD tab 过滤条 */}
-          <HudTabs categories={filters} active={activeFilter} onSelect={handleFilterSelect} />
+          <HudTabs tabs={filters} active={activeFilter} onSelect={handleFilterSelect} />
         </div>
 
         <div className="max-w-7xl mx-auto pb-12">
@@ -231,7 +239,7 @@ const Portfolio = () => {
                   <PassionCard
                     project={project}
                     title={getLocalizedText(project.title, language)}
-                    meta={[project.year, ...(project.categories || []).slice(0, 2)].filter(Boolean).join(' · ')}
+                    meta={[project.year, getLocalizedText(project.industry, language)].filter(Boolean)}
                     onClick={() => handleProjectClick(project)}
                     onOpen={setTheater}
                   />

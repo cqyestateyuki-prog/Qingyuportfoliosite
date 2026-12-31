@@ -11,6 +11,7 @@ export const sparkup = {
       en: 'Where Ideas Get Their First Spark',
       zh: '让创意迸发第一道火花'
     },
+    industry: { key: 'ai', en: 'Startup Tools', zh: '创业工具' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
     categories: ['AI', 'Product Design', 'UIUX', 'Research'],
     tags: ['Product Strategy', 'UX Design', 'UI Design', 'Figma Make', 'Google AI Studio', 'Next.js', 'Tailwind CSS', 'FastAPI', 'Firebase', 'OpenAI API', 'AWS', 'JTBD', 'Kano Model'],
     techTags: ['#Figma Make', '#Google AI Studio', '#Next.js', '#Tailwind CSS', '#FastAPI', '#Firebase', '#OpenAI API', '#AWS'],

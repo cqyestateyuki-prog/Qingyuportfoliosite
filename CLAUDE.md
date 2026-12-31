@@ -18,7 +18,7 @@
 
 - 项目登记在 `data/projects/index.js`;数组顺序 = 详情页底部"下一个项目"的循环顺序
 - `featured: true` 进 Selected Work 大卡(首图必须 16:9);其余进 More Projects,按 `order` 从小到大排,没写 `order` 的排最后。一行三张
-- More Projects 筛选分类在 `src/components/Portfolio.jsx` 的 `filters`:Product Design / Creative Design / UIUX / Game Design。每个项目的 `categories` 至少要有其中一个,不然在分类里找不到它
+- More Projects 按行业筛选,分类在 `src/components/Portfolio.jsx` 的 `filters`:fintech / ai / consumer / media。每个项目在自己的数据文件里写一行 `industry: { key, en, zh }`:`key` 必须是其中一个(只归一类),不然在分类里找不到它;`en` / `zh` 是卡片上年份后面的标签
 - 卡片点击:配了 `externalUrl` 的去外站;有本地视频(`theaterVideo` / `hoverVideo` / `heroVideo` 的 mp4)的先进放映厅大屏播放;没视频的一次直达案例页
 - 撤下项目:`index.js` 里注释掉 import 和数组项(数据文件留着,方便恢复),同时删 `public/sitemap.xml` 和 `public/llms.txt` 里对应的条目
 - 换图后跑 `python3 scripts/build-thumbs.py`;dev 启动后才新加的文件要重启 dev 才认

@@ -2,15 +2,16 @@
 export const petiboxy = {
     id: 'petiboxy',
     year: '2025',
-    featured: false, order: 4, // 暂时撤出 Selected Work,先放 Passion Projects
-    title: { en: 'Petiboxy Charity Platform', zh: 'Petiboxy 宠物救助平台' },
+    featured: false, order: 0.6, // More Projects 第 6 张(2026-12-31 她定)
+    title: { en: 'Petiboxy', zh: 'Petiboxy' },
     subtitle: { en: 'Connecting Love, Saving Lives', zh: '连接爱心，拯救生命' },
+    industry: { key: 'consumer', en: 'Pet Retail', zh: '宠物消费零售' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
     categories: ['UIUX', 'Product Design'],
     tags: ['Mobile App', 'Charity Platform', 'Pet Rescue', 'User Experience Design'],
     techTags: ['#Figma', '#UI/UX Design', '#Mobile App', '#Product Design'],
     
     thumbnail: '/media/projects/petiboxy/petiboxy-hero.png',
-    brief: { en: 'A comprehensive pet rescue ecosystem connecting people with pets in need, supporting rescue organizations, and building a compassionate community.', zh: '一个连接求助宠物与领养者、支持救助机构、共建爱心社区的宠物救助生态平台。' },
+    brief: { en: 'Petiboxy is a [[pet fresh-food brand]]. I designed a new part of its app for rescue. Customers can [[adopt a stray or report a lost pet]], and support verified rescue groups.', zh: 'Petiboxy 是一个[[宠物鲜食品牌]]。我为它的 App 设计了救助板块，用户可以[[领养流浪动物、发布寻宠信息]]，也可以支持经过核实的救助机构。' },
     
     heroImage: '/media/projects/petiboxy/petiboxy-hero.png',
     heroVideo: null,
@@ -125,10 +126,10 @@ export const petiboxy = {
         title: 'Design Approach & Iteration',
         sectionTag: 'Design Approach & Iteration',
         mainTitle: 'Built on Three Core Principles',
-        briefContent: 'Three principles shaped it: [[Integrated Pet Profiles]] tie the charity features to Petiboxy\'s existing nutrition app, so one health record follows a pet through adoption; [[Multi-Channel Rescue]] lets people help at any level, whether that means finding, adopting, or supporting an org; and [[Community-Driven Growth]] leans on real adoption stories to build trust.',
+        briefContent: 'Three principles shaped it: [[Integrated Pet Profiles]] tie the charity features to Petiboxy\'s existing pet food app, so one health record follows a pet through adoption; [[Multi-Channel Rescue]] lets people help at any level, whether that means finding, adopting, or supporting an org; and [[Community-Driven Growth]] leans on real adoption stories to build trust.',
           icon: '🎨',
         content: [
-          'Principle 1: Integrated Pet Profiles - Seamless connection between Petiboxy\'s nutrition app and charity features. Complete pet health records support better adoption matches.',
+          'Principle 1: Integrated Pet Profiles - Seamless connection between Petiboxy\'s pet food app and charity features. Complete pet health records support better adoption matches.',
           'Principle 2: Multi-Channel Rescue - Lost pet finding + adoption matching + organization support. Users can participate at any comfort level.',
           'Principle 3: Community-Driven Growth - Users share pet stories and success narratives. Social proof builds trust and encourages participation through emotional storytelling.'
         ],

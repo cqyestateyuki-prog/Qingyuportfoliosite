@@ -2,7 +2,7 @@
 export const aiCommunityPlatform = {
       id: 'ai-community-platform',
       year: '2025',
-      featured: false, // 移至 Passion Projects
+      featured: false, order: 0.7, // More Projects 第 7 张(2026-12-31 她定)
       title: {
         en: 'AI Built-in Community Framework',
         zh: 'AI 产品内嵌社区框架'
@@ -11,6 +11,7 @@ export const aiCommunityPlatform = {
         en: 'Modern integrated Community Framework for AI Tools',
         zh: '为 AI 工具打造的现代化集成社区框架'
       },
+      industry: { key: 'ai', en: 'Online Community', zh: '线上社区' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
       categories: ['UIUX', 'Product Design'],
       tags: ['UI/UX Design', 'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Frontend Development',  'Web Development'],
       techTags: ['#Figma','#React','#TypeScript', '#Next.js','#HTML/CSS'],

@@ -1,5 +1,5 @@
 //导入React的useEffect Hook，用于处理副作用（如DOM操作、事件监听等）
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 //导入导航栏组件，包含网站logo和导航链接
 import Navbar from '../components/Navbar';
 //导入Hero组件：一个月亮(2026-12-27 替代 ChapterHero 的开场叙事,旧组件文件还留着)
@@ -8,13 +8,11 @@ import MoonHero from '../components/moon-hero/MoonHero';
 import Portfolio from '../components/Portfolio';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
-import { ArrowUp } from 'lucide-react';
+import BackToTop from '../components/BackToTop';
 import { useCosmos } from '../cosmos/CosmosProvider';
 
 
 function HomePage() {
-  // 管理返回顶部按钮的显示状态
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const { set } = useCosmos();
 
   // 全页滚动进度 → 星云 uScroll(滚动时天空在移动),ref 总线零重渲染
@@ -26,7 +24,8 @@ function HomePage() {
       const p = max > 0 ? window.scrollY / max : 0;
       set('scroll', p);
       set('arc', window.scrollY > window.innerHeight * 0.9 ? 1 : 0);
-      if (p > 0.82) {
+      // 手机上联系区文字占满整屏,星聚起来正好压在字上,所以窄屏一直散着
+      if (p > 0.82 && window.innerWidth >= 768) {
         set('shape', 'star');
         set('disperse', 0);
       } else {
@@ -79,21 +78,6 @@ function HomePage() {
     };
   }, []); //空依赖数组表示这个effect只在组件挂载时执行一次
 
-  // 监听滚动，控制返回顶部按钮的显示
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // 返回顶部函数
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <div className="App">
       {/* 导航栏，固定在页面顶部 */}
@@ -110,22 +94,7 @@ function HomePage() {
       {/* 页脚，版权和链接信息 */}
       <Footer />
 
-      {/* 返回顶部按钮 */}
-      {showBackToTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-4 rounded-full transition-all duration-300 hover:scale-110 z-50 group backdrop-blur-sm"
-          style={{
-            color: 'var(--hud-fg)',
-            border: '1px solid var(--hud-line-strong)',
-            background: 'var(--card-glass-bg)',
-            boxShadow: '0 0 16px var(--hud-glow)',
-          }}
-          aria-label="返回顶部"
-        >
-          <ArrowUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
-        </button>
-      )}
+      <BackToTop />
     </div>
   );
 }

@@ -55,7 +55,7 @@ const PassionTheater = ({ project, onClose }) => {
   const poster = shown?.heroImage || shown?.thumbnail || '';
   const title = shown ? getLocalizedText(shown.title, language) : '';
   const brief = shown ? getLocalizedText(shown.brief, language) || getLocalizedText(shown.subtitle, language) || '' : '';
-  const meta = shown ? [shown.year, ...(shown.categories || []).slice(0, 3)].filter(Boolean).join(' · ') : '';
+  const meta = shown ? [shown.year, getLocalizedText(shown.industry, language)].filter(Boolean) : [];
   const external = shown?.externalUrl || '';
   const caseHref = shown ? `/project/${shown.id}` : '/';
   // 舞台比例:默认和卡片一样 16:10;项目可用 theaterRatio 指定(比如 MV 的 16:9)
@@ -244,7 +244,7 @@ const PassionTheater = ({ project, onClose }) => {
 
         <div className="theater-foot">
           <div className="theater-copy">
-            <p className="theater-eyebrow">{meta}</p>
+            <p className="theater-eyebrow flex gap-x-4">{meta.map((m, i) => <span key={i}>{m}</span>)}</p>
             <h3 className="theater-title">{title}</h3>
             <p className="theater-brief">
               {splitHighlightSegments(brief).map((seg, i) =>

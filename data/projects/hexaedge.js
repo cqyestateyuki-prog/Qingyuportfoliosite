@@ -322,6 +322,7 @@ export const hexaedge = {
           src: '/hexaedge-knowledge-graph/index.html',
           title: 'HexaEdge signal knowledge graph',
           ratio: '16 / 10',
+          ratioMobile: '4 / 5',
           activateLabel: 'Click to explore the graph',
           caption: {
             en: '66 cases, 109 signals, 333 links, generated from the case archive. Gold nodes are signals; cases are coloured by timeframe. Outcomes stay in the private copy.',
@@ -367,6 +368,7 @@ export const hexaedge = {
           src: '/hexaedge-loop/index.html',
           title: 'The Business Loop',
           ratio: '1 / 1',
+          ratioMobile: '4 / 5', // 手机上说明文字挪到盘下面,要高一点
           activateLabel: 'Click to turn the wheel',
           caption: {
             en: 'Six stops, one loop, and the last one feeds the first. Under each screen is the team that would normally own it.',

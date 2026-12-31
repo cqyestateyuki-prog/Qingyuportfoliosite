@@ -3,12 +3,13 @@ export const stumbldoor = {
     // ========== Stumbldoor Project 图书系统==========
     id: 'stumbldoor',
     year: '2024',
-    featured: false, order: 0.7, // More Projects:Worlds & Artifacts 之后(2026-12-28 她定,从 Selected Work 移回)
+    featured: false, order: 0.5, // More Projects 第 5 张(2026-12-31 她定)
     title: 'Stumbldoor',
     subtitle: {
       en: 'Reimagining the Library Experience for the Future',
       zh: '重新想象未来的图书馆体验'
     },
+    industry: { key: 'consumer', en: 'Libraries & Reading', zh: '图书馆与阅读' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
     categories: ['UIUX', 'Research'],  // 多分类支持
     tags: ['User Experience Design', 'Mobile App', 'Research'],
     techTags: ['#Figma', '#Wireframe', '#Prototype','#Visual Design', '#Mobile App','#Design System'],  // 技术标签

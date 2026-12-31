@@ -3,7 +3,7 @@ export const wishflow = {
   id: 'wishflow',
   year: '2026',
   featured: false,
-  order: 0.2, // More Projects 第一排第二张(2026-10-26 她定)
+  order: 0.4, // More Projects 第 4 张(2026-12-31 她定)
 
   // 卡片直接开线上站,不进站内详情页。
   // sections 里的案例内容留着不动:直接访问 /project/wishflow 仍然打得开,
@@ -14,6 +14,7 @@ export const wishflow = {
   hoverVideo: '/media/projects/wishflow/landing-flow.mp4',
   title: { en: 'Wishflow', zh: '愿航' },
   subtitle: { en: 'A Life-long Wish Navigator', zh: '一生级愿望导航' },
+  industry: { key: 'consumer', en: 'Wellness Tech', zh: '身心健康' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
   categories: ['Product Design', 'UIUX'],
   tags: ['Product Design', 'Design System', 'Generative Art', 'Bilingual'],
   techTags: ['#NextJS', '#Supabase', '#Claude', '#Capacitor'],
@@ -37,6 +38,9 @@ export const wishflow = {
     { en: 'Full-stack Build', zh: '全栈实现' },
   ],
   collaborators: [],
+  meta: {
+    role: { en: 'Product & Visual Designer', zh: '产品与视觉设计师' },
+  },
 
   colors: {
     heroGradient: 'linear-gradient(135deg, #917fb9 0%, #cdc2e4 100%)',

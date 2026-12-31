@@ -90,7 +90,7 @@ const Contact = () => {
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
           <div
-            className="rounded-xl p-8 md:p-10 backdrop-blur-md space-y-6"
+            className="rounded-xl p-4 sm:p-8 md:p-10 backdrop-blur-md space-y-6"
             style={{
               background: 'var(--surface-scrim)',
               border: '1px solid var(--card-glass-border)',
@@ -104,9 +104,9 @@ const Contact = () => {
                 border: '1px solid var(--card-glass-border)',
               }}
             >
-              <div className="flex items-center space-x-4 min-w-0">
+              <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
                 <div
-                  className="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center text-white"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex-shrink-0 flex items-center justify-center text-white"
                   style={{ backgroundColor: 'var(--custom-purple)' }}
                 >
                   <Mail className="w-6 h-6" />
@@ -119,7 +119,7 @@ const Contact = () => {
                     href={`mailto:${EMAIL}`}
                     data-track-skip="1"
                     onClick={() => trackContactAction('mailto_text', EMAIL)}
-                    className="text-lg font-medium hover:text-[var(--text-accent)] transition-colors break-all"
+                    className="text-[clamp(13px,3.9vw,18px)] font-medium hover:text-[var(--text-accent)] transition-colors break-all"
                     style={{ color: 'var(--text-hero)' }}
                   >
                     {EMAIL}

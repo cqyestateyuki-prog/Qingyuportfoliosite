@@ -7,12 +7,13 @@
 export const vhay = {
     id: 'vhay',
     year: '2026',
-    featured: false, order: 0.3, // More Projects 第一排第三张(2026-10-26 她定)
+    featured: false, order: 0.2, // More Projects 第 2 张(2026-12-31 她定)
     title: 'Vhay',
     subtitle: {
       en: 'Marketplace and UI Redesign for an On-chain B2B Marketplace',
       zh: '链上 B2B 交易市场搜索筛选架构重塑与可读性系统升级'
     },
+    industry: { key: 'fintech', en: 'B2B Marketplace', zh: 'B2B 交易平台' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
     categories: ['Product Design', 'UIUX', 'Design System'],
     tags: ['Product Design', 'UI Redesign', 'Design System', 'Fintech', 'Web3'],
     techTags: ['#Claude Code', '#React', '#TypeScript', '#XRP Ledger'],

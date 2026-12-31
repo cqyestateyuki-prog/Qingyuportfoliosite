@@ -2,6 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HexaEdge · Signal Knowledge Graph</title>
 <style>
   :root { color-scheme: dark; }
@@ -35,6 +36,15 @@
     body { flex-direction:column; }
     #side { width:100%; min-width:0; max-height:46vh; border-right:0; border-bottom:1px solid #243651; }
     #wrap { flex:1; min-height:54vh; }
+  }
+  /* 案例页在手机上嵌的小框:只留标题、数字、图例,高度让给图;搜索和榜单在完整视图里 */
+  @media (max-width: 760px) and (max-height: 520px) {
+    #side { max-height:none; overflow:hidden; padding:12px 12px 2px; }
+    #q, label.ck, #side table, #side table + .sub, #foot { display:none; }
+    #stats { gap:6px; flex-wrap:nowrap; }
+    #stats div { padding:4px 7px; font-size:11px; white-space:nowrap; }
+    .legend { margin:6px 0; }
+    #wrap { min-height:0; }
   }
 </style>
 </head>

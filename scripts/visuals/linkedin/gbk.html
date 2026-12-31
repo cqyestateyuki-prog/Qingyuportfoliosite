@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- LinkedIn Featured 卡 · GBK。站内只显示约 238px 宽,所以只留一句大字和一个搜索框。截图用 gbk-hero/out 里的。 -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@600;700&display=block" rel="stylesheet">
+<style>
+  :root { --bg:#262c22; --green:#a8e063; --site:#6aa121; --ink:#f4f6f0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1920px; height:1004px; overflow:hidden; background:var(--bg); }
+  body { position:relative; font-family:Poppins,sans-serif; }
+  .grain { position:absolute; inset:0; opacity:.55; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+  .plane { position:absolute; left:0; top:0; width:1920px; height:1004px; transform-origin:1300px 500px; transform:perspective(3000px) rotateX(24deg) rotateZ(8deg); }
+  .lane { position:absolute; left:-900px; width:4200px; height:14px; opacity:.55; background:repeating-linear-gradient(90deg,var(--green) 0 150px,transparent 150px 250px); }
+  .card { position:absolute; border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 14px 0 #8f968a,0 15px 0 #5f665b,0 60px 70px rgba(8,12,6,.55); }
+  .card img { position:absolute; left:0; width:100%; }
+  h1 { position:absolute; left:104px; top:104px; font-weight:700; font-size:130px; line-height:1.04; letter-spacing:-.04em; color:var(--ink); white-space:nowrap; }
+  h1 em { font-style:normal; color:var(--green); }
+  .bar { position:absolute; left:104px; bottom:124px; width:880px; height:176px; display:flex; align-items:center; padding:0 22px 0 32px; background:#fff; border-radius:30px; border:5px solid var(--site); box-shadow:0 40px 80px rgba(8,12,6,.6); }
+  .bar img { width:112px; height:112px; margin-right:34px; }
+  .q { flex:1; font:600 92px Inter,sans-serif; color:#15180f; display:flex; align-items:center; }
+  .q::after { content:''; width:5px; height:92px; background:var(--site); margin-left:12px; }
+  .go { width:132px; height:126px; border-radius:20px; background:var(--site); display:grid; place-items:center; }
+</style></head><body>
+  <div class="grain"></div>
+  <div class="plane">
+    <div class="lane" style="top:404px;left:1100px"></div><div class="lane" style="top:1064px"></div>
+    <div class="card" style="left:1110px;top:-228px;width:980px;height:570px"><img src="{{GBK}}/c-catalog.jpg" style="top:-24px"></div>
+    <div class="card" style="left:2130px;top:-228px;width:980px;height:570px"><img src="{{GBK}}/c-category.jpg" style="top:-24px"></div>
+    <div class="card" style="left:1110px;top:470px;width:920px;height:530px"><img src="{{GBK}}/c-home.jpg" style="top:-24px"></div>
+    <div class="card" style="left:2060px;top:470px;width:920px;height:530px"><img src="{{GBK}}/c-shopby.jpg"></div>
+    <div class="card" style="left:930px;top:1130px;width:920px;height:530px"><img src="{{GBK}}/c-product.jpg" style="top:-24px"></div>
+  </div>
+  <h1>A complete B2B<br>e-commerce<br><em>solution.</em></h1>
+  <div class="bar"><img src="{{GBK}}/logo.png" alt=""><div class="q">3922X</div><div class="go"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div></div>
+</body></html>

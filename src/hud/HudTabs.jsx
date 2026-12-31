@@ -5,27 +5,27 @@
 
 import { motion } from 'framer-motion';
 
-const HudTabs = ({ categories, active, onSelect }) => (
+const HudTabs = ({ tabs, active, onSelect }) => (
   <div
     className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2"
     role="tablist"
   >
-    {categories.map((cat) => {
-      const isActive = cat === active;
+    {tabs.map(({ key, label }) => {
+      const isActive = key === active;
       return (
         <button
-          key={cat}
+          key={key}
           type="button"
           role="tab"
           aria-selected={isActive}
-          onClick={() => onSelect(cat)}
-          className="relative px-4 py-2 text-xs tracking-[0.25em] uppercase transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-[var(--hud-line-strong)] rounded"
+          onClick={() => onSelect(key)}
+          className="relative px-3 py-3 md:px-4 md:py-2 text-xs tracking-[0.12em] md:tracking-[0.2em] uppercase transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-[var(--hud-line-strong)] rounded"
           style={{
             color: isActive ? 'var(--hud-fg)' : 'var(--hud-fg-muted)',
             textShadow: isActive ? '0 0 12px var(--hud-glow)' : 'none',
           }}
         >
-          {cat}
+          {label}
           {isActive && (
             <motion.span
               layoutId="hud-tab-underline"

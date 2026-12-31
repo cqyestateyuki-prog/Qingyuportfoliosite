@@ -4,7 +4,7 @@ export const worldexecute = {
   id: 'worldexecute',
   year: '2026',
   featured: false,
-  order: 0.4, // More Projects 第二排左一(2026-10-26 她定)
+  order: 0.8, // More Projects 第 8 张(2026-12-31 她定)
 
   // 首页卡 hover:60 秒无声精选段(0:15 前奏起,到 CRT 关机),卡片本来就静音循环
   hoverVideo: '/media/projects/worldexecute/videos/excerpt-60s.mp4',
@@ -18,6 +18,7 @@ export const worldexecute = {
     en: 'AIMV · AI-generated, directed and revised by me',
     zh: 'AIMV · AI 生成，由我导演、修正与调整',
   },
+  industry: { key: 'media', en: 'AI Music Video', zh: 'AI 音乐影像' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
   categories: ['AIMV', 'Creative Design'],
   tags: ['AIMV', 'Creative Coding', 'Generative Motion', 'Canvas'],
   techTags: ['#Canvas', '#JavaScript', '#Generative', '#Playwright', '#FFmpeg'],

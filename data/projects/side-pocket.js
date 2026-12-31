@@ -4,12 +4,13 @@
 export const sidePocket = {
     id: 'side-pocket',
     year: '2026',
-    featured: false, order: 0.5, // More Projects 第二排第二张(2026-10-26 顺延)
+    featured: false, order: 0.3, // More Projects 第 3 张(2026-12-31 她定)
     title: 'Side Pocket',
     subtitle: {
       en: 'A Global Side-Income Ledger with a Tax Layer',
       zh: '面向全球自由职业者的多币种副业账本与智能税务分层系统'
     },
+    industry: { key: 'fintech', en: 'Personal Finance', zh: '个人财务' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
     categories: ['AI', 'Product Design', 'UIUX', 'Design System'],
     tags: ['Product Design', 'Design Engineering', 'Fintech', 'AI Agents', 'Mascot Design', 'Design System'],
     techTags: ['#Claude Code', '#Python', '#FastAPI', '#JavaScript', '#LLM Tool Use', '#Remotion', '#Vercel'],

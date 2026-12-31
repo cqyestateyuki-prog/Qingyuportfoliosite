@@ -6,11 +6,12 @@ import { useState, useEffect } from 'react'
 import React from 'react'
 //导入React Router Hooks，用于获取URL参数和导航
 import { useParams, Link } from 'react-router-dom'
+import BackToTop from '../components/BackToTop'
 import { motion } from 'framer-motion'
 //导入shadcn/ui组件库的UI组件
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, ZoomIn } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ZoomIn } from 'lucide-react'
 //导入Markdown渲染组件
 import ReactMarkdown from 'react-markdown'
 //导入项目数据获取函数
@@ -338,7 +339,6 @@ const ProjectDetail = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [allImages, setAllImages] = useState([])
   const [activeSection, setActiveSection] = useState('overview')
-  const [showBackToTop, setShowBackToTop] = useState(false)
   const [showV2Diff] = useState(false)
   
   // 获取项目的高亮颜色（使用原始数据）
@@ -404,8 +404,6 @@ const ProjectDetail = () => {
   // 监听滚动
   useEffect(() => {
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400)
-      
       const scrollPosition = window.scrollY + 150
       
       for (let section of navigationSections) {
@@ -475,10 +473,6 @@ const ProjectDetail = () => {
   }
 
   // 返回顶部
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   // Why I'm building this:POV 段落 + 六爻线条母题。挂在 Overview(产品大图之下)。
   const WhyIBuild = () => {
     if (!project.overview?.whyIBuild) return null
@@ -574,7 +568,7 @@ const ProjectDetail = () => {
           style={{ border: '1px solid var(--card-glass-border)' }}
           onMouseLeave={() => setLive(false)}
         >
-          <div style={{ aspectRatio: embed.ratio || '16 / 10' }}>
+          <div className="detail-embed" style={{ '--embed-ratio': embed.ratio, '--embed-ratio-m': embed.ratioMobile }}>
             <iframe
               src={embed.src}
               title={embed.title || 'Interactive embed'}
@@ -601,7 +595,8 @@ const ProjectDetail = () => {
           )}
 
           {link?.url && (
-            <div className="absolute top-4 right-4">
+            /* 手机上放到框下面单独一行,叠在右上角会盖住内嵌页的标题 */
+            <div className="relative z-10 flex justify-end p-3 md:absolute md:top-4 md:right-4 md:p-0">
               <SectionLinkButton link={link} />
             </div>
           )}
@@ -692,12 +687,13 @@ const ProjectDetail = () => {
       {/* ========== 右侧进度导航 ========== */}
       {/* translate="no":滚动会重渲染这块 UI。若浏览器翻译改写了它的文本节点,
           React 的节点引用就会失效并抛 insertBefore 错误,整棵树被卸载。正文不受影响,仍可翻译。 */}
-      <aside translate="no" className="notranslate hidden lg:block fixed right-8 top-1/2 -translate-y-1/2 z-30 max-w-[160px]">
+      <aside translate="no" className="detail-nav notranslate hidden lg:block fixed right-8 top-1/2 -translate-y-1/2 z-30 max-w-[160px]">
         <nav className="flex flex-col gap-4">
           {navigationSections.map((section, index) => (
             <button
               key={section.id}
               onClick={() => scrollToSection(section.id)}
+              aria-current={activeSection === section.id ? 'true' : undefined}
               className="group flex items-center gap-3 relative text-left"
             >
               {/* 连接线（除了最后一个）*/}
@@ -721,9 +717,9 @@ const ProjectDetail = () => {
                 />
               </div>
               
-              {/* 标签文字 - 始终显示 */}
+              {/* 标签文字:宽屏一直显示;窗口窄于 1440 会压到正文,只留点,指上去才出字(cosmos-theme.css .detail-nav) */}
               <div
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all duration-300 ${
+                className={`detail-nav-label flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all duration-300 ${
                   activeSection === section.id
                     ? 'scale-105'
                     : 'hover:bg-white/50'
@@ -1212,7 +1208,7 @@ const ProjectDetail = () => {
         <section 
           key={section.id} 
           id={section.id}
-          className={`py-10 md:py-14 lg:py-16 px-4 md:px-6 ${index % 2 === 0 ? 'detail-section-alt' : ''}`}
+          className="py-10 md:py-14 lg:py-16 px-4 md:px-6"
         >
           <div className="max-w-5xl mx-auto">
             {/* Section Header */}
@@ -1742,21 +1738,7 @@ const ProjectDetail = () => {
       ))}
 
 
-      {/* ========== 返回顶部按钮 ==========
-          常驻 DOM,只用 CSS 显隐。之前这里是条件渲染,滚过 400px 时插入节点;
-          一旦浏览器翻译改写过页面文本,这次插入就会抛 insertBefore 错误并卸载整棵树。 */}
-      <button
-        onClick={scrollToTop}
-        translate="no"
-        className={`notranslate fixed bottom-8 right-8 p-4 text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 z-50 group bg-gray-500 hover:bg-gray-600 ${
-          showBackToTop ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        aria-hidden={!showBackToTop}
-        tabIndex={showBackToTop ? 0 : -1}
-        aria-label="返回顶部"
-      >
-        <ArrowUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
-      </button>
+      <BackToTop />
 
       {/* ========== 图片画廊 ========== */}
       {selectedImage && (

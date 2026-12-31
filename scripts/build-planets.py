@@ -1,26 +1,32 @@
-"""首页月亮里的小星球图:从每个项目的封面原图裁一块圆形能看清的内容。
-换了封面或加了新项目,在 FOCUS 里写好位置再跑一次;没写的项目网页会直接用封面缩略图。
-FOCUS:中心 x%、中心 y%、直径占图宽的 %。"""
-import os
+"""首页月亮里的小星球图。画面在 scripts/visuals/planets/planets.html:一颗星球一个主体,不放字(名字由网页写在下面)。
+改了画面或加了新项目(在 HTML 里加一格、在 ORDER 里加 id)就再跑一次:python3 scripts/build-planets.py
+没做图的项目,网页会直接用封面缩略图。"""
+import functools, http.server, json, os, subprocess, tempfile, threading
 from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'media')
-FOCUS = {
-    'sparkup': ('sparkup/sections/final-dashboard', 39, 26, 30),
-    'wishflow': ('wishflow/wishflow-hero', 80, 47, 37),
-    'vhay': ('vhay/vhay-hero-16x10', 25, 41, 45),
-    'worldexecute': ('worldexecute/hero', 50, 50, 56),
-    'side-pocket': ('sidepocket/cover-16x10', 88.5, 83, 20),
-    'worlds-and-artifacts': ('worlds-and-artifacts/worlds-and-artifacts-hero', 68, 52, 21),
-    'stumbldoor': ('stumbldoor/hero/stumbldoor-hero', 76, 47, 42),
-    'petiboxy': ('petiboxy/petiboxy-hero', 78, 50, 40),
-    'ai-community-platform': ('aicommunity/community-hero', 71.5, 50, 54),
-}
-out = os.path.join(ROOT, 'hero-moon', 'planets')
-os.makedirs(out, exist_ok=True)
-for pid, (src, x, y, d) in FOCUS.items():
-    path = next(p for e in ('png', 'jpg', 'jpeg', 'webp') if os.path.exists(p := os.path.join(ROOT, 'projects', f'{src}.{e}')))
-    im = Image.open(path).convert('RGB')
-    r = im.width * d / 200
-    cx, cy = im.width * x / 100, im.height * y / 100
-    im.crop([round(v) for v in (cx - r, cy - r, cx + r, cy + r)]).resize((400, 400), Image.LANCZOS).save(os.path.join(out, f'{pid}.webp'), quality=86)
-    print(pid, im.size, os.path.getsize(os.path.join(out, f'{pid}.webp')) // 1024, 'KB')
+
+ORDER = ['sparkup', 'wishflow', 'vhay', 'worldexecute', 'side-pocket', 'worlds-and-artifacts', 'stumbldoor', 'petiboxy', 'ai-community-platform']
+SIZE = 640
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'public', 'media', 'hero-moon', 'planets')
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=os.path.join(HERE, 'visuals', 'planets')))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+rows = -(-len(ORDER) // 3)
+with tempfile.TemporaryDirectory() as tmp:
+    shot, steps = os.path.join(tmp, 'all.png'), os.path.join(tmp, 'steps.json')
+    with open(steps, 'w') as f:
+        json.dump([{'viewport': [SIZE * 3, SIZE * rows, 1]}, {'go': f'http://127.0.0.1:{srv.server_port}/planets.html', 'settle': 2500}, {'shot': shot}], f)
+    subprocess.run(['node', os.path.join(HERE, 'visuals', 'capture.mjs'), steps], check=True)
+    sheet = Image.open(shot).convert('RGB')
+os.makedirs(OUT, exist_ok=True)
+for i, pid in enumerate(ORDER):
+    x, y = i % 3 * SIZE, i // 3 * SIZE
+    path = os.path.join(OUT, f'{pid}.webp')
+    sheet.crop((x, y, x + SIZE, y + SIZE)).save(path, quality=88)
+    print(pid, os.path.getsize(path) // 1024, 'KB')

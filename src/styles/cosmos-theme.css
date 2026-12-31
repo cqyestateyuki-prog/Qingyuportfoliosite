@@ -724,6 +724,24 @@ html:not(.dark) .cosmos-canvas-el {
   transform: translateY(0);
 }
 
+/* 触屏没有 hover,名字得常驻,不然手机上只看得到图、不知道是什么项目 */
+@media (hover: none), (max-width: 767px) {
+  .passion-meta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 章节内嵌页的比例:手机可以单独给一个更高的 */
+.detail-embed {
+  aspect-ratio: var(--embed-ratio, 16 / 10);
+}
+@media (max-width: 767px) {
+  .detail-embed {
+    aspect-ratio: var(--embed-ratio-m, var(--embed-ratio, 16 / 10));
+  }
+}
+
 /* ---- 项目详情页:宇宙皮肤(作用域覆写老页面的灰阶工具类) ---- */
 /* 半透纱幕:压暗/提亮星云,保证长文阅读性,星空仍隐约可见 */
 .project-detail::before {
@@ -921,9 +939,17 @@ html:not(.dark) .cosmos-canvas-el {
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15), 0 0 36px var(--hud-glow);
 }
 
-/* 章节交替的淡纱带(替代原白/灰交替底) */
-.detail-section-alt {
-  background: color-mix(in srgb, var(--surface-scrim) 55%, transparent);
+/* 右侧章节导航:正文宽 1024,窗口窄于 1440 时右边放不下文字,只留一列点,指上去或键盘选中才在左边出名字 */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .detail-nav { right: 8px; }
+  .detail-nav nav { gap: 6px; }
+  .detail-nav nav > button { padding: 9px; }
+  .detail-nav nav > button > .absolute { display: none; }
+  .detail-nav .rounded-full { background: var(--text-muted) !important; }
+  .detail-nav button[aria-current] .rounded-full { background: var(--text-hero) !important; }
+  .detail-nav .detail-nav-label { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--surface-scrim-strong); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .detail-nav button:is(:hover, :focus-visible) .detail-nav-label { opacity: 1; }
+  .detail-nav button .detail-nav-label span { color: var(--text-hero); }
 }
 
 /* 硬编码正文灰 #565869 → token */
@@ -1251,7 +1277,7 @@ html:not(.dark) .project-detail--kogna .detail-accent-text {
 }
 @media (max-width: 760px) {
   .theater { padding: 10px; }
-  .theater-close { top: -36px; }
+  .theater-close { top: -48px; padding: 10px 16px; font-size: 12px; letter-spacing: 0.14em; }
   .theater-stage { width: min(100%, calc((94vh - 230px) * var(--ratio-num, 1.6))); border-radius: 14px; }
   .theater-foot { flex-direction: column; align-items: flex-start; gap: 14px; }
   .theater-title { font-size: 22px; }

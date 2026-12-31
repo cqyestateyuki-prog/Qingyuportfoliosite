@@ -28,7 +28,7 @@ export const worldsAndArtifacts = {
   id: 'worlds-and-artifacts',
   year: '2026',
   featured: false,
-  order: 0.6, // More Projects:Side Pocket 之后
+  order: 0.9, // More Projects 第 9 张(2026-12-31 她定)
   layout: 'gallery',
 
   // 卡片悬停放循环短片;点击直接进画廊,不进放映厅
@@ -40,6 +40,7 @@ export const worldsAndArtifacts = {
     en: 'Three visual worlds extended from my own products and stories',
     zh: '自有产品与原创世界观的视觉延伸',
   },
+  industry: { key: 'media', en: '3D & Art Direction', zh: '3D 与美术指导' }, // key = More Projects 的筛选分类,en/zh = 卡片上的标签
   categories: ['Creative Design'],
   tags: ['Art Direction', '3D', 'Creative Coding', 'Poster'],
   techTags: ['#Blender', '#Cycles', '#Python', '#WebGL', '#GLSL'],

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- 首页月亮里 9 颗小星球的画面。一颗只放一个主体、不放字、用产品自己的颜色;立体感由网页的 CSS 统一加,这里只画平面。
+     格子顺序 = build-planets.py 里的 ORDER。 -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1920px; display: grid; grid-template-columns: repeat(3, 640px); grid-auto-rows: 640px }
+  .p { position: relative; overflow: hidden }
+  .p > img, .p > svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+  .fill { width: 100%; height: 100%; object-fit: cover }
+
+  .spark { background: radial-gradient(circle at 50% 46%, #2f8bff, #0f75ee 38%, #0a4fb0 100%) }
+  .vhay { background: radial-gradient(circle at 78% 86%, #e0569e, #a13fc4 34%, #5a35bd 66%, #43289c) }
+  .peti { background: #6f4059 }
+  .peti s { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #6f4059e6 42%, #6f4059 64%) }
+  .stumbl { background: radial-gradient(circle at 50% 40%, #9a76e2, #6a47b4 40%, #34206a 80%, #281853) }
+  .p u { position: absolute; inset: 80% 0 0; background: linear-gradient(transparent, #0e0906 60%) } /* 盖住画面底部的公式 */
+  .ai { background: radial-gradient(circle, #34343f, #1b1b22 62%, #101015) }
+  .ai b { position: absolute; left: 50%; top: 50%; width: 430px; height: 430px; margin: -215px; border-radius: 50%; border: 3px solid #5b5b69 }
+  .ai i { position: absolute; left: 50%; top: 50%; border-radius: 50%; background-position: center; background-repeat: no-repeat }
+  .ai .u { width: 236px; height: 236px; margin: -118px; background-size: 106%; background-color: #c9e0f8 }
+  .ai .o { width: 136px; height: 136px; margin: -68px; background-color: #fff; transform: rotate(var(--a)) translateY(-215px) rotate(calc(var(--a) * -1)) }
+</style>
+
+<!-- AI 帮想创业的人生成点子:灯泡 = 点子(产品里 Idea Bank 的图标),里面点着它的火苗 logo,旁边是 AI 星芒 -->
+<div class="p spark"><svg viewBox="0 0 640 640" width="640" height="640" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M244 436C244 386 156 352 156 250A164 164 0 0 1 484 250C484 352 396 386 396 436Z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="20"/>
+  <path d="M254 484H386M278 530H362" stroke="#fff" stroke-width="22"/>
+  <path d="M528 96C534 132 546 144 582 150 546 156 534 168 528 204 522 168 510 156 474 150 510 144 522 132 528 96Z" transform="translate(144 46) scale(.75)" fill="#a1e1f4"/>
+  <path d="M104 372C108 394 116 402 138 406 116 410 108 418 104 440 100 418 92 410 70 406 92 402 100 394 104 372Z" fill="#a1e1f4"/>
+</svg><svg id="flame" viewBox="0 0 1024 1024" width="272" height="272" style="top:41.5%"></svg></div>
+
+<div class="p" style="background:#faf9f7"><svg viewBox="0 0 640 640" width="640" height="640" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 520C120 470 220 500 320 496 430 492 530 450 640 486V640H0Z" fill="#e6dff2"/>
+  <path d="M0 520C120 470 220 500 320 496 430 492 530 450 640 486" stroke="#917fb9" stroke-width="9"/>
+  <path d="M176 556V304C176 200 236 142 320 142S464 200 464 304V556" stroke="#2e2b33" stroke-width="15"/>
+  <path d="M212 556V308C212 222 256 178 320 178S428 222 428 308V556" stroke="#917fb9" stroke-width="7"/>
+  <path d="M320 40l15.500 31.500 34.500 5-25 24.500 6 34.500-31-16.300-31 16.300 6-34.500-25-24.500 34.500-5Z" fill="#c6a15b"/>
+  <path d="M314 424V282C372 296 384 356 314 384" fill="#e6dff2" stroke="#2e2b33" stroke-width="13"/>
+  <path d="M250 428H390C382 462 364 474 340 474H300C276 474 258 462 250 428Z" fill="#fff" stroke="#2e2b33" stroke-width="13"/>
+  <path d="M236 512C268 500 292 520 322 510 352 500 376 518 404 508" stroke="#6b5c8e" stroke-width="10"/>
+</svg></div>
+
+<div class="p vhay"><img src="assets/vhay-mark.png" width="410"></div>
+<div class="p" style="background:#0e0906"><img src="assets/heart.png" style="width:1290px;left:334px;top:334px"><u></u></div>
+<div class="p" style="background:#6b5bc2"><img src="assets/tilly-head.png" style="width:700px;top:51%"></div>
+<div class="p"><img class="fill" src="assets/auralis.jpg" style="transform:translate(-49.5%,-50%) scale(1);filter:contrast(1.55) saturate(1.5) brightness(.93)"></div>
+<div class="p stumbl"><img src="assets/stumbldoor-mark.png" width="206" style="top:33%"><svg viewBox="0 0 640 640" width="640" height="640" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M320 404C276 366 204 356 128 368V512C204 500 276 510 320 548 364 510 436 500 512 512V368C436 356 364 366 320 404Z" fill="#fff"/>
+  <path d="M320 408V540" stroke="#6a47b4" stroke-width="10"/>
+  <path d="M168 408C208 404 246 410 280 426M168 452C208 448 246 454 280 470M472 408C432 404 394 410 360 426M472 452C432 448 394 454 360 470" fill="none" stroke="#b394ff" stroke-width="12"/>
+</svg></div>
+<!-- 她定的:宠物照片做背景 + logo(2026-12-31) -->
+<div class="p peti"><img src="assets/pomeranian.jpg" style="width:640px;top:0;transform:translateX(-50%)"><s></s><img src="assets/petiboxy-logo.png" style="width:436px;top:73.5%"></div>
+<div class="p ai"><b></b><i class="u" style="background-image:url(assets/ai-girl.png)"></i>
+  <i class="o" style="--a:0deg;background-image:url(assets/ai-gemini.png);background-size:120%"></i>
+  <i class="o" style="--a:72deg;background-image:url(assets/ai-openai.png);background-size:135%"></i>
+  <i class="o" style="--a:144deg;background-image:url(assets/ai-deepseek.png);background-size:88%"></i>
+  <i class="o" style="--a:216deg;background-color:#000;background-image:url(assets/ai-grok.png);background-size:92%"></i>
+  <i class="o" style="--a:288deg;background-color:#000;background-image:url(assets/ai-claude.png);background-size:200%;background-position:50% 27%"></i>
+</div>
+<script>
+  // 火苗用产品原来的矢量,深蓝那几笔在蓝底上看不见,换成白
+  fetch('assets/spark-flame.svg').then((r) => r.text()).then((t) => {
+    const s = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement;
+    const el = document.getElementById('flame');
+    el.innerHTML = s.innerHTML.replace(/#0F75EE/g, '#ffffff').replace(/#62C9F3/g, '#a1e1f4');
+    const b = el.getBBox(); el.setAttribute('viewBox', [b.x, b.y, b.width, b.height].join(' '));
+  });
+</script>
