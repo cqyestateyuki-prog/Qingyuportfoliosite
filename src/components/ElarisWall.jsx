@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { ELARIS_WALL } from '../../data/elarisWall';
 import { STAR, STAR_ZH, TITLE, TITLE_ZH } from '../../data/elarisTitle';
+import { trackProjectClick } from './Analytics';
 import '../styles/elaris-wall.css';
 
 const COPY = {
@@ -47,10 +48,12 @@ const ElarisWall = ({ to }) => {
     return () => { observer.disconnect(); middle.disconnect(); };
   }, []);
 
+  const logClick = (target) => trackProjectClick('elaris', copy.title, { section: 'selected_work', target });
+
   return (
     <article ref={ref} className="elaris" data-seen={seen ? 'yes' : 'no'} data-near={near ? 'yes' : 'no'} data-open={open >= 0 ? 'yes' : 'no'}>
       <header className="elaris-head">
-        <h3 lang={lang}><Link to={to} aria-label={copy.title}><svg className="elaris-title" viewBox="96 98 708 344" aria-hidden="true"><path d={lang === 'zh' ? TITLE_ZH : TITLE} /><path className="elaris-star" d={lang === 'zh' ? STAR_ZH : STAR} /></svg></Link></h3>
+        <h3 lang={lang}><Link to={to} aria-label={copy.title} onClick={() => logClick('title')}><svg className="elaris-title" viewBox="96 98 708 344" aria-hidden="true"><path d={lang === 'zh' ? TITLE_ZH : TITLE} /><path className="elaris-star" d={lang === 'zh' ? STAR_ZH : STAR} /></svg></Link></h3>
         <div className="elaris-text" lang={lang}>
           <p className="elaris-meta">{copy.meta}</p>
           <p>{copy.about}</p>
@@ -69,6 +72,7 @@ const ElarisWall = ({ to }) => {
             data-on={open === i ? 'yes' : 'no'}
             style={{ '--at': realm.x, '--at-open': realm.open, '--i': i }}
             onMouseEnter={() => setOpen(i)}
+            onClick={() => logClick(`realm:${realm.id}`)}
           >
             <img src={realm.src} alt="" width="1600" height="900" loading="lazy" decoding="async" />
           </Link>

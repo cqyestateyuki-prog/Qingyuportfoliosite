@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n';
+import { trackProjectClick } from './Analytics';
 import '../styles/kogna-film.css';
 
 const COPY = {
@@ -342,19 +343,21 @@ const KognaFilm = ({ to, name, liveUrl }) => {
     return () => middle.disconnect();
   }, []);
 
+  const logClick = (target) => trackProjectClick('kogna', name || 'Kbaso', { section: 'selected_work', target });
+
   return (
     <article ref={root} className="kfilm" data-near={near ? 'yes' : 'no'}>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="kfilm-row">
         <div className="kfilm-text" lang={lang}>
-          <h3><Link to={to}>{name}</Link></h3>
+          <h3><Link to={to} onClick={() => logClick('title')}>{name}</Link></h3>
           <p className="kfilm-line">{copy.line}</p>
           <p className="kfilm-links">
-            <Link to={to}>{copy.view}</Link>
+            <Link to={to} onClick={() => logClick('view_link')}>{copy.view}</Link>
             {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">{copy.live}</a>}
           </p>
         </div>
-        <Link ref={frame} to={to} className="kfilm-frame" tabIndex={-1} aria-hidden="true" />
+        <Link ref={frame} to={to} className="kfilm-frame" tabIndex={-1} aria-hidden="true" onClick={() => logClick('stage')} />
       </div>
     </article>
   );

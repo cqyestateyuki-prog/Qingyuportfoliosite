@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Mail, MapPin, Copy, Check, ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import MoonIcon from '../hud/MoonIcon';
 import { useLanguage } from '../i18n';
+import { trackContactAction } from './Analytics';
 
 const EMAIL = 'cqyestateyuki@gmail.com';
 
@@ -39,6 +40,7 @@ const Contact = () => {
     } catch {
       // Fallback: ignore if clipboard API unavailable
     }
+    trackContactAction('copy_email', EMAIL);
     setCopied(true);
     clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopied(false), 2000);
@@ -115,6 +117,8 @@ const Contact = () => {
                   </h4>
                   <a
                     href={`mailto:${EMAIL}`}
+                    data-track-skip="1"
+                    onClick={() => trackContactAction('mailto_text', EMAIL)}
                     className="text-lg font-medium hover:text-[var(--text-accent)] transition-colors break-all"
                     style={{ color: 'var(--text-hero)' }}
                   >
@@ -139,6 +143,8 @@ const Contact = () => {
                 </button>
                 <a
                   href={`mailto:${EMAIL}`}
+                  data-track-skip="1"
+                  onClick={() => trackContactAction('mailto_button', EMAIL)}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white transition-all duration-200 hover:opacity-90"
                   style={{ backgroundColor: 'var(--custom-purple)' }}
                 >
@@ -163,6 +169,8 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
+                    data-track-skip="1"
+                    onClick={() => trackContactAction('social_click', social.name)}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text-accent)] backdrop-blur-sm"
                     style={{
                       color: 'var(--text-body)',

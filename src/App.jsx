@@ -1,14 +1,14 @@
 // React Router 核心组件,实现单页应用路由
 import { Routes, Route } from 'react-router-dom';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense } from 'react';
 // 页面组件
 import HomePage from './pages/HomePage';
 import ProjectDetail from './pages/ProjectDetail';
 import AboutStory from './pages/AboutStory'; // 正式 About 页(一页四幕)
 // 全局样式(含 cosmos 日/夜主题令牌)
 import './App.css';
-// 分析工具
-import { initGA } from './components/Analytics';
+// 分析工具（SPA 路由浏览、停留时长、滚动深度、隐形来源追踪、Clarity）
+import { AnalyticsTracker } from './components/Analytics';
 // 宇宙世界:WebGL 画布跨路由持久化
 import { CosmosProvider } from './cosmos/CosmosProvider';
 // 游戏 HUD 层(角框/章节导航/滚动进度)
@@ -22,12 +22,9 @@ import ErrorBoundary from './components/ErrorBoundary';
 const CosmosCanvas = lazy(() => import('./cosmos/CosmosCanvas'));
 
 function App() {
-  useEffect(() => {
-    initGA();
-  }, []);
-
   return (
     <CosmosProvider>
+      <AnalyticsTracker />
       <div className="App">
         {/* 持久 WebGL 宇宙背景(挂在 Routes 外,路由切换不重建 GL 上下文) */}
         <Suspense fallback={<div className="cosmos-fallback" aria-hidden="true" />}>

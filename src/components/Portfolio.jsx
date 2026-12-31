@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../../data/projects.js';
 import { moreProjects } from '../../data/projects/index.js';
-import { trackProjectClick } from './Analytics';
+import { trackButtonClick, trackProjectClick } from './Analytics';
 import Showcase from './Showcase';
 import HudTabs from '../hud/HudTabs';
 import MoonIcon from '../hud/MoonIcon';
@@ -162,7 +162,15 @@ const Portfolio = () => {
   });
 
   const handleProjectClick = (project) => {
-    trackProjectClick(project.id, getLocalizedText(project.title, language));
+    trackProjectClick(project.id, getLocalizedText(project.title, language), {
+      section: 'more_projects',
+      target: project.externalUrl ? 'external_card' : 'card',
+    });
+  };
+
+  const handleFilterSelect = (category) => {
+    setActiveFilter(category);
+    trackButtonClick(category, 'portfolio_filter');
   };
 
   return (
@@ -195,7 +203,7 @@ const Portfolio = () => {
           </h2>
 
           {/* HUD tab 过滤条 */}
-          <HudTabs categories={filters} active={activeFilter} onSelect={setActiveFilter} />
+          <HudTabs categories={filters} active={activeFilter} onSelect={handleFilterSelect} />
         </div>
 
         <div className="max-w-7xl mx-auto pb-12">

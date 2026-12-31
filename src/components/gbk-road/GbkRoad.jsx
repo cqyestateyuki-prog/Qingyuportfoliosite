@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n';
 import { createRoad } from './roadEngine';
+import { trackProjectClick } from '../Analytics';
 import '../../styles/gbk-road.css';
 
 const DIR = '/media/projects/gbkparts/road/';
@@ -37,17 +38,19 @@ const GbkRoad = ({ to, name, liveUrl }) => {
     onReady: () => setOn(true),
   }) || undefined, []);
 
+  const logClick = (target) => trackProjectClick('gbkparts', name || 'GBK Parts', { section: 'selected_work', target });
+
   return (
     <article className="groad" data-on={on ? 'yes' : 'no'}>
-      <Link to={to} className="groad-stage" tabIndex={-1} aria-hidden="true">
+      <Link to={to} className="groad-stage" tabIndex={-1} aria-hidden="true" onClick={() => logClick('stage')}>
         <img src="/media/projects/gbkparts/road/cover.webp" alt="" loading="lazy" decoding="async" />
         <span ref={stage} />
       </Link>
       <div className="work-text" lang={lang}>
-        <h3><Link to={to}>{name}</Link></h3>
+        <h3><Link to={to} onClick={() => logClick('title')}>{name}</Link></h3>
         <p className="work-line">{copy.line}</p>
         <p className="work-links">
-          <Link to={to}>{copy.view}</Link>
+          <Link to={to} onClick={() => logClick('view_link')}>{copy.view}</Link>
           {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">{copy.live}</a>}
         </p>
       </div>

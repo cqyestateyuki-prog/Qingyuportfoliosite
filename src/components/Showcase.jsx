@@ -16,6 +16,7 @@ import ElarisWall from './ElarisWall';
 import GbkRoad from './gbk-road/GbkRoad';
 import KognaFilm from './KognaFilm';
 import { countProjectPages } from '../utils/projectSlides';
+import { trackProjectClick } from './Analytics';
 import '../styles/work-grid.css';
 
 const COPY = {
@@ -36,10 +37,12 @@ const WorkPanel = ({ project }) => {
   const lang = language === 'zh' ? 'zh' : 'en';
   const copy = COPY[lang];
   const to = `/project/${project.id}`;
+  const title = getLocalizedText(project.title, language);
   const live = liveUrlOf(project);
   const total = countProjectPages(project, language);
   const at = Math.min(page, total - 1);
   const turn = (d) => setPage((at + d + total) % total);
+  const logClick = (target) => trackProjectClick(project.id, title, { section: 'selected_work', target });
 
   return (
     <article className="work-panel">
@@ -49,7 +52,10 @@ const WorkPanel = ({ project }) => {
         expanded={open}
         page={at}
         onToggle={setOpen}
-        onTileClick={() => navigate(to)}
+        onTileClick={() => {
+          logClick('tile');
+          navigate(to);
+        }}
       />
       {/* 只切 hidden,不增删节点(浏览器翻译插件改过 DOM 后插节点会崩) */}
       <div className="work-tools" hidden={!open}>
@@ -61,12 +67,12 @@ const WorkPanel = ({ project }) => {
         </span>
       </div>
       <div className="work-text" lang={lang}>
-        <h3><Link to={to}>{getLocalizedText(project.title, language)}</Link></h3>
+        <h3><Link to={to} onClick={() => logClick('title')}>{title}</Link></h3>
         <p className="work-line">
           {stripHighlightMarkers(getLocalizedText(project.brief, language) || getLocalizedText(project.subtitle, language))}
         </p>
         <p className="work-links">
-          <Link to={to}>{copy.view}</Link>
+          <Link to={to} onClick={() => logClick('view_link')}>{copy.view}</Link>
           {live && <a href={live} target="_blank" rel="noopener noreferrer">{copy.live}</a>}
         </p>
       </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import MoonIcon from '../hud/MoonIcon';
+import { trackProjectClick } from './Analytics';
 
 const NextProject = ({ nextProject }) => {
   if (!nextProject) return null;
@@ -41,7 +42,10 @@ const NextProject = ({ nextProject }) => {
             border: '1px solid var(--card-glass-border)',
             boxShadow: '0 8px 32px rgba(0,0,0,0.15), 0 0 24px var(--hud-glow)',
           }}
-          onClick={() => window.scrollTo(0, 0)}
+          onClick={() => {
+            trackProjectClick(nextProject.id, nextProject.title, { section: 'next_project', target: 'card' });
+            window.scrollTo(0, 0);
+          }}
         >
           {/* 左侧：缩略图 */}
           <div className="md:w-[45%] aspect-[16/10] md:aspect-auto md:min-h-[280px] flex-shrink-0 overflow-hidden">

@@ -27,6 +27,7 @@ import ElarisDetail from './ElarisDetail'
 import { useLanguage } from '../i18n'
 import { getLocalizedText, getLocalizedArray, localizeProject } from '../utils/localization'
 import AdReview from '../components/gbk-demo/AdReview'
+import { trackImageZoom } from '../components/Analytics'
 import { preprocessHighlightMarkers, renderDiffAndHighlight, stripHighlightMarkers } from '../utils/highlight'
 import { thumbSrc } from '../utils/thumbs'
 
@@ -442,6 +443,7 @@ const ProjectDetail = () => {
 
   // 处理图片点击
   const handleImageClick = (image, allImagesArray = []) => {
+    trackImageZoom(id, image?.alt || image?.caption || image?.src || '')
     setSelectedImage(image)
     setAllImages(allImagesArray)
     setCurrentImageIndex(allImagesArray.findIndex(img => img.src === image.src))

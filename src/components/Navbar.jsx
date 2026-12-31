@@ -12,6 +12,7 @@ import { Menu, X, Globe } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import ThemeToggle from '../hud/ThemeToggle';
+import { trackButtonClick, trackDownload } from './Analytics';
 
 const Navbar = () => {
   const { pathname } = useLocation();
@@ -44,6 +45,10 @@ const Navbar = () => {
   // 导航点击处理
   const handleNavClick = (href, external) => {
     if (external) {
+      if (/\.pdf($|\?)/i.test(href)) {
+        const fileName = href.split('/').pop()?.split('?')[0] || href;
+        trackDownload(fileName, 'pdf', 'navbar');
+      }
       window.open(href, '_blank', 'noopener,noreferrer');
       setIsMobileMenuOpen(false);
       return;
@@ -101,7 +106,10 @@ const Navbar = () => {
 
             {/* 语言切换按钮 */}
             <button
-              onClick={toggleLanguage}
+              onClick={() => {
+                trackButtonClick(language === 'en' ? 'switch_to_zh' : 'switch_to_en', 'navbar_language');
+                toggleLanguage();
+              }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all hover:scale-105"
               style={{
                 color: 'var(--hud-fg)',

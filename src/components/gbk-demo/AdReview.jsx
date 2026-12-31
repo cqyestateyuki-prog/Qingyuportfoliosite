@@ -5,6 +5,7 @@
  */
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n';
+import { trackDemoInteract } from '../Analytics';
 import '../../styles/gbk-demo.css';
 
 const NAMES = ['coupler', 'connector', 'sleeve', 'band', 'lap joint', 'seal', 'clamp'];
@@ -76,7 +77,11 @@ export default function AdReview() {
   const [term, setTerm] = useState('');
   const trial = useMemo(() => (scene === 'live' && term.trim() ? check(term) : null), [scene, term]);
 
-  const go = (next, choice) => { if (choice) setPick(choice); setScene(next); };
+  const go = (next, choice) => {
+    if (choice) setPick(choice);
+    setScene(next);
+    trackDemoInteract('gbk_ad_review', next, choice || '');
+  };
   const at = trial ? (trial.to === 'code' ? 1 : 2) : scene === 'live' && pick === 'no' ? 2 : AT[scene];
   const stopped = scene === 'rule' || trial?.to === 'code';
   const adHidden = scene === 'slip' || (scene === 'live' && pick === 'yes' && !term.trim());
